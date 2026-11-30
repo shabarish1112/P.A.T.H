@@ -36,7 +36,18 @@ class DatasetRepository(BaseRepository):
         return self.db.datasets.find_one({'dataset_id': dataset_id})
 
     def delete(self, dataset_id: str) -> None:
-        self.db.transactions.delete_many({'dataset_id': dataset_id})
+        query = {'dataset_id': dataset_id}
+        run_ids = self.db.model_runs.distinct('run_id', query)
+        if run_ids:
+            self.db.reviews.delete_many({'run_id': {'$in': run_ids}})
+            self.db.settings.delete_one({'_id': 'active_run_id', 'value': {'$in': run_ids}})
+        self.db.anomalies.delete_many(query)
+        self.db.model_runs.delete_many(query)
+        self.db.jobs.delete_many(query)
+        self.db.transactions.delete_many(query)
+        self.db.entity_masters.delete_many({'dataset_id': dataset_id})
+        self.db.bundle_chunks.delete_many({'dataset_id': dataset_id})
+        self.db.supervised_models.delete_many({'dataset_id': dataset_id})
         self.db.datasets.delete_one({'dataset_id': dataset_id})
 
     def existing_transaction_ids(self, dataset_id: str, ids: builtins.list[str]) -> set[str]:

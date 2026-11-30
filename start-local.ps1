@@ -26,6 +26,8 @@ if (!(Test-LocalPort 27017)) {
     if ($LASTEXITCODE -ne 0) { throw 'MongoDB initialization failed.' }
 }
 
+& (Join-Path $PSScriptRoot 'start-ollama.ps1')
+
 if (!(Test-LocalPort 8000)) {
     Start-Process -FilePath $python -ArgumentList @('-m', 'uvicorn', 'app.main:app', '--host', '127.0.0.1', '--port', '8000') -WorkingDirectory "$PSScriptRoot\backend" -WindowStyle Hidden -RedirectStandardOutput "$runtimeDir\backend.log" -RedirectStandardError "$runtimeDir\backend-error.log"
 }

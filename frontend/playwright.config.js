@@ -6,6 +6,7 @@ export default defineConfig({
   retries: 1,
   reporter: [['html', { open: 'never' }], ['list']],
   use: {
+    ...(process.env.E2E_BROWSER_CHANNEL ? { channel: process.env.E2E_BROWSER_CHANNEL } : {}),
     baseURL: process.env.E2E_BASE_URL || 'http://127.0.0.1:5173',
     trace: 'on-first-retry',
   },

@@ -1,5 +1,5 @@
 import { http, HttpResponse } from 'msw';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { api, apiRequest, clearAccessToken, setAccessToken } from '../src/services/api';
 import { server } from './testServer';
@@ -48,6 +48,28 @@ describe('API client', () => {
     );
     await expect(api.get('/api/secure')).resolves.toEqual({ ok: true });
     expect(calls).toBe(2);
+  });
+
+  it.each(['timeout', 'cancel'])('handles %s while reading the response body', async (mode) => {
+    const controller = new AbortController();
+    const fetch = vi.spyOn(globalThis, 'fetch').mockImplementation(async (_url, { signal }) => ({
+      ok: true,
+      status: 200,
+      headers: new Headers({ 'content-type': 'application/json' }),
+      json: () =>
+        new Promise((resolve, reject) => {
+          signal.addEventListener('abort', () => reject(signal.reason), { once: true });
+          if (mode === 'cancel') controller.abort();
+        }),
+    }));
+    try {
+      await expect(
+        api.get('/api/example', { signal: controller.signal, timeoutMs: 30 }),
+      ).rejects.toMatchObject({ name: mode === 'timeout' ? 'TimeoutError' : 'AbortError' });
+      expect(fetch).toHaveBeenCalledTimes(1);
+    } finally {
+      fetch.mockRestore();
+    }
   });
 
   it('does not duplicate an aborted request', async () => {

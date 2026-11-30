@@ -20,5 +20,6 @@ def list_anomalies(
     service: Annotated[AnomalyService, Depends(get_anomaly_service)],
     limit: Annotated[int, Query(ge=1, le=5000)] = 200,
     risk: RiskLevel | None = None,
+    offset: Annotated[int, Query(ge=0, le=4999)] = 0,
 ) -> AnomalyListResponse:
-    return service.list(limit, risk.value if risk else None)
+    return service.list(limit, risk.value if risk else None, offset)

@@ -13,7 +13,16 @@ import Investigation from './pages/Investigation';
 import Login from './pages/Login';
 import ChangePassword from './pages/ChangePassword';
 import Queue from './pages/Queue';
+import Profiles from './pages/Profiles';
 import Transactions from './pages/Transactions';
+import Government from './pages/Government';
+import Governance from './pages/Governance';
+import FinancialIntelligence from './pages/FinancialIntelligence';
+import FinancialDocuments from './pages/FinancialDocuments';
+import IntelligenceProfile from './pages/IntelligenceProfile';
+import Forensics from './pages/Forensics';
+import ResearchRecord from './pages/ResearchRecord';
+import Investigations from './pages/Investigations';
 
 function ProtectedRoute() {
   const auth = useAuth();
@@ -40,9 +49,30 @@ export default function App() {
       <Route element={<ProtectedRoute />}>
         <Route index element={<Dashboard />} />
         <Route path="change-password" element={<ChangePassword />} />
+        <Route path="investigations" element={<Investigations />} />
+        <Route path="investigations/:identity" element={<Investigations />} />
         <Route path="datasets" element={<Datasets />} />
+        {['contractors', 'agencies', 'departments', 'projects'].map((kind) => (
+          <Route
+            key={kind}
+            path={`${kind}/:identity`}
+            element={<IntelligenceProfile kind={kind} />}
+          />
+        ))}
+        <Route path="government/:kind" element={<Government />} />
+        <Route path="government/:kind/:identity" element={<Government />} />
+        <Route path="intelligence/document-chain/:transactionId" element={<FinancialDocuments />} />
+        <Route path="intelligence/:module" element={<FinancialIntelligence />} />
+        <Route path="compliance" element={<Governance kind="cases" />} />
+        <Route path="compliance/:identity" element={<Governance kind="cases" />} />
+        <Route path="documents" element={<Governance kind="documents" />} />
+        <Route path="documents/:identity" element={<Governance kind="documents" />} />
         <Route path="transactions" element={<Transactions />} />
+        <Route path="profiles/:kind" element={<Profiles />} />
         <Route path="control" element={<Control />} />
+        <Route path="forensics/research-record/:identity" element={<ResearchRecord />} />
+        <Route path="forensics/:mode" element={<Forensics />} />
+        <Route path="forensics/:mode/:identity" element={<Forensics />} />
         <Route path="anomalies" element={<Anomalies />} />
         <Route path="investigation" element={<Investigation />} />
         <Route path="investigation/:transactionId" element={<Investigation />} />

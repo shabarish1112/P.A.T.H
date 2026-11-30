@@ -1,6 +1,7 @@
 import { PageHeader } from '../components/PageHeader';
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
+import { FinancialLedger } from '../components/FinancialLedger';
 
 import { AsyncState } from '../components/AsyncState';
 import { DataTable } from '../components/DataTable';
@@ -9,13 +10,28 @@ import { useTransactions } from '../hooks/data';
 import { formatMoney } from '../lib';
 
 export default function Transactions() {
-  const navigate = useNavigate();
+  const [params] = useSearchParams();
+  return params.size ? <FinancialLedger /> : <LegacyTransactions />;
+}
+
+function LegacyTransactions() {
   const [search, setSearch] = useState('');
   const [cursor, setCursor] = useState('');
   const query = useDebouncedValue(search, 300);
   const state = useTransactions({ query, cursor, limit: 50 });
   const columns = [
-    { key: 'transaction_id', label: 'Transaction' },
+    {
+      key: 'transaction_id',
+      label: 'Transaction',
+      render: (row) => (
+        <Link
+          className="record-link"
+          to={`/investigation/${encodeURIComponent(row.transaction_id)}`}
+        >
+          {row.transaction_id}
+        </Link>
+      ),
+    },
     { key: 'date', label: 'Date', render: (row) => new Date(row.date).toLocaleDateString() },
     { key: 'agency', label: 'Agency' },
     { key: 'scheme', label: 'Scheme' },
@@ -64,9 +80,6 @@ export default function Transactions() {
             columns={columns}
             rows={state.data?.items || []}
             rowKey={(row) => row.id}
-            onRowClick={(row) =>
-              navigate(`/investigation/${encodeURIComponent(row.transaction_id)}`)
-            }
           />
         </AsyncState>
         <div className="pagination-actions">

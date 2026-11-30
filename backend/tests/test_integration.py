@@ -204,6 +204,10 @@ def test_model_job_anomaly_review_and_audit_success(client, db) -> None:
         anomalies = client.get('/api/anomalies', headers=headers)
         assert anomalies.status_code == 200
         assert len(anomalies.json()['items']) == 1
+        assert anomalies.json()['total'] == 1
+        next_page = client.get('/api/anomalies?limit=1&offset=1', headers=headers)
+        assert next_page.json()['items'] == []
+        assert next_page.json()['total'] == 1
         transaction_id = anomalies.json()['items'][0]['transaction_id']
         review = client.put(
             f'/api/reviews/{transaction_id}',

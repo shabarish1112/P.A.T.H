@@ -4,6 +4,9 @@ import { useState } from 'react';
 import { AsyncState } from '../components/AsyncState';
 import { DataTable } from '../components/DataTable';
 import { Badge } from '../components/Badge';
+import BundleImport from '../components/BundleImport';
+import ScoredPayments from '../components/ScoredPayments';
+import AutomaticAnalysis from '../components/AutomaticAnalysis';
 import { useAuth } from '../contexts/AuthContext';
 import { useToast } from '../contexts/ToastContext';
 import { useDatasets } from '../hooks/data';
@@ -66,7 +69,25 @@ export default function Datasets() {
         title="Dataset Management"
         description="CSV ingestion validates every row before a new version is activated."
         eyebrow="Controlled ingestion"
+        actions={
+          <a className="button subtle" href="#dataset-analysis">
+            View analysis status
+          </a>
+        }
       />
+      <ol className="import-steps" aria-label="Dataset import workflow">
+        <li>Select files</li>
+        <li>Validate</li>
+        <li>Analyze</li>
+        <li>Review results</li>
+      </ol>
+      <div id="dataset-analysis">
+        <AutomaticAnalysis
+          key={`analysis-${state.data?.items?.find((item) => item.is_active)?.dataset_id || 'empty'}`}
+          onComplete={state.retry}
+        />
+      </div>
+      {user?.role === 'admin' && <BundleImport onComplete={state.retry} />}
       {user?.role === 'admin' ? (
         <div className="dashboard-grid">
           <section className="panel">
@@ -164,6 +185,9 @@ export default function Datasets() {
           />
         </AsyncState>
       </section>
+      <ScoredPayments
+        key={`scores-${state.data?.items?.find((item) => item.is_active)?.dataset_id || 'empty'}`}
+      />
     </>
   );
 }

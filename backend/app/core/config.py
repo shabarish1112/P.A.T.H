@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from functools import lru_cache
 from typing import Literal
+from urllib.parse import urlsplit
 
 from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -41,7 +42,38 @@ class Settings(BaseSettings):
     redis_url: str | None = None
 
     ml_n_jobs: int = Field(default=1, ge=1, le=8)
+    forensic_evaluation_mongo_uri: str | None = Field(default=None, repr=False)
+
+    @field_validator('forensic_evaluation_mongo_uri')
+    @classmethod
+    def validate_evaluator_uri(cls, value: str | None) -> str | None:
+        if value is not None and (not value.startswith(('mongodb://', 'mongodb+srv://')) or '@' not in value):
+            raise ValueError('Evaluator requires an authenticated MongoDB URI')
+        return value
+
     ml_umap_max_rows: int = Field(default=5000, ge=100, le=20000)
+
+    ollama_enabled: bool = False
+    ollama_base_url: str = 'http://127.0.0.1:11434'
+    ollama_model: str = Field(default='', max_length=120, pattern=r'^[A-Za-z0-9._:/-]*$')
+    ollama_timeout_seconds: int = Field(default=20, ge=1, le=60)
+
+    @field_validator('ollama_base_url')
+    @classmethod
+    def validate_ollama_url(cls, value: str) -> str:
+        parsed = urlsplit(value)
+        if (
+            parsed.scheme not in {'http', 'https'}
+            or not parsed.hostname
+            or parsed.username
+            or parsed.password
+            or parsed.query
+            or parsed.fragment
+            or parsed.path not in {'', '/'}
+        ):
+            raise ValueError('OLLAMA_BASE_URL must be an HTTP(S) origin without credentials or a path')
+        _ = parsed.port
+        return value.rstrip('/')
 
     mongo_tls_ca_file: str | None = None
     mongo_tls_cert_key_file: str | None = None

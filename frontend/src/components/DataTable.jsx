@@ -4,7 +4,6 @@ export const DataTable = memo(function DataTable({
   columns,
   rows,
   rowKey,
-  onRowClick,
   emptyMessage = 'No records found.',
   label = 'Records',
 }) {
@@ -34,18 +33,7 @@ export const DataTable = memo(function DataTable({
         </thead>
         <tbody>
           {rows.map((row) => (
-            <tr
-              key={rowKey(row)}
-              tabIndex={onRowClick ? 0 : undefined}
-              className={onRowClick ? 'clickable-row' : undefined}
-              onClick={() => onRowClick?.(row)}
-              onKeyDown={(event) => {
-                if (onRowClick && (event.key === 'Enter' || event.key === ' ')) {
-                  event.preventDefault();
-                  onRowClick(row);
-                }
-              }}
-            >
+            <tr key={rowKey(row)}>
               {columns.map((column) => (
                 <td
                   key={column.key}

@@ -50,7 +50,7 @@ async function parseResponse(response) {
   return response.text();
 }
 
-async function performFetch(path, options, token, timeoutMs) {
+async function performFetch(path, options, token, timeoutMs, refreshOnUnauthorized = false) {
   const linked = createLinkedController(options.signal, timeoutMs);
   const headers = new Headers(options.headers || {});
   if (
@@ -62,12 +62,17 @@ async function performFetch(path, options, token, timeoutMs) {
   }
   if (token) headers.set('Authorization', `Bearer ${token}`);
   try {
-    return await fetch(`${API_BASE}${path}`, {
+    const response = await fetch(`${API_BASE}${path}`, {
       ...options,
       headers,
       signal: linked.signal,
       credentials: 'include',
     });
+    const needsRefresh = response.status === 401 && refreshOnUnauthorized;
+    return { response, data: needsRefresh ? null : await parseResponse(response) };
+  } catch (error) {
+    if (linked.signal.aborted) throw linked.signal.reason;
+    throw error;
   } finally {
     linked.cleanup();
   }
@@ -76,9 +81,8 @@ async function performFetch(path, options, token, timeoutMs) {
 export async function refreshAccessToken() {
   if (!refreshPromise) {
     refreshPromise = performFetch('/api/auth/refresh', { method: 'POST' }, null, 8000)
-      .then(async (response) => {
+      .then(({ response, data }) => {
         if (!response.ok) throw new ApiError('Session expired', response.status, 'SESSION_EXPIRED');
-        const data = await parseResponse(response);
         setAccessToken(data.access_token);
         return data.access_token;
       })
@@ -99,13 +103,16 @@ export async function apiRequest(path, options = {}) {
 
   while (true) {
     try {
-      const response = await performFetch(path, options, getAccessToken(), timeoutMs);
-      if (
-        response.status === 401 &&
-        !hasRefreshed &&
-        path !== '/api/auth/refresh' &&
-        path !== '/api/auth/login'
-      ) {
+      const refreshOnUnauthorized =
+        !hasRefreshed && !['/api/auth/refresh', '/api/auth/login'].includes(path);
+      const { response, data } = await performFetch(
+        path,
+        options,
+        getAccessToken(),
+        timeoutMs,
+        refreshOnUnauthorized,
+      );
+      if (response.status === 401 && refreshOnUnauthorized) {
         hasRefreshed = true;
         try {
           await refreshAccessToken();
@@ -119,7 +126,6 @@ export async function apiRequest(path, options = {}) {
         }
         continue;
       }
-      const data = await parseResponse(response);
       if (!response.ok) {
         const error = data?.error;
         const message = error?.message || data?.detail || `Request failed (${response.status})`;

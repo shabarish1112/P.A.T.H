@@ -1,4 +1,5 @@
 const paths = {
+  profiles: 'M3 21V7l9-5 9 5v14 M7 10h2 M15 10h2 M7 14h2 M15 14h2 M10 21v-4h4v4',
   overview: 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
   datasets: 'M3 6c0-4 18-4 18 0s-18 4-18 0 M3 6v12c0 4 18 4 18 0V6 M3 12c0 4 18 4 18 0',
   transactions: 'M3 4h18v16H3z M3 9h18 M9 9v11 M3 14h18',

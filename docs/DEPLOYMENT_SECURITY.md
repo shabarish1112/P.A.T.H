@@ -101,3 +101,11 @@ Vendor identifiers may identify natural persons in some datasets. If an operator
 ## Production docs
 
 Swagger and OpenAPI routes are disabled automatically when `ENVIRONMENT=production`, independent of `DOCS_ENABLED`.
+
+## Before releasing
+
+- Run `docker compose -f docker-compose.prod.yml config --quiet` with the intended configuration. Build and start the stack on a staging host with a staging domain and separate credentials and volumes.
+- Verify HTTP redirects to HTTPS, the browser trusts the certificate, and the API reaches MongoDB with TLS enabled. Set `PATH_SMOKE_URL` to the staging HTTPS origin and run `python scripts/smoke.py` with `E2E_EMAIL` and `E2E_PASSWORD` for a staging administrator. The script creates a temporary analyst account to check role boundaries.
+- Import the seven-file synthetic bundle, wait for automatic analysis, and open a scored transaction. Confirm the classifier evaluation reports v2 and that a saved review appears in Review History.
+- Restore an encrypted staging backup into an isolated MongoDB instance. Compare dataset and review counts with the backup source, then verify that the restored application opens an investigation and its review history. Record the restore time and retain the previous release image for rollback.
+- Approve real-payment use separately after evaluating on independently verified outcomes. Review split-payment recall explicitly before promoting v2 for that use.

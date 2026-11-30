@@ -2,6 +2,12 @@ import { http, HttpResponse } from 'msw';
 import { setupServer } from 'msw/node';
 
 export const handlers = [
+  http.get('/api/v1/investigations', () =>
+    HttpResponse.json({
+      items: [],
+      summary: { open_cases: 0, closed_cases: 0, recovered_paise: 0 },
+    }),
+  ),
   http.post('/api/auth/refresh', () =>
     HttpResponse.json({
       access_token: 'access-refreshed',

@@ -31,16 +31,17 @@ export function useTransactions({ query = '', cursor = '', limit = 50 } = {}) {
   return useApi(fetcher, [query, cursor, limit]);
 }
 
-export function useAnomalies({ risk = '', limit = 200 } = {}) {
+export function useAnomalies({ risk = '', limit = 200, offset = 0 } = {}) {
   const fetcher = useCallback(
     (signal) => {
       const params = new URLSearchParams({ limit: String(limit) });
       if (risk) params.set('risk', risk);
+      if (offset) params.set('offset', String(offset));
       return api.get(`/api/anomalies?${params.toString()}`, { signal });
     },
-    [risk, limit],
+    [risk, limit, offset],
   );
-  return useApi(fetcher, [risk, limit]);
+  return useApi(fetcher, [risk, limit, offset]);
 }
 
 export function useReviews(limit = 200) {

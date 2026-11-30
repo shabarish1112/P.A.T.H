@@ -25,3 +25,4 @@ class AnomalyResponse(BaseModel):
 class AnomalyListResponse(BaseModel):
     items: list[AnomalyResponse]
     active_run_id: str | None
+    total: int = 0

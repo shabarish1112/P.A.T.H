@@ -4,6 +4,8 @@ from datetime import datetime
 
 from pydantic import BaseModel
 
+from app.schemas.models import ModelJobResponse
+
 
 class ValidationIssue(BaseModel):
     row: int
@@ -19,6 +21,7 @@ class DatasetUploadResponse(BaseModel):
     issues: list[ValidationIssue]
     activated: bool
     created_at: datetime
+    analysis_job: ModelJobResponse | None = None
 
 
 class DatasetResponse(BaseModel):

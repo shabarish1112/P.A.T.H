@@ -12,11 +12,11 @@ class AnomalyService:
         self.repo = repo
         self.settings_repo = settings_repo
 
-    def list(self, limit: int, risk: str | None) -> AnomalyListResponse:
+    def list(self, limit: int, risk: str | None, offset: int = 0) -> AnomalyListResponse:
         run_id = self.settings_repo.active_run_id()
         if not run_id:
             return AnomalyListResponse(items=[], active_run_id=None)
-        docs = self.repo.list_for_run(run_id, limit, risk)
+        docs = self.repo.list_for_run(run_id, limit, risk, offset)
         return AnomalyListResponse(
             items=[
                 AnomalyResponse(
@@ -37,4 +37,5 @@ class AnomalyService:
                 for doc in docs
             ],
             active_run_id=run_id,
+            total=self.repo.count_for_run(run_id, risk),
         )

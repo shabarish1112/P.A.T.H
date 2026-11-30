@@ -47,7 +47,7 @@ export function AnalysisSummary() {
             {data.status === 'not_analyzed' ? (
               <div className="summary-actions">
                 <Link className="button primary" to="/control">
-                  Run an analysis
+                  View analysis progress
                 </Link>
                 <Link className="button subtle" to="/transactions">
                   View uploaded transactions
@@ -69,10 +69,9 @@ export function AnalysisSummary() {
                           >
                             Investigate {record.transaction_id}
                           </Link>
-                          <span aria-hidden="true">|</span>
                           <RiskBadge risk={record.priority || 'Critical'} />
                           <span>
-                            | {record.agency} | {record.vendor} |{' '}
+                            {record.agency} · {record.vendor} ·{' '}
                             {record.amount_display || formatMoney(record.amount_paise)}
                           </span>
                         </div>

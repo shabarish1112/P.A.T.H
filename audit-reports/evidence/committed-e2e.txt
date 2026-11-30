@@ -1,0 +1,35 @@
+
+Running 2 tests using 1 worker
+
+(node:12948) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 frontend\e2e\path.spec.js:15:1 › admin research workflow (3.6s)
+(node:17256) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 frontend\e2e\path.spec.js:44:1 › unauthorized route redirects to login (4.5s)
+
+
+  1) frontend\e2e\path.spec.js:15:1 › admin research workflow ──────────────────────────────────────
+
+    Error: locator.click: Error: strict mode violation: getByRole('link', { name: /Datasets/ }) resolved to 2 elements:
+        1) <a title="Datasets" href="/datasets" class="nav-item " data-discover="true" aria-label="Datasets">…</a> aka getByRole('link', { name: 'Datasets', description: 'Datasets' })
+        2) <a href="/datasets" class="page-link " data-discover="true">Datasets</a> aka getByText('Datasets')
+
+    Call log:
+      - waiting for getByRole('link', { name: /Datasets/ })
+
+
+      14 |
+      15 | test('admin research workflow', async ({ page }) => {
+    > 16 |   await page.getByRole('link', { name: /Datasets/ }).click();
+         |                                                      ^
+      17 |   await expect(page.getByRole('heading', { name: 'Dataset Management' })).toBeVisible();
+      18 |   await page.getByLabel('CSV file').setInputFiles('../data/public_fund_demo.csv');
+      19 |   await page.getByLabel(/Confirm replacement/).check();
+        at C:\Users\shaba\Desktop\PATH\frontend\e2e\path.spec.js:16:54
+
+    Error Context: audit-reports\evidence\e2e\path-admin-research-workflow\error-context.md
+
+  1 failed
+    frontend\e2e\path.spec.js:15:1 › admin research workflow ───────────────────────────────────────
+  1 passed (13.8s)

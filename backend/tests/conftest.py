@@ -9,6 +9,7 @@ os.environ.setdefault('MONGO_DB', 'path_test')
 os.environ.setdefault('JWT_SECRET', 'test-secret-that-is-long-enough-0123456789abcdef')
 os.environ.setdefault('CORS_ORIGINS', 'http://localhost:5173')
 os.environ.setdefault('DOCS_ENABLED', 'true')
+os.environ['OLLAMA_ENABLED'] = 'false'
 
 import mongomock
 import pytest

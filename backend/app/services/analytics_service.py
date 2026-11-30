@@ -45,7 +45,13 @@ class AnalyticsService:
     def summary(self) -> SummaryResponse:
         run_id = self.settings_repo.active_run_id()
         dataset_id = self.settings_repo.get('active_dataset_id')
-        cache_key = f'analytics:summary:{run_id}:{dataset_id}'
+        read_model = (
+            self.transactions.db.intelligence_read_models.find_one(
+                {'dataset_id': dataset_id, 'status': 'ready'}
+            )
+            or {}
+        )
+        cache_key = f'analytics:summary:{run_id}:{dataset_id}:{read_model.get("build_id", "source")}'
         cached = self.cache.get(cache_key)
         if cached is not cache_miss():
             return SummaryResponse.model_validate(cached)
@@ -64,6 +70,16 @@ class AnalyticsService:
         previous_disbursed = (
             self.transactions.sum_amount_paise(previous_dataset_id) if previous_dataset_id else None
         )
+        if dataset_id and self.transactions.db.ecosystem_datasets.find_one(
+            {'id': dataset_id, 'status': 'ready'}
+        ):
+            from app.government.finance import FinancialIntelligence
+            from app.schemas.intelligence import FinancialFilters
+
+            total_disbursed = FinancialIntelligence(self.transactions.db, FinancialFilters()).expenditure()[
+                'net_disbursements_paise'
+            ]
+            previous_disbursed = total_disbursed if previous_dataset_id == dataset_id else None
         response = SummaryResponse(
             total_disbursed_paise=_delta(total_disbursed, previous_disbursed),
             total_transactions=_delta(total_transactions, previous_total),

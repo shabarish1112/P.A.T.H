@@ -36,6 +36,15 @@ class CsvTransactionRow(BaseModel):
         return value
 
 
+class SupervisedPrediction(BaseModel):
+    score: float = Field(ge=0, le=1)
+    threshold: float = Field(gt=0, lt=1)
+    review_recommended: bool
+    split: Literal['train', 'validation', 'test']
+    notice: str
+    signals: list[str] = Field(default_factory=list)
+
+
 class TransactionResponse(BaseModel):
     id: str
     transaction_id: str
@@ -50,6 +59,12 @@ class TransactionResponse(BaseModel):
     reversal_flag: bool
     cancelled_flag: bool
     dataset_id: str
+    contractor_id: str | None = None
+    project_id: str | None = None
+    agency_id: str | None = None
+    invoice_id: str | None = None
+    contract_id: str | None = None
+    supervised_prediction: SupervisedPrediction | None = None
 
 
 class TransactionListResponse(BaseModel):

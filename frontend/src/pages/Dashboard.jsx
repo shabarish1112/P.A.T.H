@@ -1,3 +1,6 @@
+import { Link } from 'react-router-dom';
+import GovernmentOverview from '../components/GovernmentOverview';
+import { FinancialExecutive } from '../components/FinancialExecutive';
 import { PageHeader } from '../components/PageHeader';
 import { AnalysisSummary } from '../components/AnalysisSummary';
 import { AsyncState } from '../components/AsyncState';
@@ -35,6 +38,11 @@ export default function Dashboard() {
         title="Executive Dashboard"
         description="Operational screening overview for the active dataset and model run."
         eyebrow="Workspace overview"
+        actions={
+          <Link className="button primary" to="/anomalies">
+            Start reviewing
+          </Link>
+        }
       />
       <AsyncState
         loading={summary.loading}
@@ -47,11 +55,17 @@ export default function Dashboard() {
           <div className="metric-grid">
             <MetricCard label="Total disbursed" metric={summary.data.total_disbursed_paise} money />
             <MetricCard label="Transactions" metric={summary.data.total_transactions} />
-            <MetricCard label="Active anomalies" metric={summary.data.active_anomalies} />
+            <MetricCard
+              label="Payments selected for review"
+              metric={summary.data.active_anomalies}
+            />
             <MetricCard label="Flagged volume" metric={summary.data.flagged_volume_paise} money />
           </div>
         ) : null}
       </AsyncState>
+      <GovernmentOverview />
+      <FinancialExecutive />
+      <AnalysisSummary />
       <div className="dashboard-grid">
         <section className="panel span-2">
           <div className="panel-header">
@@ -84,7 +98,6 @@ export default function Dashboard() {
           </div>
         </section>
       </div>
-      <AnalysisSummary />
     </>
   );
 }

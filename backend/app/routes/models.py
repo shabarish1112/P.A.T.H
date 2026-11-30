@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Annotated
 
-from fastapi import APIRouter, BackgroundTasks, Depends, Path, Request, status
+from fastapi import APIRouter, BackgroundTasks, Depends, Path, Request, Response, status
 
 from app.core.security import require_role
 from app.schemas.auth import AuthUser
@@ -13,6 +13,53 @@ from app.services.dependencies import get_audit_service, get_model_service
 from app.services.model_service import ModelService
 
 router = APIRouter(prefix='/models', tags=['Models'])
+
+
+@router.get(
+    '/automatic', response_model=ModelJobResponse | None, summary='Automatic analysis for the active dataset'
+)
+def automatic_status(
+    response: Response,
+    _: Annotated[AuthUser, Depends(require_role(Role.analyst, Role.reviewer, Role.admin))],
+    service: Annotated[ModelService, Depends(get_model_service)],
+) -> ModelJobResponse | None:
+    response.headers['Cache-Control'] = 'private, no-store'
+    return service.latest_automatic()
+
+
+@router.post(
+    '/automatic', response_model=ModelJobResponse, status_code=202, summary='Retry IF, EIF and DIF together'
+)
+def automatic_retry(
+    background_tasks: BackgroundTasks,
+    request: Request,
+    actor: Annotated[AuthUser, Depends(require_role(Role.analyst, Role.reviewer, Role.admin))],
+    service: Annotated[ModelService, Depends(get_model_service)],
+    audit: Annotated[AuditService, Depends(get_audit_service)],
+) -> ModelJobResponse:
+    from fastapi import HTTPException
+
+    dataset_id = service.settings_repo.get('active_dataset_id')
+    if not dataset_id:
+        raise HTTPException(409, 'Upload a dataset first')
+    current = service.latest_automatic()
+    if current and current.status in ('queued', 'running'):
+        return current
+    job = service.queue_automatic(dataset_id, actor)
+    try:
+        audit.record(
+            actor,
+            'model.automatic.queued',
+            'model_job',
+            job.job_id,
+            {'dataset_id': dataset_id},
+            request.state.request_id,
+        )
+        background_tasks.add_task(service.execute_automatic, job.job_id, actor)
+    except Exception:
+        service.models.update_job(job.job_id, status='failed', progress=100, message='Scheduling failed')
+        raise
+    return job
 
 
 @router.post(

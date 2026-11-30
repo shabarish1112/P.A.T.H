@@ -1,0 +1,6952 @@
+{
+  "scope": "Git-visible tracked and untracked files; ignored dependencies, runtime/private data excluded",
+  "files": [
+    {
+      "path": ".editorconfig",
+      "bytes": 202,
+      "sha256": "6297da6b1169de32dca2f6184b4eaa63a8bb6c7e1c66c20d6e813166256e3856",
+      "lines": 15,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": ".env.example",
+      "bytes": 25,
+      "sha256": "7c1fcdeb673cd564f7092255d9c12d144cca0cd95dc4e04c76f54042632528d5",
+      "lines": 1,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": ".github/dependabot.yml",
+      "bytes": 472,
+      "sha256": "3484829d1f38fe96812446ae388777a7f8ec47f7da1fcdf61e752b5314876a24",
+      "lines": 22,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 4105,
+      "sha256": "32673f807f922e914acff9f0a8f59047af0b3a9d5eb8774b09c5aed2fb09c215",
+      "lines": 93,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "bytes": 1919,
+      "sha256": "d13913c2fb08f197288e6f6a32348182f5a9e478bfface04836f62c202142ae6",
+      "lines": 49,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 475,
+      "sha256": "e3fe22c7ac405c7d1a29e1934fbf3623c89e19d8cf8a2d5396c2f6b487d5ae8d",
+      "lines": 41,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": ".pre-commit-config.yaml",
+      "bytes": 787,
+      "sha256": "0ed448fa2380dbdb98cb70d1661679e9727d97ac2ba8e261cd272553489e1797",
+      "lines": 29,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": ".secrets.baseline",
+      "bytes": 5914,
+      "sha256": "0f5ac894208416fa57541a2a6b6563893c5be23a77104a15047f51340ae485f7",
+      "lines": 234,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": ".vercelignore",
+      "bytes": 220,
+      "sha256": "1bf9cbc5518f6ee044428746d8af408fd2ecc074f1b7cd54071801d439f3ac64",
+      "lines": 21,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "bytes": 739,
+      "sha256": "074930cf3e536a9f6090c08481b43b379495b635d42bcc2d28bba6008c13bd02",
+      "lines": 11,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "DESIGN_SYSTEM.md",
+      "bytes": 1194,
+      "sha256": "ffb83d4ac2c883999c3096c8c9a61dea9f229553b8d428d5ff14c1032b145114",
+      "lines": 29,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1078,
+      "sha256": "a37a58ccae392e7efd69865bb928f7f89f5f12db2679baf45b921839919e0407",
+      "lines": 21,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "Makefile",
+      "bytes": 631,
+      "sha256": "1a3a82a472a89525848a1ec614c07921a577b0af802a8cf02a805990728d3123",
+      "lines": 28,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "README.md",
+      "bytes": 12299,
+      "sha256": "4252ff89f00883408ce2cf03c7cc8f0362571ae37a1625f153d4821b101b4ae2",
+      "lines": 244,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "RESEARCH_ALIGNMENT.md",
+      "bytes": 2815,
+      "sha256": "c641b455040990a9e96bf5c76acb12d311a26c050dee91b2c63538292a46bb78",
+      "lines": 42,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "SECURITY.md",
+      "bytes": 1259,
+      "sha256": "38cfc863398418236c80cb8470f041207179f38506692113b1997622e50c04dd",
+      "lines": 16,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "THIRD_PARTY_LICENSES.md",
+      "bytes": 758,
+      "sha256": "13b78d31a6f9b740948a63ef475add50ae458c72af97d4414beebcb82aa43746",
+      "lines": 15,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/.dockerignore",
+      "bytes": 175,
+      "sha256": "03628f319af69ef8eff894da01ed67fcb15269a709755500f67d0816d6deaf23",
+      "lines": 19,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/.env.example",
+      "bytes": 898,
+      "sha256": "937a1c23a5ec0317791ec3e47e398447a2ca0b5e86ce17c4c517b642e2cc57d0",
+      "lines": 34,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/.python-version",
+      "bytes": 5,
+      "sha256": "a876e0b10411037a012498b9fe18d9bc1df32ed8b722a13564dc944ddcfd9135",
+      "lines": 1,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/Dockerfile",
+      "bytes": 875,
+      "sha256": "a266b2eddf4221fff56e9478902c0ea9d3b5b25ee2f5386f4a4beee54d5bd77a",
+      "lines": 16,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": 0,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/core/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": 0,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/core/cache.py",
+      "bytes": 2906,
+      "sha256": "318d7f484d5499803295157da8dd976aae263e4e757fb55c84144e50e231df3b",
+      "lines": 99,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/core/config.py",
+      "bytes": 3927,
+      "sha256": "88872f423ae2fb224deb78fcacbc18357cf3f598495a116dfee5ad8d4e0f664a",
+      "lines": 105,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/core/errors.py",
+      "bytes": 1888,
+      "sha256": "fd7c2a6ad30a896eb43c6fffbd593d6321241d9967f7fadaf6e2977304a07bdc",
+      "lines": 52,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/core/logging.py",
+      "bytes": 402,
+      "sha256": "abdab2064df64a129d76208cca6c93496fcd9db5eee13ff6184d2ff2326586d2",
+      "lines": 15,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/core/middleware.py",
+      "bytes": 2290,
+      "sha256": "e5248aec9e69bed75a556cc8348629780a2ff28c9927e03740e114aa5717400b",
+      "lines": 59,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/core/pagination.py",
+      "bytes": 413,
+      "sha256": "e0352443d312ce9ec638b97ad49dbd5c36ead6942c9e521a8e74ebb227a4c13c",
+      "lines": 18,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/core/security.py",
+      "bytes": 4211,
+      "sha256": "ab4ca101fc64d85ea5fa3fd7a6da8fdd065c5de86fd2fbbf60cefaf863076c28",
+      "lines": 117,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/core/time.py",
+      "bytes": 253,
+      "sha256": "278ed1e4ac13f5f6b82e79d1c20a21b8c6d18cf96685a7eef364a93319e84ee4",
+      "lines": 7,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/db/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": 0,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/db/mongo.py",
+      "bytes": 10012,
+      "sha256": "2e935e2d7bb59b4a3e4a15d8ecd67d576d671ad5b3090923073f040aa002a8da",
+      "lines": 257,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/main.py",
+      "bytes": 4886,
+      "sha256": "0d22020e64ea479236428dc834b3e457ae3546585befe1fd7e7f2c83eb57cbcc",
+      "lines": 144,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/ml/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": 0,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/ml/engine.py",
+      "bytes": 5657,
+      "sha256": "aae10746850801c3231bdd8c7ce787d29a8f663f4d9a569b666c37a56b7cae3b",
+      "lines": 160,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/ml/features.py",
+      "bytes": 4886,
+      "sha256": "9338ebd434cff982014ea90afcd36e78681479df843725e1b8f3b21b7bab3525",
+      "lines": 128,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/ml/supervised.py",
+      "bytes": 12766,
+      "sha256": "d5ef5f3efd88d362e3b046355f58df1d7afbbfeb0e10025c63675570be3e3ee7",
+      "lines": 295,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/ml/utils.py",
+      "bytes": 423,
+      "sha256": "2640be83af79223e0ce67027febdfb3e6727403c3cf8dc0da8547a19dcede564",
+      "lines": 12,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/repositories/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": 0,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/repositories/anomalies.py",
+      "bytes": 3149,
+      "sha256": "114183432fa9531cd3a042de3e91e92539f06900692719b2eea549d10352203c",
+      "lines": 83,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/repositories/audit.py",
+      "bytes": 1585,
+      "sha256": "35637312ffb14cff2be6bbc76bedebabcd794e6182f231d014e0bdc59974312c",
+      "lines": 51,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/repositories/auth.py",
+      "bytes": 3615,
+      "sha256": "904b5c782eff05c8b5e99cd535a6a2e1fffdec4cab6a5aa44edff4ffab0f7c8b",
+      "lines": 98,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/repositories/base.py",
+      "bytes": 286,
+      "sha256": "062e7287cf474e9ce0364af379ad116355858d4f5febbf9dc878efe33472193f",
+      "lines": 16,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/repositories/datasets.py",
+      "bytes": 2021,
+      "sha256": "78a0601b2e7dfa4b852c091b926c38390958f9a174378f6aa578f2c8f1268e5a",
+      "lines": 56,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/repositories/leases.py",
+      "bytes": 1235,
+      "sha256": "9618b6585344698cfeed4cf113e930a0f593685fb45fb315b23a2179e64bc47a",
+      "lines": 32,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/repositories/models.py",
+      "bytes": 3001,
+      "sha256": "1fa192c317ffc19c80aa3e06d5e3d3a5d74f2c5919d886e780c4cef6430a2c7d",
+      "lines": 83,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/repositories/profiles.py",
+      "bytes": 3839,
+      "sha256": "5c0268bd729f7ca93efa2be4d6bab17b1e90c24d59d48b06787ef177234e9ba4",
+      "lines": 102,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/repositories/reviews.py",
+      "bytes": 1362,
+      "sha256": "48f66fc989354add0c4ec224dfb248f338c3543c625cdf02bb0dbfc45ecd23f7",
+      "lines": 37,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/repositories/settings.py",
+      "bytes": 1125,
+      "sha256": "a06772bc2c7f592382d2247d03150c906920ad4b1907fe8c4cb1edc9ec0c5b14",
+      "lines": 30,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/repositories/transactions.py",
+      "bytes": 7576,
+      "sha256": "7a0933dcb38595f76d167535bea557688ba857467f05458e8709292e56598579",
+      "lines": 188,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/repositories/users.py",
+      "bytes": 1596,
+      "sha256": "e30d4865365ebbff975879b45115ea9155c6b3d34a64679832d874983dff8d55",
+      "lines": 45,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/routes/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": 0,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/routes/analytics.py",
+      "bytes": 2951,
+      "sha256": "f45a8a8c0cf1fa80f5e3d6d7da8fce12f3b237d1c734361e5e0832c152bc9329",
+      "lines": 83,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/routes/anomalies.py",
+      "bytes": 939,
+      "sha256": "ae7f23278bf65561fce46214bd6f30663194aa4ec245c690fad9a42b15892483",
+      "lines": 24,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/routes/audit.py",
+      "bytes": 825,
+      "sha256": "41d964ae64858333f6b1b4ccaf068d0f4a4c81d194c6779ca8b275d107e3e890",
+      "lines": 23,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/routes/auth.py",
+      "bytes": 4034,
+      "sha256": "c3b3c9efd00303a3e2a6026ed34b758ddadbdf5cd772b08a428926f47a75f597",
+      "lines": 112,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/routes/datasets.py",
+      "bytes": 4434,
+      "sha256": "a8c82a3e36c7403c0192ed4043a6c4584a572f3256e371e6d296a1ab5fc08193",
+      "lines": 110,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/routes/models.py",
+      "bytes": 3766,
+      "sha256": "4a4bd804e6ad085b89388fafd2842c19c16c03ec4006f807b933cc232d65c976",
+      "lines": 103,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/routes/profiles.py",
+      "bytes": 2663,
+      "sha256": "f4f745694b56523d20990d25bdfdbba376f310d1a5f7a01e573279061903dd5f",
+      "lines": 65,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/routes/reviews.py",
+      "bytes": 1743,
+      "sha256": "695f74b85f11407f839db50792ffb6254db15d8da0a9c2a67d07d3694540dea5",
+      "lines": 45,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/routes/supervised.py",
+      "bytes": 3777,
+      "sha256": "40961f2b99b450e755712e97c4775b9177c29c5834405958d50a4f8d3df2aed7",
+      "lines": 98,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/routes/transactions.py",
+      "bytes": 1661,
+      "sha256": "ac05b548e8ff063dc0011c4c22e317d11e5b9c44aaa1bd87f8ec5e934d48bd05",
+      "lines": 42,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/routes/users.py",
+      "bytes": 2751,
+      "sha256": "e042f691c8d089115cb5fda331ffa4435e36d576af3b4ff8983e2709e7542f41",
+      "lines": 74,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/run.py",
+      "bytes": 461,
+      "sha256": "d1420a555aee33dd22abfa445ecd8b8aa53bdf6f22aed0e4ff280614cb098570",
+      "lines": 21,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/schemas/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": 0,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/schemas/analytics.py",
+      "bytes": 1551,
+      "sha256": "62fb2dc217d72ab8ce7187e8dbf5b9f4d11e5795bc21c6d1bedf6fb4a0c03a67",
+      "lines": 68,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/schemas/anomalies.py",
+      "bytes": 591,
+      "sha256": "b57f0bd98faf3dd6a2069acf06e79d4cf8c255f936ba428dae82edba55b383d8",
+      "lines": 27,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/schemas/audit.py",
+      "bytes": 411,
+      "sha256": "a01e002af121ec78ae7037f2c317df47ae49753cdbabee93f1815f190dcc3960",
+      "lines": 21,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/schemas/auth.py",
+      "bytes": 895,
+      "sha256": "ef1c5b3ee931f72c91562075f684225319e8b687b53a39e321c3f14e475ee5ca",
+      "lines": 44,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/schemas/common.py",
+      "bytes": 622,
+      "sha256": "a2565d36b0b1384e75fd7995ee8cf1940fc107b02d0e22c226fa960ea28c45cf",
+      "lines": 33,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/schemas/datasets.py",
+      "bytes": 800,
+      "sha256": "deea71c9ac8e431a73f1525a6a8eeb52f3c9b8041e2ca859539cde5741bbd06e",
+      "lines": 42,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/schemas/enums.py",
+      "bytes": 760,
+      "sha256": "6c91f63cb2fd206ecc333cc0e75c5de54caa6353e91bf88841ea167ce97e61f2",
+      "lines": 35,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/schemas/explanations.py",
+      "bytes": 631,
+      "sha256": "60b3a9c0958edc20c266dc2ce6bf24ed0a316baea73dafa243d094b1e821a65a",
+      "lines": 26,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/schemas/models.py",
+      "bytes": 1044,
+      "sha256": "95a86740cf7df88e1a366887887e3cea63e49126c363bba1dbe6b6663bfacbef",
+      "lines": 44,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/schemas/profiles.py",
+      "bytes": 1744,
+      "sha256": "dfcfcce14373da4f271e97a38689d6be780ab7138b381af328902bc5ffda3c44",
+      "lines": 76,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/schemas/reviews.py",
+      "bytes": 517,
+      "sha256": "21b8c4c750e609f1af87ddb9a099190657ce955fe28c14fda9f31a0b10f9938e",
+      "lines": 27,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/schemas/transactions.py",
+      "bytes": 2629,
+      "sha256": "5626c89ab12cda23182e7a1a2a69392e1c4879a2a3999c45a463d571434a78b7",
+      "lines": 82,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/schemas/users.py",
+      "bytes": 560,
+      "sha256": "fd3348980232d2dd6d7516af1120cb226f8223d75d86260497408f2520d5d0a8",
+      "lines": 30,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/services/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": 0,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/services/analytics_service.py",
+      "bytes": 4797,
+      "sha256": "d234d3de5af0b26cfb592a1e689ce6c1150dbedd25ec043bf26c80cd9357de5c",
+      "lines": 107,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/services/anomaly_service.py",
+      "bytes": 1642,
+      "sha256": "0353b5b1843f14cc774af2de51a95a60850611087cb18fde4218ed8de4b8570e",
+      "lines": 40,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/services/assistant_service.py",
+      "bytes": 9886,
+      "sha256": "48dae5f6241b82d115f02239d9425b63d1065904a3377236ea6f3ad76dba8a54",
+      "lines": 223,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/services/audit_service.py",
+      "bytes": 1203,
+      "sha256": "131fa8241ee1641531dcda30cdb859eb7f92133c734bcc6604f6de63ef6a7307",
+      "lines": 37,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/services/auth_service.py",
+      "bytes": 6320,
+      "sha256": "4cc9035786c5fc1dbda2cbc6c93f860b58f74e3d003d21ebb9b48d31380deb7d",
+      "lines": 149,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/services/bundle_service.py",
+      "bytes": 16019,
+      "sha256": "8f06bd4c15077210ff28f68c2bf8ccc0326c5b010b42fdf428dcbff1c8a79bf5",
+      "lines": 329,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/services/dataset_service.py",
+      "bytes": 9751,
+      "sha256": "778e4fe5289f78e7ce20d8218b44f5bccf549463e64c45b51c8779753a1205ce",
+      "lines": 251,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/services/dependencies.py",
+      "bytes": 4947,
+      "sha256": "cad60489479a622dfd9edd5fdac87144d559d8dbcf7608755dced5b56d2d1e0c",
+      "lines": 109,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/services/insight_service.py",
+      "bytes": 3778,
+      "sha256": "1ac91698b2ee5e979018387fbb17a0ef09fc8767c6cbba35106432b9c9c5b83d",
+      "lines": 82,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/services/model_service.py",
+      "bytes": 13036,
+      "sha256": "ee03e4a3a51740fdd121bcbd55da98d2fa02f69e2aad1e78326615aef2e6107b",
+      "lines": 307,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/services/payment_explanation.py",
+      "bytes": 10783,
+      "sha256": "314986595c96bba3ed9120bd09fe0593d55f4dcfb7f0fd2dc0240813aa5139fa",
+      "lines": 247,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/services/profile_service.py",
+      "bytes": 2851,
+      "sha256": "a796b400cb1682e2f9395cdcfcad96cf3ce46fb180a8c8aac88b063624042332",
+      "lines": 58,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/services/review_service.py",
+      "bytes": 2933,
+      "sha256": "24332b0f6c082a691d8f9c82bb80515dab0f180f17b69f8e2655fa6e0a025cc0",
+      "lines": 79,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/services/transaction_service.py",
+      "bytes": 2867,
+      "sha256": "83d3122c2545ca5d0cdd690cef1ad62234db8664bc43832fe142fafb90876d9e",
+      "lines": 61,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/app/services/user_service.py",
+      "bytes": 3344,
+      "sha256": "a04c4306f59a5a8b06730998d2aca197e7c7e575803ecd6df5626a0bcf0a8938",
+      "lines": 75,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/pyproject.toml",
+      "bytes": 1384,
+      "sha256": "3e7476f9ebe3ca96ee67e40fed66b717a785221e4fd04b042c0359f1275929f1",
+      "lines": 58,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/requirements-dev.in",
+      "bytes": 212,
+      "sha256": "4ac17b0b0cebfc3c724cc97ebc910f7671f818fee43b538a92f301f9b6411c11",
+      "lines": 12,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/requirements-dev.lock",
+      "bytes": 150693,
+      "sha256": "9a7f3085d4cdbe4447525535a595d447f8fd5866853d7fa9bfe975054755224e",
+      "lines": 1985,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/requirements-dev.txt",
+      "bytes": 26,
+      "sha256": "cfc463d6624c6e1554de02433a1d953543ba86f55d320b735cc0e162300a0687",
+      "lines": 1,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/requirements-optional.txt",
+      "bytes": 75,
+      "sha256": "4d85fc6643ac61b7f26ac6690930fa307f3dd3d903611076d32e0685aa8e418d",
+      "lines": 2,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/requirements.in",
+      "bytes": 349,
+      "sha256": "dc1afe5d0dec762d7272cf06e0107486a3496e0b5461d271f48561065d715eb8",
+      "lines": 17,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/requirements.lock",
+      "bytes": 93804,
+      "sha256": "ddbc78fe26d0bf08bfdc9c2d3e5848249390269cc76788700b6b6599db5ceb6a",
+      "lines": 1202,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/requirements.txt",
+      "bytes": 22,
+      "sha256": "8560d082bc50db32d72eb60a67761538efaadfa1203944b4bdfeadbb1b01a4ee",
+      "lines": 1,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/scripts/bootstrap_local_mongo.py",
+      "bytes": 1693,
+      "sha256": "b21363b4d79769cc929a8d36da55ca2fb59a6cce876ba967efcb0f5e4db6e850",
+      "lines": 53,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/scripts/check_indexes.py",
+      "bytes": 1444,
+      "sha256": "184a308d4eb9a9c996c11b035b8eb83d922c95aa543b1a6b2f0681df701b5838",
+      "lines": 47,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/scripts/create_local_admin.py",
+      "bytes": 1719,
+      "sha256": "02c04b39f2b773357ea682391b4c81d33029efc3a13acef304c29642475c45fd",
+      "lines": 52,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/scripts/create_user.py",
+      "bytes": 1801,
+      "sha256": "c2bbf20d6fab720509f78565a8ca43caab4657dd1a60ee9747079a7d4e23f734",
+      "lines": 54,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/scripts/export_openapi.py",
+      "bytes": 794,
+      "sha256": "dad53e7ef2d1824051ce1d68eb858270f50b91f96b15ce4fe82307a155f52ce2",
+      "lines": 25,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/scripts/fraud_classifier.py",
+      "bytes": 1486,
+      "sha256": "d2022949a426b5264f713bfb51fc162faac767c788200c8a8b4d8c188d1398cd",
+      "lines": 39,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/scripts/generate_dataset.py",
+      "bytes": 2026,
+      "sha256": "605a7a52acea7849be9c610967ddb6000dff8e7c7c3ee0bf30d327a8f48bfc70",
+      "lines": 52,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/scripts/generate_synthetic_pack.py",
+      "bytes": 19959,
+      "sha256": "553ba592ab9986e6ee280467f7f0d7beaa28bd3ac553fafa4d6ef1e4d75e6b67",
+      "lines": 436,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/scripts/provision_mongo.py",
+      "bytes": 1963,
+      "sha256": "3eee30dc3a16ba0b070f90e018f9f789748d5bcd96a439c2e818ce22bb19354b",
+      "lines": 59,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/scripts/setup_admin.py",
+      "bytes": 929,
+      "sha256": "0ac2dc5d11ca9d6336ffcd4dabd5a32474537dffcc20c9969b7a56aca1b8a4ac",
+      "lines": 26,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/tests/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": 0,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/tests/conftest.py",
+      "bytes": 2234,
+      "sha256": "1f74c8bd066cac07f96a34d420120fca676f3b8d2c4a711607456c6365e122b2",
+      "lines": 69,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/tests/test_audit_security.py",
+      "bytes": 11344,
+      "sha256": "c816772f538964ca961109dd40ecf6e50f89a8fe484d30cdd4afc83b403f73a3",
+      "lines": 273,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/tests/test_automatic_models.py",
+      "bytes": 5886,
+      "sha256": "cc9b039dadd36cd52f719873b332beb9996aea63e202113db96ab8fd76305423",
+      "lines": 138,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/tests/test_bundle.py",
+      "bytes": 7615,
+      "sha256": "3ff916a7a5a424a7f794f5d65b025a05a24db9649b6ab64c5f8bb3489416a615",
+      "lines": 165,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/tests/test_bundle_provisioning.py",
+      "bytes": 1556,
+      "sha256": "165100510a9300d18e26a0de91962cf3360efeed60051a7a02869eef26bfb60c",
+      "lines": 33,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/tests/test_cache.py",
+      "bytes": 464,
+      "sha256": "1ba0c0aee2787d08b5d9cdfc53e15ddb0b1c234fa4fe66271bd54cb997836652",
+      "lines": 16,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/tests/test_dataset_validation.py",
+      "bytes": 2946,
+      "sha256": "56e9278faa43d20acfb19f3c83441065e2ad9d8e94d809df97327d3ad2f41a5a",
+      "lines": 92,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/tests/test_deployment_manifest.py",
+      "bytes": 677,
+      "sha256": "5abbf7fd7a3713686d9a2268175343c61fb401118107e234e6891ace07feeada",
+      "lines": 15,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/tests/test_insights.py",
+      "bytes": 5379,
+      "sha256": "ec3579962aeddf72def9bb06c6c2cedee466c68aeba457a6af440f30cbd7c969",
+      "lines": 123,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/tests/test_integration.py",
+      "bytes": 8812,
+      "sha256": "3d334672c72683d0e9af51302a8ad4b5fd24e958985793026a71ee11df07ff16",
+      "lines": 226,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/tests/test_ml.py",
+      "bytes": 2518,
+      "sha256": "9f929794cb5fdb309b8455a116e537585b9785f9b56d2f506627928dd9130c2d",
+      "lines": 73,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/tests/test_mongo_dates.py",
+      "bytes": 1193,
+      "sha256": "63ed7ecd5d9642703bdd42569c3f0d173cfd9ed12c6eaa524887251b4771bb81",
+      "lines": 33,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/tests/test_payment_explanation.py",
+      "bytes": 5454,
+      "sha256": "8aecd1426c6d6952f8fc5e4343796f12d91fe76b1f173582f6eef15617ded57a",
+      "lines": 145,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/tests/test_profiles_assistant.py",
+      "bytes": 8402,
+      "sha256": "02c3b317e73cff79aa6832070ab140c427fb09a0eeda98d7492e564173b2fb96",
+      "lines": 221,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/tests/test_review_service.py",
+      "bytes": 2041,
+      "sha256": "949eed0d6f71a4acd53e7b99def2ab2f48ce4024bd104e0d806b5a0742fa98f7",
+      "lines": 73,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/tests/test_search.py",
+      "bytes": 1018,
+      "sha256": "11bda60161c891db26b08fbb46d2786050082e7f0cee9c7dde5dc8d318f9b414",
+      "lines": 29,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/tests/test_security.py",
+      "bytes": 1403,
+      "sha256": "f7e37b870e7aff1c841dc62f29707ef6bcb80f4a2ad358b7137c34b92728af31",
+      "lines": 40,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/tests/test_supervised.py",
+      "bytes": 6258,
+      "sha256": "4206bf375e1c00d97a628c80442d66ea2d673e6201e411353c3818cb696a965b",
+      "lines": 153,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/tests/test_synthetic_pack.py",
+      "bytes": 4171,
+      "sha256": "bb3c66302372fe0f22023b7b93dde5c4b61492a77db33c4f576290a6c3c3e636",
+      "lines": 89,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "backend/tests/test_transaction_evidence.py",
+      "bytes": 3039,
+      "sha256": "9c242196482b5568c1f1c3acbc976a3dd42c0ee1b9ecf782b7cb74a25ffd048a",
+      "lines": 69,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "data/public_fund_demo.csv",
+      "bytes": 463186,
+      "sha256": "7fc71c4d205a94a04cc1d130075c769ce394964180a6133faf0b582451e6d9f1",
+      "lines": 4001,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "data/synthetic_10000.zip",
+      "bytes": 4379488,
+      "sha256": "972f5f013ce0a2e9e803cfe3b4ae1db1cb4ad083a9d056ee0b67d1d6d5027096",
+      "inspection": "metadata only; private values/binary content not reproduced"
+    },
+    {
+      "path": "data/synthetic_10000/README.md",
+      "bytes": 4241,
+      "sha256": "136be2f8327fb73c4a59bfa80fbe717ab49bc4c190aa41c9b31ff5cecd2552aa",
+      "lines": 70,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "data/synthetic_10000/agencies.csv",
+      "bytes": 1298438,
+      "sha256": "f2003d2a2fafa1bb671e9cdc599ed9b24297c139c8d084fab6c9135064b234ce",
+      "lines": 10001,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "data/synthetic_10000/agency_labels.csv",
+      "bytes": 850179,
+      "sha256": "b3579c85e9179a6436179544cb9f906a14c4cc1f53f2f4902880eff8558909c5",
+      "lines": 10001,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "data/synthetic_10000/manifest.json",
+      "bytes": 1768,
+      "sha256": "3d57a8f15c67931a22c322d234f2f7885194b07fb1022c6998e9400368a6d648",
+      "lines": 60,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "data/synthetic_10000/temporal_splits.csv",
+      "bytes": 1600505,
+      "sha256": "0c9576fe05391179ae978e1f4c72e9ab59439fa6d5b378546fe7d369764f424a",
+      "lines": 50001,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "data/synthetic_10000/transaction_labels.csv",
+      "bytes": 5387717,
+      "sha256": "fc2b06807fa2075ebbedbd8203a6971efc2fa932484abcc7106857487844ea8e",
+      "lines": 50001,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "data/synthetic_10000/transactions.csv",
+      "bytes": 14692354,
+      "sha256": "2ebdfc5260c2e917c1baa46a436390b928796808c35bdd3c2c2dd3a057177d83",
+      "lines": 50001,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "data/synthetic_10000/vendor_labels.csv",
+      "bytes": 850186,
+      "sha256": "a2532633945e4964c70c3590e096d1cacae206e91035c6a44bbf7e343c4f2af9",
+      "lines": 10001,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "data/synthetic_10000/vendors.csv",
+      "bytes": 1039996,
+      "sha256": "62dbe3f0720905cbde80c7e346181521b9031f5d1eb3b03db7527acc08ed88de",
+      "lines": 10001,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "docker-compose.prod.yml",
+      "bytes": 3117,
+      "sha256": "19bf2e77e2472c59d44693b43982d8813224569bcddcdae23794c0bb9ec13e66",
+      "lines": 122,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "docker-compose.test.yml",
+      "bytes": 1374,
+      "sha256": "809346480dc7f9f810445a552eda69c7bce951a2a447cb8e3ca4a112db65e0f4",
+      "lines": 51,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "docker-compose.yml",
+      "bytes": 1578,
+      "sha256": "6434e14618d92f41edf9b36d370bb667cd6765f5c260b1a4b7b7efed745fc407",
+      "lines": 59,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "docs/API.md",
+      "bytes": 5496,
+      "sha256": "b547a81c954403854080ac56e4e2ba6a6615537e5995b8a3911c20cfbf8161c8",
+      "lines": 63,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "docs/AUDIT_REPORT.md",
+      "bytes": 12367,
+      "sha256": "9a318f91a4189dd1dfc6b57e8cf9555c41a54856867fc8071a8101028b17ad54",
+      "lines": 264,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "docs/AUTOMATIC_ANALYSIS.md",
+      "bytes": 2870,
+      "sha256": "014eeea900c73e6052d7def1b9fdeaa8bf8dac9cf6a599ccc293d0a445a631a9",
+      "lines": 40,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "docs/DEPLOYMENT_SECURITY.md",
+      "bytes": 6235,
+      "sha256": "b8326f9ab2dc4ae6ee996d520861ff080ebd9e613842bce7c77e3adbb9bc3180",
+      "lines": 103,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "docs/INVESTIGATION_EXPLANATIONS.md",
+      "bytes": 8025,
+      "sha256": "181076f6bd2dc7ba253d0923b9de706da0a19e2dc9fc018069708021796bd3c3",
+      "lines": 87,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "docs/MODEL_CARD.md",
+      "bytes": 1888,
+      "sha256": "d584b61a38961346c261b2ac06449261ce5c7a0c4bb060b89c2b1c42a916af56",
+      "lines": 29,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "docs/PATH.postman_collection.json",
+      "bytes": 7775,
+      "sha256": "a822d69660e99a76ff80563461c39ee8ace4e8a78f043421dfa14e87c5bfe1d6",
+      "lines": 336,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "docs/PRIVACY_AND_COMPLIANCE.md",
+      "bytes": 4060,
+      "sha256": "b9907ab6ef8fa5e968de0b655325523c99fa7a7f7c5edd7a93f2682410d1def6",
+      "lines": 57,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "docs/PROFILES_AND_OLLAMA.md",
+      "bytes": 9969,
+      "sha256": "1f33623d3aa0e0148a271cacdb67d638836810eef10859e560afef192a4b1b08",
+      "lines": 119,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "docs/SECRET_ROTATION.md",
+      "bytes": 2630,
+      "sha256": "74e3ac31a87f8ff4621a8ff1c919107d06dce0bba0f439e6d818e097ccc2f5ff",
+      "lines": 37,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "docs/SUPERVISED_CLASSIFIER.md",
+      "bytes": 8453,
+      "sha256": "cd72232b8f56556f3c9cc6df402ef8872d10d7a5745852c807b3b3817419bfb3",
+      "lines": 150,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "docs/VERCEL.md",
+      "bytes": 4946,
+      "sha256": "a7f6dc61087cf09d48910fc771c3350c33bf1a9ce5815eb857d87ceb393326e6",
+      "lines": 97,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "docs/licenses/allowlist.json",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "lines": 1,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "docs/licenses/npm.json",
+      "bytes": 90327,
+      "sha256": "f56400251d4197d6e180c408fcac6545a00f9ba500de85d274195ce7fd875171",
+      "lines": 2792,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "docs/licenses/python.json",
+      "bytes": 14384,
+      "sha256": "42eed744b8c19ab9dea938bd4bcba32c0f5dea49231951e94e7026f6048fd4d3",
+      "lines": 590,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "docs/openapi.json",
+      "bytes": 108703,
+      "sha256": "2305ba12f6a68a2f5409f67eb202aa3fb54c302990d04d35adebea44296d1995",
+      "lines": 4347,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/.dockerignore",
+      "bytes": 213,
+      "sha256": "cfea2386c879c7a2697c1012b57950949fd0eacee6165fb6bf893ba7a25d0381",
+      "lines": 20,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/.env.example",
+      "bytes": 77,
+      "sha256": "03e91d7bd330d749541c265e62ddc557d5f97ac91ef2797287b25a1e9dd20dee",
+      "lines": 2,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/.prettierignore",
+      "bytes": 63,
+      "sha256": "4a690f0dfacfdbdd510106b95e163fe9f077301ca6de85ffebeafd4a1da88058",
+      "lines": 5,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/.prettierrc.json",
+      "bytes": 106,
+      "sha256": "c043a3fc85f17fe1d1e4198de8387969cb1d2bc6dd921f3c16444579fc797aa4",
+      "lines": 7,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/Dockerfile",
+      "bytes": 598,
+      "sha256": "fa1dc1b46ddebb44472b9f66034f25246b00dadc842658040b0e61bfddc2e990",
+      "lines": 14,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/e2e/path.spec.js",
+      "bytes": 2464,
+      "sha256": "ef6b1460ff3d817d2b307f5194a577acf944f0316f778ef52427eab1e8711406",
+      "lines": 50,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/eslint.config.js",
+      "bytes": 953,
+      "sha256": "29bb58a4bce9dba2be96ec55480a9ce1031b88b59205127131fb998057bcb696",
+      "lines": 29,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/index.html",
+      "bytes": 495,
+      "sha256": "c2d4aed4f819eee856b140929ae28579af99968ada1204a80e0e3fadeefb8c8c",
+      "lines": 14,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/nginx.conf",
+      "bytes": 1131,
+      "sha256": "d95bcb631b99e6ac0537c1b7f973c2d1cf1e79f4d166ccb59b1e33666f168923",
+      "lines": 31,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "bytes": 271755,
+      "sha256": "b7017adada689116e753431c12c534087dba8022db223f449885f443cc7b28de",
+      "lines": 7846,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/package.json",
+      "bytes": 1441,
+      "sha256": "ad4757333c5c0d56261c073cf383f8b0ec5d9a7e7321661bebe1f759be85b2ff",
+      "lines": 52,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/playwright.config.js",
+      "bytes": 383,
+      "sha256": "cf1a9c047b445d74294126c26e65471877a3f9cdf7c54dd404dcf2fdf5be95ee",
+      "lines": 13,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/postcss.config.js",
+      "bytes": 92,
+      "sha256": "fe78f76eb483fdc486e5f0ba4aabe66c85575aeec3c2d3e89f7024fc4632e67f",
+      "lines": 6,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/public/fonts/Inter-LICENSE.txt",
+      "bytes": 4380,
+      "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+      "lines": 92,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/public/fonts/InterVariable.woff2",
+      "bytes": 352240,
+      "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3",
+      "inspection": "metadata only; private values/binary content not reproduced"
+    },
+    {
+      "path": "frontend/src/App.jsx",
+      "bytes": 2272,
+      "sha256": "196abc824beb870445ec66587a609c45c94fa0ef796818906234ec914d08135f",
+      "lines": 58,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/components/AnalysisSummary.jsx",
+      "bytes": 4664,
+      "sha256": "a07d5019c10b90ea28e251767291b9590d06f929d0f4d3a5599517764496f485",
+      "lines": 117,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/components/AsyncState.jsx",
+      "bytes": 794,
+      "sha256": "da9ebd9fa19c0b8ddfc39f62945e389a2781fb1a5e0c97422482d29d3c369f92",
+      "lines": 33,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/components/AutomaticAnalysis.jsx",
+      "bytes": 3375,
+      "sha256": "090b8b1a7a7a38f268f6d686a44ea18c76f98be967bf9a318435d90622c49419",
+      "lines": 101,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/components/Badge.jsx",
+      "bytes": 336,
+      "sha256": "2d4dcaa80caa4ed0043a24509914ba39ca7d61c32e84c888e3742630d765884f",
+      "lines": 8,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/components/BundleImport.jsx",
+      "bytes": 4966,
+      "sha256": "44cba12f1aba8faa3774df9e9b66ea1ea7d9b7f02f9de8a5df5292d56bae3ba0",
+      "lines": 142,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/components/Charts.jsx",
+      "bytes": 1947,
+      "sha256": "002d94265d51a844ecc32640fd35ed2a84dc47b184d5a71436fe53d8fc446c8e",
+      "lines": 50,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/components/ClassifierEvaluation.jsx",
+      "bytes": 3166,
+      "sha256": "e37c3e81739910d2923edbefb71bd9db44539769bc788a07f1c5e65f52af4ff2",
+      "lines": 94,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/components/DataTable.jsx",
+      "bytes": 2292,
+      "sha256": "fbd8ba5edcd2175e3dfec245f02340b825817d307ac29110f0cae60132056a73",
+      "lines": 73,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/components/ErrorBoundary.jsx",
+      "bytes": 1043,
+      "sha256": "849a657d1251c016b0fb201d855f34a1064f9e2c347e89070a75ab9c1944f794",
+      "lines": 40,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/components/Icon.jsx",
+      "bytes": 1454,
+      "sha256": "b42154c6633fd2db95ede1e0bc4ce7ad4b31091868c86ef7e534debd892c078a",
+      "lines": 35,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/components/InvestigationAssistant.jsx",
+      "bytes": 3435,
+      "sha256": "0a2aede515608b9bd0bb3f4b458df7ac91452a8ccc67d061e6ccd996f880d587",
+      "lines": 103,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/components/Layout.jsx",
+      "bytes": 3874,
+      "sha256": "f9838a25daaf5b30ac266fcf1f161fbcd706f36d121ab224b27f504d42068491",
+      "lines": 113,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/components/PageHeader.jsx",
+      "bytes": 451,
+      "sha256": "ccccf16407bb0687f787a02bdc6aa165c2a3d64608bc14accfdf8e519d3b33b3",
+      "lines": 12,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/components/PaymentExplanation.jsx",
+      "bytes": 2225,
+      "sha256": "9df446dfcc8063ee464b914b598959359dc215db1895f51d529ff8e6a1f5bacd",
+      "lines": 68,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/components/ProjectContext.jsx",
+      "bytes": 911,
+      "sha256": "962c2e5f4dbef56c7c4aad706a5d0e69034a2ac295d51ef6903ce1969eca4421",
+      "lines": 23,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/components/RiskBadge.jsx",
+      "bytes": 544,
+      "sha256": "72e73a144eb37d46e7036b1272671878f12d0e58845ef9ff2aae8ed86b8de29f",
+      "lines": 16,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/components/ScoredPayments.jsx",
+      "bytes": 3804,
+      "sha256": "724d2ab0d32f73fbbdd4a8ae4ddcc843610c74b5361414e1cbb7f8e3fe1d4eaf",
+      "lines": 117,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/components/Sidebar.jsx",
+      "bytes": 1729,
+      "sha256": "c997d62681869460846ef03a104b6af8c6b12cd970f31bafc16cb7c164498b58",
+      "lines": 54,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/constants.js",
+      "bytes": 1207,
+      "sha256": "eea12592123d40779b157a2626ddfa8c55dbdfab9aa1fc1c55baa15434c56a2f",
+      "lines": 28,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/contexts/AuthContext.jsx",
+      "bytes": 2455,
+      "sha256": "6d65b1bff56345a03728bda2acf037f7d1a918dfd184e36743f14d3abfe435cf",
+      "lines": 83,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/contexts/ToastContext.jsx",
+      "bytes": 1435,
+      "sha256": "26a08d178152aec32c784ce1f2deee4332355d94d3cfd45ac2c35f5dc529132a",
+      "lines": 45,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/hooks/data.js",
+      "bytes": 1757,
+      "sha256": "8c759c577f310bec978f541aa7f312d8c58d642498dd0b8d1c3587f54304f605",
+      "lines": 57,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/hooks/useApi.js",
+      "bytes": 1195,
+      "sha256": "0873b1fdb7984ef7b91d3b9851829203510dab4d279ca3c30114bf75b1583797",
+      "lines": 34,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/hooks/useDebouncedValue.js",
+      "bytes": 335,
+      "sha256": "fd62abcccf78cf4a2a8e794cd9dd4af789f7e1d47bd31b05de55005323b2be35",
+      "lines": 10,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/index.css",
+      "bytes": 30395,
+      "sha256": "727edd67e6eb268e580f832af69283de362e1a3f4127c97c23972a76c5245e67",
+      "lines": 1712,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/lib.js",
+      "bytes": 900,
+      "sha256": "b5eaf4025258afaefaa16585ee57c9b68fdd3f13fed639cdcd88c039b56b61c4",
+      "lines": 30,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/main.jsx",
+      "bytes": 703,
+      "sha256": "99ab0eadbc6499ee6ace5fbeb2734dcce08fd33f48279e31f12c5c72b4577b73",
+      "lines": 25,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/pages/Admin.jsx",
+      "bytes": 4957,
+      "sha256": "b33ec7c919eade4db5a87f3661eec15924c4dd96209a5655ff1b25a372a003e7",
+      "lines": 148,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/pages/Analytics.jsx",
+      "bytes": 2273,
+      "sha256": "068143e2c8510130ac9fd709df1a098929a28455f7fb033ea712a7b44db6e0bd",
+      "lines": 66,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/pages/Anomalies.jsx",
+      "bytes": 2697,
+      "sha256": "2e5baf1d61e4a0bf7e9c7204aa99657ee10cd2f1b9bcd30102f2d451a65269ab",
+      "lines": 80,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/pages/ChangePassword.jsx",
+      "bytes": 2348,
+      "sha256": "9d59351f3c9033c3073107fc192fcf09e8a881b1370b43e1c05173c4b6099ab9",
+      "lines": 82,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/pages/Control.jsx",
+      "bytes": 5746,
+      "sha256": "a98bdffc8fbe65c2a85d2d4f8b089628f7685f303e031083fa64db4ef0a8e732",
+      "lines": 166,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/pages/Dashboard.jsx",
+      "bytes": 3151,
+      "sha256": "bd37a43a868b142850ca6e36e31601d9f7b39e909c9059338f728086f3e7ea9b",
+      "lines": 90,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/pages/Datasets.jsx",
+      "bytes": 6268,
+      "sha256": "265ed50a10a474b8204ac569d37b2cd2e900fffc7e9d95a167474528c3a77ae0",
+      "lines": 180,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/pages/Investigation.jsx",
+      "bytes": 13573,
+      "sha256": "a726a9a8b7a919396c44b0542c0dab142379c2d45c5c633f0a7762132e2815f1",
+      "lines": 361,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/pages/Login.jsx",
+      "bytes": 3049,
+      "sha256": "7534b6a516816e93864bb17c7df3dfc358a14bb64eea9175eefe862afd6df40f",
+      "lines": 89,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/pages/Profiles.jsx",
+      "bytes": 10462,
+      "sha256": "8686339786f9c3f2da8afa8e6c07bcd60d18e01cc96795d1a82ee15753720c57",
+      "lines": 310,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/pages/Queue.jsx",
+      "bytes": 3250,
+      "sha256": "22ee0fa9b05bf244494bc2b5ea385d70965ec9c9c4cd39439ff6c65f8190c564",
+      "lines": 94,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/pages/Transactions.jsx",
+      "bytes": 2796,
+      "sha256": "544a93ea4e3e41ebf10adb76fe5dba79d8874ae9817a06796aaa45d35ea36f23",
+      "lines": 85,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/services/api/client.js",
+      "bytes": 5227,
+      "sha256": "b42e44c3e0b55b8dd48e2b23b4937fb0ac284236f7e03ccfa062acfbdfecf93d",
+      "lines": 167,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/services/api/index.js",
+      "bytes": 178,
+      "sha256": "62af3f15a5ec81f5b39f71c7971960327073f8f2b96a47fb203c6cf2b232ffff",
+      "lines": 2,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/src/services/api/tokenStore.js",
+      "bytes": 220,
+      "sha256": "6ce51b0a9374f28318293fb661a2fb80d8277123384348d99ba315c9c843ab87",
+      "lines": 13,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/tailwind.config.js",
+      "bytes": 378,
+      "sha256": "b500eb61c803c8b13a1e85e654d8a63b760fb8763ed967242ea58e620dba74e4",
+      "lines": 18,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/tests/AppFlows.test.jsx",
+      "bytes": 21302,
+      "sha256": "302bb9de1f9908484591bfa6915787ede567c8d923e4737e9cfb37881f014565",
+      "lines": 493,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/tests/AutomaticAnalysis.test.jsx",
+      "bytes": 2712,
+      "sha256": "161d600b6444efa4d5331f48c2286c9ceb70d3cf2f571e565102fc0aab98c296",
+      "lines": 78,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/tests/BundleImport.test.jsx",
+      "bytes": 3752,
+      "sha256": "b15104051e6356cdece79a5cb144d5b7425709e6b996491851594f5abcadaa1c",
+      "lines": 93,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/tests/ClassifierEvaluation.test.jsx",
+      "bytes": 1325,
+      "sha256": "75979ead1dc6f2a2e85301b015cafbe1ebac9ea4ae9f289a8a4688a4a1c56c58",
+      "lines": 31,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/tests/DataTable.test.jsx",
+      "bytes": 387,
+      "sha256": "e48bfbcb313920db441a0c60aea3ac5053aca6d5cc72f010f7b484501db799d2",
+      "lines": 11,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/tests/Datasets.test.jsx",
+      "bytes": 1984,
+      "sha256": "4c44f0fbb530d49bfb2ff5c7f1e5457fd90184af413828a3ef95e109f3ae7e7c",
+      "lines": 51,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/tests/Investigation.test.jsx",
+      "bytes": 1667,
+      "sha256": "ad70cc80efb1e7b4e2e901dcd53f16aa5c15aececa605b047d3ed5122e352745",
+      "lines": 48,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/tests/Login.test.jsx",
+      "bytes": 1088,
+      "sha256": "ed4996472f1c1054017fdf6945e53e5d622b21230dceffb37c75bc39d5c6cbf3",
+      "lines": 31,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/tests/PaymentExplanation.test.jsx",
+      "bytes": 1770,
+      "sha256": "8d3d2225d8fc72b77d7c001877bdc5fcf9e60f7f47f47e5b36f6606c5dc6ed4f",
+      "lines": 37,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/tests/Profiles.test.jsx",
+      "bytes": 4538,
+      "sha256": "bb3e219ae7864f4fc5ebfac81bfd2f3f0221fc86effef2057c9c6a5962d964f4",
+      "lines": 118,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/tests/RouteGuard.test.jsx",
+      "bytes": 682,
+      "sha256": "c4c016cd120d6599c00687930cdc9cce0c039e5ca26dea9f4751384bd0d8c874",
+      "lines": 26,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/tests/Sidebar.test.jsx",
+      "bytes": 2018,
+      "sha256": "0769869e1b6b097de036eeef188ae44d5fda147d06e74c37f042480f77a79a51",
+      "lines": 56,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/tests/apiClient.test.js",
+      "bytes": 1779,
+      "sha256": "35a1ce77f774b08cb520853a46063d4a249a72a5f9aabe750487f59157b04324",
+      "lines": 60,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/tests/fixtures/investigation.json",
+      "bytes": 3590,
+      "sha256": "3eadbc57787b21415c32ba9fa4b6612ae7329e98e01f95f9fb0aea2352630a38",
+      "lines": 89,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/tests/setup.js",
+      "bytes": 279,
+      "sha256": "1e52ec7febefa83d195441e8a8c75a4bb2dd937481250c5b54c791d05dc90566",
+      "lines": 8,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/tests/testServer.js",
+      "bytes": 615,
+      "sha256": "9acb21889a91d25f355fbe90219526b89e2bfec8052a0e121fa754ed6e85aede",
+      "lines": 20,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/vite.config.js",
+      "bytes": 1047,
+      "sha256": "9f68c87588c5eea0bb8008f60ab50f383d1ea9ecdd9398e1cc1b600aaa22f8bc",
+      "lines": 40,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "frontend/vitest.config.js",
+      "bytes": 589,
+      "sha256": "5d12feb8a99bdca5790eaaef29e263ae1c437541057898e18303420ec685ea46",
+      "lines": 24,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "infra/caddy/Caddyfile",
+      "bytes": 783,
+      "sha256": "345aec7e4281bfae9a9de98e553e05a16a33769ecb7511dbf587e2b75e10b7d7",
+      "lines": 23,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "infra/mongo-init/01-create-app-user.sh",
+      "bytes": 176,
+      "sha256": "bf5a5fa6ce3978a2696f1081e7be5c47ec5f1f2ae66ca905f6e5526937105c0c",
+      "lines": 4,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "infra/mongo-init/app-user.js",
+      "bytes": 1683,
+      "sha256": "0ab4b68d68b9ef83e6ae170221bb3260bbea2f247af02df1f6d0ed24ad00dfbb",
+      "lines": 31,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "infra/mongo.env.example",
+      "bytes": 166,
+      "sha256": "b3c1f0fb95cc5327b03e3832be48f586ff0910ef64765835fb68cd5c1943c400",
+      "lines": 4,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "infra/redis.env.example",
+      "bytes": 53,
+      "sha256": "b7628af11efa6c588c6b29ec032534fe779a3556cb572699924d6901306d3a85",
+      "lines": 1,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "infra/verify-audit-role.js",
+      "bytes": 869,
+      "sha256": "0b5fe3eefc49b0b35a245af9a155a44b6ea0c8ace8cb68a5a97fde7688cb5a56",
+      "lines": 17,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "ollama_local.bat",
+      "bytes": 366,
+      "sha256": "5aef764420aa32c1df947a5de87531bde14ef7328290e33a0551e10b81f46b2a",
+      "lines": 12,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "scripts/check_licenses.py",
+      "bytes": 1065,
+      "sha256": "39d9bc88681377755bc97e67d95fdb38335d1cd8f6def6cedb92f791d4c74fe0",
+      "lines": 32,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "scripts/ci_env.py",
+      "bytes": 1332,
+      "sha256": "c4efc8f033c878605533aa199e94a101c8768471d66b07949216d8bf25c03629",
+      "lines": 38,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "scripts/smoke.py",
+      "bytes": 2094,
+      "sha256": "251f6cd8fdb09e6722bf40a8a08870a4dc5ade9d0828998fe48a25f70571c644",
+      "lines": 74,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "scripts/verify_secret_scan.py",
+      "bytes": 1535,
+      "sha256": "a7e3402bea79229e04ca836efdf6d4c999fcc6db9cfe849c448dab56bd6b6d12",
+      "lines": 50,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "setup-dev.ps1",
+      "bytes": 1597,
+      "sha256": "18217153b88a1695a0ee150e887dbf172fb473865490f2db534ac785af5ed671",
+      "lines": 28,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "start-local.ps1",
+      "bytes": 2493,
+      "sha256": "38f8b6636366c3b68fe6107c81a23b0682ec2f0dc8099bfab93f2767666b1196",
+      "lines": 49,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "start-ollama.ps1",
+      "bytes": 2095,
+      "sha256": "1ce49daa86bd5fea70500b833e3cea983a7a002e9452ae1d7020b07040250ac8",
+      "lines": 42,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "start_backend.bat",
+      "bytes": 633,
+      "sha256": "a5d6eec859753758119dee311191c3b092006d0c58bcd77cae2dad3798c85428",
+      "lines": 18,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "start_frontend.bat",
+      "bytes": 145,
+      "sha256": "2e0e368fe86a42ad8e4a312eba45fe72fa18f8fff90451ce84b1b81ff355e04b",
+      "lines": 8,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "start_path.bat",
+      "bytes": 116,
+      "sha256": "c81b36fb2d813f2703fd512ff333475c96fc79ed12bdb20353086aa4e7d8aa67",
+      "lines": 4,
+      "inspection": "structural scan; detailed review for cited findings"
+    },
+    {
+      "path": "vercel.json",
+      "bytes": 1596,
+      "sha256": "d39c144c46eff4677acde5cb1a76f003ccb4d1dd2574d5c979dc275981885a17",
+      "lines": 78,
+      "inspection": "structural scan; detailed review for cited findings"
+    }
+  ],
+  "file_count": 259,
+  "areas": {
+    ".editorconfig": 1,
+    ".env.example": 1,
+    ".github": 3,
+    ".gitignore": 1,
+    ".pre-commit-config.yaml": 1,
+    ".secrets.baseline": 1,
+    ".vercelignore": 1,
+    "CONTRIBUTING.md": 1,
+    "DESIGN_SYSTEM.md": 1,
+    "LICENSE": 1,
+    "Makefile": 1,
+    "README.md": 1,
+    "RESEARCH_ALIGNMENT.md": 1,
+    "SECURITY.md": 1,
+    "THIRD_PARTY_LICENSES.md": 1,
+    "backend": 117,
+    "data": 11,
+    "docker-compose.prod.yml": 1,
+    "docker-compose.test.yml": 1,
+    "docker-compose.yml": 1,
+    "docs": 16,
+    "frontend": 77,
+    "infra": 6,
+    "ollama_local.bat": 1,
+    "scripts": 4,
+    "setup-dev.ps1": 1,
+    "start-local.ps1": 1,
+    "start-ollama.ps1": 1,
+    "start_backend.bat": 1,
+    "start_frontend.bat": 1,
+    "start_path.bat": 1,
+    "vercel.json": 1
+  },
+  "routes": [
+    {
+      "file": "backend/app/main.py",
+      "line": 116,
+      "method": "GET",
+      "path": "/health",
+      "handler": "health",
+      "roles": [
+        "public or inherited dependency; review"
+      ]
+    },
+    {
+      "file": "backend/app/main.py",
+      "line": 121,
+      "method": "GET",
+      "path": "/health/live",
+      "handler": "health_live",
+      "roles": [
+        "public or inherited dependency; review"
+      ]
+    },
+    {
+      "file": "backend/app/main.py",
+      "line": 126,
+      "method": "GET",
+      "path": "/health/ready",
+      "handler": "health_ready",
+      "roles": [
+        "public or inherited dependency; review"
+      ]
+    },
+    {
+      "file": "backend/app/routes/analytics.py",
+      "line": 30,
+      "method": "GET",
+      "path": "/api/analytics/insights",
+      "handler": "insights",
+      "roles": [
+        "analyst",
+        "reviewer",
+        "admin"
+      ]
+    },
+    {
+      "file": "backend/app/routes/analytics.py",
+      "line": 46,
+      "method": "GET",
+      "path": "/api/analytics/summary",
+      "handler": "summary",
+      "roles": [
+        "analyst",
+        "reviewer",
+        "admin"
+      ]
+    },
+    {
+      "file": "backend/app/routes/analytics.py",
+      "line": 59,
+      "method": "GET",
+      "path": "/api/analytics/trend",
+      "handler": "trend",
+      "roles": [
+        "analyst",
+        "reviewer",
+        "admin"
+      ]
+    },
+    {
+      "file": "backend/app/routes/analytics.py",
+      "line": 74,
+      "method": "GET",
+      "path": "/api/analytics/breakdown",
+      "handler": "breakdown",
+      "roles": [
+        "analyst",
+        "reviewer",
+        "admin"
+      ]
+    },
+    {
+      "file": "backend/app/routes/anomalies.py",
+      "line": 18,
+      "method": "GET",
+      "path": "/api/anomalies",
+      "handler": "list_anomalies",
+      "roles": [
+        "analyst",
+        "reviewer",
+        "admin"
+      ]
+    },
+    {
+      "file": "backend/app/routes/audit.py",
+      "line": 18,
+      "method": "GET",
+      "path": "/api/audit",
+      "handler": "list_audit_logs",
+      "roles": [
+        "admin"
+      ]
+    },
+    {
+      "file": "backend/app/routes/auth.py",
+      "line": 49,
+      "method": "POST",
+      "path": "/api/auth/login",
+      "handler": "login",
+      "roles": [
+        "public or inherited dependency; review"
+      ]
+    },
+    {
+      "file": "backend/app/routes/auth.py",
+      "line": 71,
+      "method": "POST",
+      "path": "/api/auth/refresh",
+      "handler": "refresh",
+      "roles": [
+        "public or inherited dependency; review"
+      ]
+    },
+    {
+      "file": "backend/app/routes/auth.py",
+      "line": 84,
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "handler": "logout",
+      "roles": [
+        "public or inherited dependency; review"
+      ]
+    },
+    {
+      "file": "backend/app/routes/auth.py",
+      "line": 96,
+      "method": "GET",
+      "path": "/api/auth/me",
+      "handler": "me",
+      "roles": [
+        "public or inherited dependency; review"
+      ]
+    },
+    {
+      "file": "backend/app/routes/auth.py",
+      "line": 101,
+      "method": "POST",
+      "path": "/api/auth/change-password",
+      "handler": "change_password",
+      "roles": [
+        "public or inherited dependency; review"
+      ]
+    },
+    {
+      "file": "backend/app/routes/datasets.py",
+      "line": 34,
+      "method": "POST",
+      "path": "/api/datasets/bundle",
+      "handler": "upload_bundle",
+      "roles": [
+        "admin"
+      ]
+    },
+    {
+      "file": "backend/app/routes/datasets.py",
+      "line": 67,
+      "method": "POST",
+      "path": "/api/datasets/upload",
+      "handler": "upload_dataset",
+      "roles": [
+        "admin"
+      ]
+    },
+    {
+      "file": "backend/app/routes/datasets.py",
+      "line": 93,
+      "method": "GET",
+      "path": "/api/datasets",
+      "handler": "list_datasets",
+      "roles": [
+        "analyst",
+        "reviewer",
+        "admin"
+      ]
+    },
+    {
+      "file": "backend/app/routes/datasets.py",
+      "line": 101,
+      "method": "DELETE",
+      "path": "/api/datasets/{dataset_id}",
+      "handler": "delete_dataset",
+      "roles": [
+        "admin"
+      ]
+    },
+    {
+      "file": "backend/app/routes/models.py",
+      "line": 21,
+      "method": "GET",
+      "path": "/api/models/automatic",
+      "handler": "automatic_status",
+      "roles": [
+        "analyst",
+        "reviewer",
+        "admin"
+      ]
+    },
+    {
+      "file": "backend/app/routes/models.py",
+      "line": 33,
+      "method": "POST",
+      "path": "/api/models/automatic",
+      "handler": "automatic_retry",
+      "roles": [
+        "analyst",
+        "reviewer",
+        "admin"
+      ]
+    },
+    {
+      "file": "backend/app/routes/models.py",
+      "line": 71,
+      "method": "POST",
+      "path": "/api/models/run",
+      "handler": "run_model_job",
+      "roles": [
+        "analyst",
+        "reviewer",
+        "admin"
+      ]
+    },
+    {
+      "file": "backend/app/routes/models.py",
+      "line": 98,
+      "method": "GET",
+      "path": "/api/models/jobs/{job_id}",
+      "handler": "get_model_job",
+      "roles": [
+        "analyst",
+        "reviewer",
+        "admin"
+      ]
+    },
+    {
+      "file": "backend/app/routes/profiles.py",
+      "line": 29,
+      "method": "GET",
+      "path": "/api/profiles/{kind}",
+      "handler": "profiles",
+      "roles": [
+        "public or inherited dependency; review"
+      ]
+    },
+    {
+      "file": "backend/app/routes/profiles.py",
+      "line": 43,
+      "method": "GET",
+      "path": "/api/profiles/{kind}/detail",
+      "handler": "profile_detail",
+      "roles": [
+        "public or inherited dependency; review"
+      ]
+    },
+    {
+      "file": "backend/app/routes/profiles.py",
+      "line": 55,
+      "method": "POST",
+      "path": "/api/assistant/explain",
+      "handler": "assistant",
+      "roles": [
+        "public or inherited dependency; review"
+      ]
+    },
+    {
+      "file": "backend/app/routes/reviews.py",
+      "line": 19,
+      "method": "GET",
+      "path": "/api/reviews",
+      "handler": "list_reviews",
+      "roles": [
+        "analyst",
+        "reviewer",
+        "admin"
+      ]
+    },
+    {
+      "file": "backend/app/routes/reviews.py",
+      "line": 28,
+      "method": "PUT",
+      "path": "/api/reviews/{transaction_id}",
+      "handler": "update_review",
+      "roles": [
+        "reviewer",
+        "admin"
+      ]
+    },
+    {
+      "file": "backend/app/routes/supervised.py",
+      "line": 24,
+      "method": "GET",
+      "path": "/api/models/supervised/evaluation",
+      "handler": "evaluation",
+      "roles": [
+        "analyst",
+        "reviewer",
+        "admin"
+      ]
+    },
+    {
+      "file": "backend/app/routes/supervised.py",
+      "line": 62,
+      "method": "GET",
+      "path": "/api/models/supervised/payments",
+      "handler": "payments",
+      "roles": [
+        "analyst",
+        "reviewer",
+        "admin"
+      ]
+    },
+    {
+      "file": "backend/app/routes/transactions.py",
+      "line": 23,
+      "method": "GET",
+      "path": "/api/transactions",
+      "handler": "list_transactions",
+      "roles": [
+        "analyst",
+        "reviewer",
+        "admin"
+      ]
+    },
+    {
+      "file": "backend/app/routes/transactions.py",
+      "line": 37,
+      "method": "GET",
+      "path": "/api/transactions/{transaction_id}",
+      "handler": "transaction_detail",
+      "roles": [
+        "analyst",
+        "reviewer",
+        "admin"
+      ]
+    },
+    {
+      "file": "backend/app/routes/users.py",
+      "line": 20,
+      "method": "GET",
+      "path": "/api/users",
+      "handler": "list_users",
+      "roles": [
+        "admin"
+      ]
+    },
+    {
+      "file": "backend/app/routes/users.py",
+      "line": 28,
+      "method": "POST",
+      "path": "/api/users",
+      "handler": "create_user",
+      "roles": [
+        "admin"
+      ]
+    },
+    {
+      "file": "backend/app/routes/users.py",
+      "line": 43,
+      "method": "PATCH",
+      "path": "/api/users/{user_id}",
+      "handler": "update_user",
+      "roles": [
+        "admin"
+      ]
+    },
+    {
+      "file": "backend/app/routes/users.py",
+      "line": 64,
+      "method": "POST",
+      "path": "/api/users/{user_id}/reset-password",
+      "handler": "reset_password",
+      "roles": [
+        "admin"
+      ]
+    }
+  ],
+  "database_operations": [
+    {
+      "file": "backend/app/db/mongo.py",
+      "line": 57,
+      "operation": "command",
+      "receiver": "db"
+    },
+    {
+      "file": "backend/app/db/mongo.py",
+      "line": 172,
+      "operation": "create_index",
+      "receiver": "database.users"
+    },
+    {
+      "file": "backend/app/db/mongo.py",
+      "line": 173,
+      "operation": "create_index",
+      "receiver": "database.refresh_tokens"
+    },
+    {
+      "file": "backend/app/db/mongo.py",
+      "line": 174,
+      "operation": "create_index",
+      "receiver": "database.refresh_tokens"
+    },
+    {
+      "file": "backend/app/db/mongo.py",
+      "line": 175,
+      "operation": "create_index",
+      "receiver": "database.login_attempts"
+    },
+    {
+      "file": "backend/app/db/mongo.py",
+      "line": 176,
+      "operation": "create_index",
+      "receiver": "database.login_attempts"
+    },
+    {
+      "file": "backend/app/db/mongo.py",
+      "line": 177,
+      "operation": "create_index",
+      "receiver": "database.transactions"
+    },
+    {
+      "file": "backend/app/db/mongo.py",
+      "line": 180,
+      "operation": "create_index",
+      "receiver": "database.transactions"
+    },
+    {
+      "file": "backend/app/db/mongo.py",
+      "line": 181,
+      "operation": "create_index",
+      "receiver": "database.transactions"
+    },
+    {
+      "file": "backend/app/db/mongo.py",
+      "line": 182,
+      "operation": "create_index",
+      "receiver": "database.transactions"
+    },
+    {
+      "file": "backend/app/db/mongo.py",
+      "line": 183,
+      "operation": "create_index",
+      "receiver": "database.anomalies"
+    },
+    {
+      "file": "backend/app/db/mongo.py",
+      "line": 184,
+      "operation": "create_index",
+      "receiver": "database.anomalies"
+    },
+    {
+      "file": "backend/app/db/mongo.py",
+      "line": 185,
+      "operation": "create_index",
+      "receiver": "database.reviews"
+    },
+    {
+      "file": "backend/app/db/mongo.py",
+      "line": 188,
+      "operation": "create_index",
+      "receiver": "database.model_runs"
+    },
+    {
+      "file": "backend/app/db/mongo.py",
+      "line": 189,
+      "operation": "create_index",
+      "receiver": "database.jobs"
+    },
+    {
+      "file": "backend/app/db/mongo.py",
+      "line": 190,
+      "operation": "create_index",
+      "receiver": "database.datasets"
+    },
+    {
+      "file": "backend/app/db/mongo.py",
+      "line": 191,
+      "operation": "create_index",
+      "receiver": "database.entity_masters"
+    },
+    {
+      "file": "backend/app/db/mongo.py",
+      "line": 194,
+      "operation": "create_index",
+      "receiver": "database.supervised_models"
+    },
+    {
+      "file": "backend/app/db/mongo.py",
+      "line": 195,
+      "operation": "create_index",
+      "receiver": "database.bundle_chunks"
+    },
+    {
+      "file": "backend/app/db/mongo.py",
+      "line": 198,
+      "operation": "create_index",
+      "receiver": "database.transactions"
+    },
+    {
+      "file": "backend/app/db/mongo.py",
+      "line": 213,
+      "operation": "find_one",
+      "receiver": "database.settings"
+    },
+    {
+      "file": "backend/app/db/mongo.py",
+      "line": 256,
+      "operation": "command",
+      "receiver": "database"
+    },
+    {
+      "file": "backend/app/db/mongo.py",
+      "line": 217,
+      "operation": "find",
+      "receiver": "database.datasets"
+    },
+    {
+      "file": "backend/app/db/mongo.py",
+      "line": 248,
+      "operation": "delete_one",
+      "receiver": "database.settings"
+    },
+    {
+      "file": "backend/app/db/mongo.py",
+      "line": 237,
+      "operation": "delete_many",
+      "receiver": "database.reviews"
+    },
+    {
+      "file": "backend/app/db/mongo.py",
+      "line": 232,
+      "operation": "find",
+      "receiver": "database.model_runs"
+    },
+    {
+      "file": "backend/app/db/mongo.py",
+      "line": 247,
+      "operation": "delete_many",
+      "receiver": "database[name]"
+    },
+    {
+      "file": "backend/app/repositories/anomalies.py",
+      "line": 26,
+      "operation": "aggregate",
+      "receiver": "self.db.anomalies"
+    },
+    {
+      "file": "backend/app/repositories/anomalies.py",
+      "line": 79,
+      "operation": "aggregate",
+      "receiver": "self.db.anomalies"
+    },
+    {
+      "file": "backend/app/repositories/anomalies.py",
+      "line": 68,
+      "operation": "aggregate",
+      "receiver": "self.db.anomalies"
+    },
+    {
+      "file": "backend/app/repositories/anomalies.py",
+      "line": 16,
+      "operation": "find",
+      "receiver": "self.db.anomalies"
+    },
+    {
+      "file": "backend/app/repositories/audit.py",
+      "line": 29,
+      "operation": "insert_one",
+      "receiver": "self.db.audit_logs"
+    },
+    {
+      "file": "backend/app/repositories/audit.py",
+      "line": 44,
+      "operation": "find",
+      "receiver": "self.db.audit_logs"
+    },
+    {
+      "file": "backend/app/repositories/auth.py",
+      "line": 24,
+      "operation": "insert_one",
+      "receiver": "self.db.refresh_tokens"
+    },
+    {
+      "file": "backend/app/repositories/auth.py",
+      "line": 38,
+      "operation": "find_one",
+      "receiver": "self.db.refresh_tokens"
+    },
+    {
+      "file": "backend/app/repositories/auth.py",
+      "line": 42,
+      "operation": "find_one_and_update",
+      "receiver": "self.db.refresh_tokens"
+    },
+    {
+      "file": "backend/app/repositories/auth.py",
+      "line": 49,
+      "operation": "find_one",
+      "receiver": "self.db.refresh_tokens"
+    },
+    {
+      "file": "backend/app/repositories/auth.py",
+      "line": 53,
+      "operation": "find_one",
+      "receiver": "self.db.login_attempts"
+    },
+    {
+      "file": "backend/app/repositories/auth.py",
+      "line": 63,
+      "operation": "update_one",
+      "receiver": "self.db.refresh_tokens"
+    },
+    {
+      "file": "backend/app/repositories/auth.py",
+      "line": 69,
+      "operation": "update_many",
+      "receiver": "self.db.refresh_tokens"
+    },
+    {
+      "file": "backend/app/repositories/auth.py",
+      "line": 77,
+      "operation": "find_one_and_update",
+      "receiver": "self.db.login_attempts"
+    },
+    {
+      "file": "backend/app/repositories/auth.py",
+      "line": 90,
+      "operation": "find_one",
+      "receiver": "self.db.login_attempts"
+    },
+    {
+      "file": "backend/app/repositories/auth.py",
+      "line": 94,
+      "operation": "delete_one",
+      "receiver": "self.db.login_attempts"
+    },
+    {
+      "file": "backend/app/repositories/datasets.py",
+      "line": 25,
+      "operation": "insert_one",
+      "receiver": "self.db.datasets"
+    },
+    {
+      "file": "backend/app/repositories/datasets.py",
+      "line": 36,
+      "operation": "find_one",
+      "receiver": "self.db.datasets"
+    },
+    {
+      "file": "backend/app/repositories/datasets.py",
+      "line": 39,
+      "operation": "delete_many",
+      "receiver": "self.db.transactions"
+    },
+    {
+      "file": "backend/app/repositories/datasets.py",
+      "line": 40,
+      "operation": "delete_many",
+      "receiver": "self.db.entity_masters"
+    },
+    {
+      "file": "backend/app/repositories/datasets.py",
+      "line": 41,
+      "operation": "delete_many",
+      "receiver": "self.db.bundle_chunks"
+    },
+    {
+      "file": "backend/app/repositories/datasets.py",
+      "line": 42,
+      "operation": "delete_many",
+      "receiver": "self.db.supervised_models"
+    },
+    {
+      "file": "backend/app/repositories/datasets.py",
+      "line": 43,
+      "operation": "delete_one",
+      "receiver": "self.db.datasets"
+    },
+    {
+      "file": "backend/app/repositories/datasets.py",
+      "line": 30,
+      "operation": "insert_many",
+      "receiver": "self.db.transactions"
+    },
+    {
+      "file": "backend/app/repositories/datasets.py",
+      "line": 48,
+      "operation": "find",
+      "receiver": "self.db.transactions"
+    },
+    {
+      "file": "backend/app/repositories/datasets.py",
+      "line": 33,
+      "operation": "find",
+      "receiver": "self.db.datasets"
+    },
+    {
+      "file": "backend/app/repositories/leases.py",
+      "line": 25,
+      "operation": "update_one",
+      "receiver": "self.db.locks"
+    },
+    {
+      "file": "backend/app/repositories/leases.py",
+      "line": 32,
+      "operation": "delete_one",
+      "receiver": "self.db.locks"
+    },
+    {
+      "file": "backend/app/repositories/leases.py",
+      "line": 13,
+      "operation": "find_one_and_update",
+      "receiver": "self.db.locks"
+    },
+    {
+      "file": "backend/app/repositories/models.py",
+      "line": 25,
+      "operation": "update_many",
+      "receiver": "self.db.jobs"
+    },
+    {
+      "file": "backend/app/repositories/models.py",
+      "line": 49,
+      "operation": "insert_one",
+      "receiver": "self.db.jobs"
+    },
+    {
+      "file": "backend/app/repositories/models.py",
+      "line": 54,
+      "operation": "update_one",
+      "receiver": "self.db.jobs"
+    },
+    {
+      "file": "backend/app/repositories/models.py",
+      "line": 57,
+      "operation": "find_one",
+      "receiver": "self.db.jobs"
+    },
+    {
+      "file": "backend/app/repositories/models.py",
+      "line": 60,
+      "operation": "insert_one",
+      "receiver": "self.db.model_runs"
+    },
+    {
+      "file": "backend/app/repositories/models.py",
+      "line": 70,
+      "operation": "find_one",
+      "receiver": "self.db.model_runs"
+    },
+    {
+      "file": "backend/app/repositories/models.py",
+      "line": 76,
+      "operation": "find_one",
+      "receiver": "self.db.model_runs"
+    },
+    {
+      "file": "backend/app/repositories/models.py",
+      "line": 64,
+      "operation": "insert_many",
+      "receiver": "self.db.anomalies"
+    },
+    {
+      "file": "backend/app/repositories/models.py",
+      "line": 67,
+      "operation": "find",
+      "receiver": "self.db.model_runs"
+    },
+    {
+      "file": "backend/app/repositories/profiles.py",
+      "line": 33,
+      "operation": "aggregate",
+      "receiver": "self.db.transactions"
+    },
+    {
+      "file": "backend/app/repositories/profiles.py",
+      "line": 55,
+      "operation": "aggregate",
+      "receiver": "self.db.transactions"
+    },
+    {
+      "file": "backend/app/repositories/profiles.py",
+      "line": 74,
+      "operation": "aggregate",
+      "receiver": "self.db.transactions"
+    },
+    {
+      "file": "backend/app/repositories/profiles.py",
+      "line": 96,
+      "operation": "find",
+      "receiver": "self.db.transactions"
+    },
+    {
+      "file": "backend/app/repositories/profiles.py",
+      "line": 97,
+      "operation": "find",
+      "receiver": "self.db.anomalies"
+    },
+    {
+      "file": "backend/app/repositories/reviews.py",
+      "line": 14,
+      "operation": "find_one",
+      "receiver": "self.db.reviews"
+    },
+    {
+      "file": "backend/app/repositories/reviews.py",
+      "line": 21,
+      "operation": "insert_one",
+      "receiver": "self.db.reviews"
+    },
+    {
+      "file": "backend/app/repositories/reviews.py",
+      "line": 26,
+      "operation": "find",
+      "receiver": "self.db.reviews"
+    },
+    {
+      "file": "backend/app/repositories/settings.py",
+      "line": 18,
+      "operation": "find_one",
+      "receiver": "self.db.model_runs"
+    },
+    {
+      "file": "backend/app/repositories/settings.py",
+      "line": 22,
+      "operation": "find_one",
+      "receiver": "self.db.settings"
+    },
+    {
+      "file": "backend/app/repositories/settings.py",
+      "line": 26,
+      "operation": "update_one",
+      "receiver": "self.db.settings"
+    },
+    {
+      "file": "backend/app/repositories/transactions.py",
+      "line": 40,
+      "operation": "find_one",
+      "receiver": "self.db.datasets"
+    },
+    {
+      "file": "backend/app/repositories/transactions.py",
+      "line": 44,
+      "operation": "find_one",
+      "receiver": "self.db.transactions"
+    },
+    {
+      "file": "backend/app/repositories/transactions.py",
+      "line": 81,
+      "operation": "find_one",
+      "receiver": "self.db.transactions"
+    },
+    {
+      "file": "backend/app/repositories/transactions.py",
+      "line": 103,
+      "operation": "find_one",
+      "receiver": "self.db.transactions"
+    },
+    {
+      "file": "backend/app/repositories/transactions.py",
+      "line": 167,
+      "operation": "find_one",
+      "receiver": "self.db.transactions"
+    },
+    {
+      "file": "backend/app/repositories/transactions.py",
+      "line": 48,
+      "operation": "aggregate",
+      "receiver": "self.db.transactions"
+    },
+    {
+      "file": "backend/app/repositories/transactions.py",
+      "line": 120,
+      "operation": "aggregate",
+      "receiver": "self.db.transactions"
+    },
+    {
+      "file": "backend/app/repositories/transactions.py",
+      "line": 129,
+      "operation": "aggregate",
+      "receiver": "self.db.transactions"
+    },
+    {
+      "file": "backend/app/repositories/transactions.py",
+      "line": 171,
+      "operation": "find_one",
+      "receiver": "self.db.anomalies"
+    },
+    {
+      "file": "backend/app/repositories/transactions.py",
+      "line": 178,
+      "operation": "find_one",
+      "receiver": "self.db.reviews"
+    },
+    {
+      "file": "backend/app/repositories/transactions.py",
+      "line": 71,
+      "operation": "aggregate",
+      "receiver": "self.db.transactions"
+    },
+    {
+      "file": "backend/app/repositories/transactions.py",
+      "line": 63,
+      "operation": "find",
+      "receiver": "self.db.transactions"
+    },
+    {
+      "file": "backend/app/repositories/transactions.py",
+      "line": 35,
+      "operation": "find",
+      "receiver": "self.db.transactions"
+    },
+    {
+      "file": "backend/app/repositories/transactions.py",
+      "line": 59,
+      "operation": "find",
+      "receiver": "self.db.transactions"
+    },
+    {
+      "file": "backend/app/repositories/users.py",
+      "line": 15,
+      "operation": "find_one",
+      "receiver": "self.db.users"
+    },
+    {
+      "file": "backend/app/repositories/users.py",
+      "line": 20,
+      "operation": "find_one",
+      "receiver": "self.db.users"
+    },
+    {
+      "file": "backend/app/repositories/users.py",
+      "line": 30,
+      "operation": "insert_one",
+      "receiver": "self.db.users"
+    },
+    {
+      "file": "backend/app/repositories/users.py",
+      "line": 40,
+      "operation": "update_one",
+      "receiver": "self.db.users"
+    },
+    {
+      "file": "backend/app/repositories/users.py",
+      "line": 35,
+      "operation": "find",
+      "receiver": "self.db.users"
+    },
+    {
+      "file": "backend/app/routes/supervised.py",
+      "line": 31,
+      "operation": "find_one",
+      "receiver": "db.supervised_models"
+    },
+    {
+      "file": "backend/app/routes/supervised.py",
+      "line": 34,
+      "operation": "find_one",
+      "receiver": "db.datasets"
+    },
+    {
+      "file": "backend/app/routes/supervised.py",
+      "line": 72,
+      "operation": "find_one",
+      "receiver": "db.supervised_models"
+    },
+    {
+      "file": "backend/app/routes/supervised.py",
+      "line": 78,
+      "operation": "find",
+      "receiver": "db.transactions"
+    },
+    {
+      "file": "backend/app/services/bundle_service.py",
+      "line": 276,
+      "operation": "insert_one",
+      "receiver": "self.db.supervised_models"
+    },
+    {
+      "file": "backend/app/services/bundle_service.py",
+      "line": 292,
+      "operation": "insert_one",
+      "receiver": "self.db.datasets"
+    },
+    {
+      "file": "backend/app/services/bundle_service.py",
+      "line": 251,
+      "operation": "insert_many",
+      "receiver": "self.db.transactions"
+    },
+    {
+      "file": "backend/app/services/bundle_service.py",
+      "line": 248,
+      "operation": "insert_many",
+      "receiver": "self.db.transactions"
+    },
+    {
+      "file": "backend/app/services/bundle_service.py",
+      "line": 265,
+      "operation": "insert_many",
+      "receiver": "self.db.entity_masters"
+    },
+    {
+      "file": "backend/app/services/bundle_service.py",
+      "line": 268,
+      "operation": "insert_one",
+      "receiver": "self.db.bundle_chunks"
+    },
+    {
+      "file": "backend/app/services/dataset_service.py",
+      "line": 227,
+      "operation": "update_one",
+      "receiver": "self.repo.db.datasets"
+    },
+    {
+      "file": "backend/app/services/model_service.py",
+      "line": 70,
+      "operation": "find_one",
+      "receiver": "self.models.db.jobs"
+    },
+    {
+      "file": "backend/app/services/model_service.py",
+      "line": 83,
+      "operation": "update_one",
+      "receiver": "self.models.db.datasets"
+    },
+    {
+      "file": "backend/app/services/model_service.py",
+      "line": 89,
+      "operation": "find_one",
+      "receiver": "self.models.db.jobs"
+    },
+    {
+      "file": "backend/app/services/model_service.py",
+      "line": 189,
+      "operation": "delete_many",
+      "receiver": "self.models.db.anomalies"
+    },
+    {
+      "file": "backend/app/services/model_service.py",
+      "line": 190,
+      "operation": "delete_many",
+      "receiver": "self.models.db.model_runs"
+    },
+    {
+      "file": "backend/app/services/profile_service.py",
+      "line": 37,
+      "operation": "find_one",
+      "receiver": "self.repo.db.entity_masters"
+    },
+    {
+      "file": "backend/scripts/bootstrap_local_mongo.py",
+      "line": 27,
+      "operation": "command",
+      "receiver": "initial.admin"
+    },
+    {
+      "file": "backend/scripts/check_indexes.py",
+      "line": 32,
+      "operation": "find_one",
+      "receiver": "db.settings"
+    },
+    {
+      "file": "backend/scripts/check_indexes.py",
+      "line": 33,
+      "operation": "find_one",
+      "receiver": "db.settings"
+    },
+    {
+      "file": "backend/scripts/check_indexes.py",
+      "line": 35,
+      "operation": "find",
+      "receiver": "db.transactions"
+    },
+    {
+      "file": "backend/scripts/check_indexes.py",
+      "line": 40,
+      "operation": "find",
+      "receiver": "db.anomalies"
+    },
+    {
+      "file": "backend/scripts/check_indexes.py",
+      "line": 42,
+      "operation": "find",
+      "receiver": "db.anomalies"
+    },
+    {
+      "file": "backend/scripts/create_local_admin.py",
+      "line": 39,
+      "operation": "insert_one",
+      "receiver": "db.users"
+    },
+    {
+      "file": "backend/scripts/create_local_admin.py",
+      "line": 27,
+      "operation": "find_one",
+      "receiver": "db.users"
+    },
+    {
+      "file": "backend/scripts/create_user.py",
+      "line": 37,
+      "operation": "insert_one",
+      "receiver": "db.users"
+    },
+    {
+      "file": "backend/scripts/provision_mongo.py",
+      "line": 10,
+      "operation": "create_index",
+      "receiver": "database.audit_logs"
+    },
+    {
+      "file": "backend/scripts/provision_mongo.py",
+      "line": 11,
+      "operation": "create_index",
+      "receiver": "database.audit_logs"
+    },
+    {
+      "file": "backend/scripts/provision_mongo.py",
+      "line": 54,
+      "operation": "command",
+      "receiver": "database"
+    },
+    {
+      "file": "backend/scripts/provision_mongo.py",
+      "line": 56,
+      "operation": "command",
+      "receiver": "database"
+    },
+    {
+      "file": "backend/scripts/provision_mongo.py",
+      "line": 57,
+      "operation": "command",
+      "receiver": "database"
+    },
+    {
+      "file": "backend/scripts/provision_mongo.py",
+      "line": 59,
+      "operation": "command",
+      "receiver": "database"
+    },
+    {
+      "file": "backend/scripts/provision_mongo.py",
+      "line": 53,
+      "operation": "command",
+      "receiver": "database"
+    },
+    {
+      "file": "backend/tests/conftest.py",
+      "line": 52,
+      "operation": "insert_one",
+      "receiver": "db.users"
+    },
+    {
+      "file": "backend/tests/test_audit_security.py",
+      "line": 170,
+      "operation": "update_one",
+      "receiver": "db.locks"
+    },
+    {
+      "file": "backend/tests/test_audit_security.py",
+      "line": 178,
+      "operation": "insert_one",
+      "receiver": "db.jobs"
+    },
+    {
+      "file": "backend/tests/test_audit_security.py",
+      "line": 191,
+      "operation": "insert_one",
+      "receiver": "db.transactions"
+    },
+    {
+      "file": "backend/tests/test_audit_security.py",
+      "line": 205,
+      "operation": "insert_one",
+      "receiver": "db.settings"
+    },
+    {
+      "file": "backend/tests/test_audit_security.py",
+      "line": 34,
+      "operation": "find_one",
+      "receiver": "db.locks"
+    },
+    {
+      "file": "backend/tests/test_audit_security.py",
+      "line": 109,
+      "operation": "find_one",
+      "receiver": "db.audit_logs"
+    },
+    {
+      "file": "backend/tests/test_audit_security.py",
+      "line": 195,
+      "operation": "find_one",
+      "receiver": "db.locks"
+    },
+    {
+      "file": "backend/tests/test_audit_security.py",
+      "line": 201,
+      "operation": "insert_one",
+      "receiver": "db.datasets"
+    },
+    {
+      "file": "backend/tests/test_audit_security.py",
+      "line": 204,
+      "operation": "insert_one",
+      "receiver": "db.reviews"
+    },
+    {
+      "file": "backend/tests/test_audit_security.py",
+      "line": 35,
+      "operation": "find_one",
+      "receiver": "db.jobs"
+    },
+    {
+      "file": "backend/tests/test_audit_security.py",
+      "line": 182,
+      "operation": "find_one",
+      "receiver": "db.jobs"
+    },
+    {
+      "file": "backend/tests/test_audit_security.py",
+      "line": 203,
+      "operation": "insert_one",
+      "receiver": "db[collection]"
+    },
+    {
+      "file": "backend/tests/test_automatic_models.py",
+      "line": 124,
+      "operation": "update_one",
+      "receiver": "db.jobs"
+    },
+    {
+      "file": "backend/tests/test_bundle.py",
+      "line": 65,
+      "operation": "find_one",
+      "receiver": "db.supervised_models"
+    },
+    {
+      "file": "backend/tests/test_bundle.py",
+      "line": 84,
+      "operation": "update_one",
+      "receiver": "db.settings"
+    },
+    {
+      "file": "backend/tests/test_bundle.py",
+      "line": 93,
+      "operation": "insert_one",
+      "receiver": "db.settings"
+    },
+    {
+      "file": "backend/tests/test_bundle.py",
+      "line": 117,
+      "operation": "insert_one",
+      "receiver": "db.settings"
+    },
+    {
+      "file": "backend/tests/test_bundle.py",
+      "line": 131,
+      "operation": "insert_one",
+      "receiver": "db.settings"
+    },
+    {
+      "file": "backend/tests/test_bundle.py",
+      "line": 109,
+      "operation": "find_one",
+      "receiver": "db.locks"
+    },
+    {
+      "file": "backend/tests/test_bundle.py",
+      "line": 98,
+      "operation": "find_one",
+      "receiver": "db.settings"
+    },
+    {
+      "file": "backend/tests/test_bundle.py",
+      "line": 124,
+      "operation": "find_one",
+      "receiver": "db.settings"
+    },
+    {
+      "file": "backend/tests/test_bundle.py",
+      "line": 141,
+      "operation": "find_one",
+      "receiver": "db.settings"
+    },
+    {
+      "file": "backend/tests/test_bundle.py",
+      "line": 62,
+      "operation": "find",
+      "receiver": "db.bundle_chunks"
+    },
+    {
+      "file": "backend/tests/test_insights.py",
+      "line": 10,
+      "operation": "insert_one",
+      "receiver": "db.model_runs"
+    },
+    {
+      "file": "backend/tests/test_insights.py",
+      "line": 18,
+      "operation": "update_one",
+      "receiver": "db.settings"
+    },
+    {
+      "file": "backend/tests/test_insights.py",
+      "line": 113,
+      "operation": "insert_one",
+      "receiver": "db.datasets"
+    },
+    {
+      "file": "backend/tests/test_insights.py",
+      "line": 114,
+      "operation": "update_one",
+      "receiver": "db.settings"
+    },
+    {
+      "file": "backend/tests/test_insights.py",
+      "line": 20,
+      "operation": "insert_one",
+      "receiver": "db.anomalies"
+    },
+    {
+      "file": "backend/tests/test_integration.py",
+      "line": 10,
+      "operation": "insert_one",
+      "receiver": "db.datasets"
+    },
+    {
+      "file": "backend/tests/test_integration.py",
+      "line": 19,
+      "operation": "insert_one",
+      "receiver": "db.settings"
+    },
+    {
+      "file": "backend/tests/test_integration.py",
+      "line": 21,
+      "operation": "insert_one",
+      "receiver": "db.transactions"
+    },
+    {
+      "file": "backend/tests/test_profiles_assistant.py",
+      "line": 52,
+      "operation": "find_one",
+      "receiver": "db.transactions"
+    },
+    {
+      "file": "backend/tests/test_profiles_assistant.py",
+      "line": 54,
+      "operation": "insert_one",
+      "receiver": "db.transactions"
+    },
+    {
+      "file": "backend/tests/test_profiles_assistant.py",
+      "line": 60,
+      "operation": "update_one",
+      "receiver": "db.settings"
+    },
+    {
+      "file": "backend/tests/test_profiles_assistant.py",
+      "line": 62,
+      "operation": "insert_one",
+      "receiver": "db.transactions"
+    },
+    {
+      "file": "backend/tests/test_profiles_assistant.py",
+      "line": 116,
+      "operation": "delete_many",
+      "receiver": "db.settings"
+    },
+    {
+      "file": "backend/tests/test_profiles_assistant.py",
+      "line": 204,
+      "operation": "delete_one",
+      "receiver": "db.transactions"
+    },
+    {
+      "file": "backend/tests/test_profiles_assistant.py",
+      "line": 196,
+      "operation": "update_one",
+      "receiver": "db.settings"
+    },
+    {
+      "file": "backend/tests/test_search.py",
+      "line": 10,
+      "operation": "insert_one",
+      "receiver": "db.datasets"
+    },
+    {
+      "file": "backend/tests/test_search.py",
+      "line": 12,
+      "operation": "insert_one",
+      "receiver": "db.transactions"
+    },
+    {
+      "file": "backend/tests/test_transaction_evidence.py",
+      "line": 48,
+      "operation": "find_one",
+      "receiver": "db.transactions"
+    },
+    {
+      "file": "backend/tests/test_transaction_evidence.py",
+      "line": 55,
+      "operation": "insert_one",
+      "receiver": "db.transactions"
+    }
+  ],
+  "symbols": [
+    {
+      "file": "backend/app/core/cache.py",
+      "line": 16,
+      "name": "CacheBackend",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/core/cache.py",
+      "line": 30,
+      "name": "MemoryCache",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/core/cache.py",
+      "line": 61,
+      "name": "RedisCache",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/core/cache.py",
+      "line": 86,
+      "name": "get_cache",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/core/cache.py",
+      "line": 98,
+      "name": "cache_miss",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/core/cache.py",
+      "line": 18,
+      "name": "get",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/core/cache.py",
+      "line": 22,
+      "name": "set",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/core/cache.py",
+      "line": 26,
+      "name": "invalidate",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/core/cache.py",
+      "line": 31,
+      "name": "__init__",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/core/cache.py",
+      "line": 35,
+      "name": "get",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/core/cache.py",
+      "line": 47,
+      "name": "set",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/core/cache.py",
+      "line": 51,
+      "name": "invalidate",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/core/cache.py",
+      "line": 62,
+      "name": "__init__",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/core/cache.py",
+      "line": 65,
+      "name": "get",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/core/cache.py",
+      "line": 73,
+      "name": "set",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/core/cache.py",
+      "line": 76,
+      "name": "invalidate",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/core/config.py",
+      "line": 11,
+      "name": "Settings",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/core/config.py",
+      "line": 104,
+      "name": "get_settings",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/core/config.py",
+      "line": 54,
+      "name": "validate_ollama_url",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/core/config.py",
+      "line": 74,
+      "name": "validate_mongo_uri",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/core/config.py",
+      "line": 83,
+      "name": "validate_jwt_secret",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/core/config.py",
+      "line": 91,
+      "name": "cors_origin_list",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/core/config.py",
+      "line": 95,
+      "name": "cors_method_list",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/core/config.py",
+      "line": 99,
+      "name": "cors_header_list",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/core/errors.py",
+      "line": 13,
+      "name": "_request_id",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/core/errors.py",
+      "line": 17,
+      "name": "error_payload",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/core/errors.py",
+      "line": 21,
+      "name": "http_exception_handler",
+      "kind": "AsyncFunctionDef"
+    },
+    {
+      "file": "backend/app/core/errors.py",
+      "line": 30,
+      "name": "validation_exception_handler",
+      "kind": "AsyncFunctionDef"
+    },
+    {
+      "file": "backend/app/core/errors.py",
+      "line": 45,
+      "name": "unhandled_exception_handler",
+      "kind": "AsyncFunctionDef"
+    },
+    {
+      "file": "backend/app/core/logging.py",
+      "line": 9,
+      "name": "configure_logging",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/core/middleware.py",
+      "line": 15,
+      "name": "RequestContextMiddleware",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/core/middleware.py",
+      "line": 45,
+      "name": "SecurityHeadersMiddleware",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/core/middleware.py",
+      "line": 16,
+      "name": "dispatch",
+      "kind": "AsyncFunctionDef"
+    },
+    {
+      "file": "backend/app/core/middleware.py",
+      "line": 46,
+      "name": "dispatch",
+      "kind": "AsyncFunctionDef"
+    },
+    {
+      "file": "backend/app/core/pagination.py",
+      "line": 9,
+      "name": "Pagination",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/core/pagination.py",
+      "line": 14,
+      "name": "pagination_params",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/core/security.py",
+      "line": 27,
+      "name": "hash_password",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/core/security.py",
+      "line": 31,
+      "name": "verify_password",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/core/security.py",
+      "line": 38,
+      "name": "hash_refresh_token",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/core/security.py",
+      "line": 42,
+      "name": "constant_time_equal",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/core/security.py",
+      "line": 46,
+      "name": "create_access_token",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/core/security.py",
+      "line": 63,
+      "name": "create_refresh_token",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/core/security.py",
+      "line": 67,
+      "name": "decode_access_token",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/core/security.py",
+      "line": 79,
+      "name": "get_current_user",
+      "kind": "AsyncFunctionDef"
+    },
+    {
+      "file": "backend/app/core/security.py",
+      "line": 111,
+      "name": "require_role",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/core/security.py",
+      "line": 112,
+      "name": "dependency",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/core/time.py",
+      "line": 6,
+      "name": "as_utc",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/db/mongo.py",
+      "line": 17,
+      "name": "get_client",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/db/mongo.py",
+      "line": 30,
+      "name": "get_db",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/db/mongo.py",
+      "line": 38,
+      "name": "reset_db_for_tests",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/db/mongo.py",
+      "line": 50,
+      "name": "_ensure_collection_validator",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/db/mongo.py",
+      "line": 60,
+      "name": "initialize_database",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/db/mongo.py",
+      "line": 210,
+      "name": "apply_retention",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/db/mongo.py",
+      "line": 254,
+      "name": "ping_database",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/main.py",
+      "line": 35,
+      "name": "retention_schedule",
+      "kind": "AsyncFunctionDef"
+    },
+    {
+      "file": "backend/app/main.py",
+      "line": 45,
+      "name": "lifespan",
+      "kind": "AsyncFunctionDef"
+    },
+    {
+      "file": "backend/app/main.py",
+      "line": 58,
+      "name": "PathAPI",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/main.py",
+      "line": 116,
+      "name": "health",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/main.py",
+      "line": 121,
+      "name": "health_live",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/main.py",
+      "line": 126,
+      "name": "health_ready",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/main.py",
+      "line": 59,
+      "name": "openapi",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/ml/engine.py",
+      "line": 16,
+      "name": "EngineResult",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/ml/engine.py",
+      "line": 26,
+      "name": "_path_lengths",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/ml/engine.py",
+      "line": 35,
+      "name": "_score_if",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/ml/engine.py",
+      "line": 49,
+      "name": "_eif_lite_transform",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/ml/engine.py",
+      "line": 57,
+      "name": "_dif_lite_transform",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/ml/engine.py",
+      "line": 65,
+      "name": "percentile_risk_labels",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/ml/engine.py",
+      "line": 84,
+      "name": "precision_recall_at_k",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/ml/engine.py",
+      "line": 93,
+      "name": "run_model",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/ml/features.py",
+      "line": 26,
+      "name": "_financial_year",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/ml/features.py",
+      "line": 31,
+      "name": "_require_datetime",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/ml/features.py",
+      "line": 39,
+      "name": "engineer_features",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/ml/supervised.py",
+      "line": 51,
+      "name": "read_csv",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/ml/supervised.py",
+      "line": 59,
+      "name": "unique_index",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/ml/supervised.py",
+      "line": 66,
+      "name": "features",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/ml/supervised.py",
+      "line": 123,
+      "name": "probabilities",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/ml/supervised.py",
+      "line": 143,
+      "name": "metrics",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/ml/supervised.py",
+      "line": 160,
+      "name": "train",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/ml/supervised.py",
+      "line": 268,
+      "name": "predict",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/ml/utils.py",
+      "line": 6,
+      "name": "downsample",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/anomalies.py",
+      "line": 11,
+      "name": "AnomalyRepository",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/repositories/anomalies.py",
+      "line": 82,
+      "name": "get_anomaly_repository",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/anomalies.py",
+      "line": 12,
+      "name": "list_for_run",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/anomalies.py",
+      "line": 18,
+      "name": "count_for_run",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/anomalies.py",
+      "line": 24,
+      "name": "sum_flagged_volume",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/anomalies.py",
+      "line": 35,
+      "name": "trend_by_month",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/anomalies.py",
+      "line": 70,
+      "name": "breakdown",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/audit.py",
+      "line": 13,
+      "name": "AuditRepository",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/repositories/audit.py",
+      "line": 47,
+      "name": "get_audit_repository",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/audit.py",
+      "line": 14,
+      "name": "__init__",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/audit.py",
+      "line": 18,
+      "name": "write",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/audit.py",
+      "line": 43,
+      "name": "list",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/auth.py",
+      "line": 14,
+      "name": "AuthRepository",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/repositories/auth.py",
+      "line": 97,
+      "name": "get_auth_repository",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/auth.py",
+      "line": 15,
+      "name": "save_refresh_token",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/auth.py",
+      "line": 37,
+      "name": "get_refresh_token",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/auth.py",
+      "line": 40,
+      "name": "consume_refresh_token",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/auth.py",
+      "line": 48,
+      "name": "reused_user",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/auth.py",
+      "line": 52,
+      "name": "throttled",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/auth.py",
+      "line": 62,
+      "name": "revoke_refresh_token",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/auth.py",
+      "line": 68,
+      "name": "revoke_all_for_user",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/auth.py",
+      "line": 74,
+      "name": "record_failed_login",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/auth.py",
+      "line": 89,
+      "name": "failures",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/auth.py",
+      "line": 93,
+      "name": "clear_failures",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/base.py",
+      "line": 10,
+      "name": "BaseRepository",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/repositories/base.py",
+      "line": 15,
+      "name": "get_database",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/base.py",
+      "line": 11,
+      "name": "__init__",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/datasets.py",
+      "line": 13,
+      "name": "DatasetRepository",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/repositories/datasets.py",
+      "line": 55,
+      "name": "get_dataset_repository",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/datasets.py",
+      "line": 14,
+      "name": "create_dataset",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/datasets.py",
+      "line": 28,
+      "name": "insert_transactions",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/datasets.py",
+      "line": 32,
+      "name": "list",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/datasets.py",
+      "line": 35,
+      "name": "get",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/datasets.py",
+      "line": 38,
+      "name": "delete",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/datasets.py",
+      "line": 45,
+      "name": "existing_transaction_ids",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/leases.py",
+      "line": 9,
+      "name": "LeaseRepository",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/repositories/leases.py",
+      "line": 10,
+      "name": "acquire",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/leases.py",
+      "line": 23,
+      "name": "renew",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/leases.py",
+      "line": 31,
+      "name": "release",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/models.py",
+      "line": 13,
+      "name": "ModelRepository",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/repositories/models.py",
+      "line": 82,
+      "name": "get_model_repository",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/models.py",
+      "line": 14,
+      "name": "acquire_lock",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/models.py",
+      "line": 17,
+      "name": "heartbeat",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/models.py",
+      "line": 20,
+      "name": "release_lock",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/models.py",
+      "line": 23,
+      "name": "recover_stale_jobs",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/models.py",
+      "line": 37,
+      "name": "create_job",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/models.py",
+      "line": 52,
+      "name": "update_job",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/models.py",
+      "line": 56,
+      "name": "get_job",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/models.py",
+      "line": 59,
+      "name": "insert_run",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/models.py",
+      "line": 62,
+      "name": "insert_anomalies",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/models.py",
+      "line": 66,
+      "name": "list_runs",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/models.py",
+      "line": 69,
+      "name": "get_run",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/models.py",
+      "line": 72,
+      "name": "previous_run",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/profiles.py",
+      "line": 10,
+      "name": "ProfileRepository",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/repositories/profiles.py",
+      "line": 12,
+      "name": "field",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/profiles.py",
+      "line": 15,
+      "name": "summaries",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/profiles.py",
+      "line": 52,
+      "name": "detail",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/reviews.py",
+      "line": 12,
+      "name": "ReviewRepository",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/repositories/reviews.py",
+      "line": 36,
+      "name": "get_review_repository",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/reviews.py",
+      "line": 13,
+      "name": "latest",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/reviews.py",
+      "line": 19,
+      "name": "create",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/reviews.py",
+      "line": 25,
+      "name": "list",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/reviews.py",
+      "line": 28,
+      "name": "investigation_yield",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/settings.py",
+      "line": 11,
+      "name": "SettingsRepository",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/repositories/settings.py",
+      "line": 29,
+      "name": "get_settings_repository",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/settings.py",
+      "line": 12,
+      "name": "active_run_id",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/settings.py",
+      "line": 21,
+      "name": "get",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/settings.py",
+      "line": 25,
+      "name": "set",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/transactions.py",
+      "line": 15,
+      "name": "TransactionRepository",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/repositories/transactions.py",
+      "line": 187,
+      "name": "get_transaction_repository",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/transactions.py",
+      "line": 16,
+      "name": "exceeds_row_limit",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/transactions.py",
+      "line": 19,
+      "name": "list_keyset",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/transactions.py",
+      "line": 39,
+      "name": "estimated_count",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/transactions.py",
+      "line": 43,
+      "name": "get_by_transaction_id",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/transactions.py",
+      "line": 46,
+      "name": "sum_amount_paise",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/transactions.py",
+      "line": 57,
+      "name": "iter_for_dataset",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/transactions.py",
+      "line": 62,
+      "name": "get_all_for_dataset",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/transactions.py",
+      "line": 65,
+      "name": "explanation_context",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/transactions.py",
+      "line": 89,
+      "name": "contextual_signals",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/transactions.py",
+      "line": 164,
+      "name": "detail_with_context",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/users.py",
+      "line": 13,
+      "name": "UserRepository",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/repositories/users.py",
+      "line": 44,
+      "name": "get_user_repository",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/users.py",
+      "line": 14,
+      "name": "get_by_email",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/users.py",
+      "line": 17,
+      "name": "get_by_id",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/users.py",
+      "line": 22,
+      "name": "create",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/users.py",
+      "line": 34,
+      "name": "list",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/repositories/users.py",
+      "line": 37,
+      "name": "update",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/routes/analytics.py",
+      "line": 30,
+      "name": "insights",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/routes/analytics.py",
+      "line": 39,
+      "name": "_cache_headers",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/routes/analytics.py",
+      "line": 46,
+      "name": "summary",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/routes/analytics.py",
+      "line": 59,
+      "name": "trend",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/routes/analytics.py",
+      "line": 74,
+      "name": "breakdown",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/routes/anomalies.py",
+      "line": 18,
+      "name": "list_anomalies",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/routes/audit.py",
+      "line": 18,
+      "name": "list_audit_logs",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/routes/auth.py",
+      "line": 28,
+      "name": "_set_refresh_cookie",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/routes/auth.py",
+      "line": 49,
+      "name": "login",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/routes/auth.py",
+      "line": 71,
+      "name": "refresh",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/routes/auth.py",
+      "line": 84,
+      "name": "logout",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/routes/auth.py",
+      "line": 96,
+      "name": "me",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/routes/auth.py",
+      "line": 101,
+      "name": "change_password",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/routes/datasets.py",
+      "line": 34,
+      "name": "upload_bundle",
+      "kind": "AsyncFunctionDef"
+    },
+    {
+      "file": "backend/app/routes/datasets.py",
+      "line": 67,
+      "name": "upload_dataset",
+      "kind": "AsyncFunctionDef"
+    },
+    {
+      "file": "backend/app/routes/datasets.py",
+      "line": 93,
+      "name": "list_datasets",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/routes/datasets.py",
+      "line": 101,
+      "name": "delete_dataset",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/routes/models.py",
+      "line": 21,
+      "name": "automatic_status",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/routes/models.py",
+      "line": 33,
+      "name": "automatic_retry",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/routes/models.py",
+      "line": 71,
+      "name": "run_model_job",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/routes/models.py",
+      "line": 98,
+      "name": "get_model_job",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/routes/profiles.py",
+      "line": 24,
+      "name": "get_profiles",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/routes/profiles.py",
+      "line": 29,
+      "name": "profiles",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/routes/profiles.py",
+      "line": 43,
+      "name": "profile_detail",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/routes/profiles.py",
+      "line": 55,
+      "name": "assistant",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/routes/reviews.py",
+      "line": 19,
+      "name": "list_reviews",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/routes/reviews.py",
+      "line": 28,
+      "name": "update_review",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/routes/supervised.py",
+      "line": 24,
+      "name": "evaluation",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/routes/supervised.py",
+      "line": 62,
+      "name": "payments",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/routes/transactions.py",
+      "line": 23,
+      "name": "list_transactions",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/routes/transactions.py",
+      "line": 37,
+      "name": "transaction_detail",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/routes/users.py",
+      "line": 20,
+      "name": "list_users",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/routes/users.py",
+      "line": 28,
+      "name": "create_user",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/routes/users.py",
+      "line": 43,
+      "name": "update_user",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/routes/users.py",
+      "line": 64,
+      "name": "reset_password",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/run.py",
+      "line": 8,
+      "name": "main",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/schemas/analytics.py",
+      "line": 10,
+      "name": "DeltaMetric",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/analytics.py",
+      "line": 16,
+      "name": "SummaryResponse",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/analytics.py",
+      "line": 25,
+      "name": "TrendPoint",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/analytics.py",
+      "line": 31,
+      "name": "TrendResponse",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/analytics.py",
+      "line": 37,
+      "name": "AnalyticsBreakdownItem",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/analytics.py",
+      "line": 42,
+      "name": "AnalyticsBreakdownResponse",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/analytics.py",
+      "line": 46,
+      "name": "CriticalFinding",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/analytics.py",
+      "line": 59,
+      "name": "AnalysisInsightsResponse",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/anomalies.py",
+      "line": 9,
+      "name": "AnomalyResponse",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/anomalies.py",
+      "line": 25,
+      "name": "AnomalyListResponse",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/audit.py",
+      "line": 8,
+      "name": "AuditLogResponse",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/audit.py",
+      "line": 20,
+      "name": "AuditLogListResponse",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/auth.py",
+      "line": 10,
+      "name": "LoginRequest",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/auth.py",
+      "line": 15,
+      "name": "AuthUser",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/auth.py",
+      "line": 23,
+      "name": "PasswordChange",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/auth.py",
+      "line": 28,
+      "name": "PasswordReset",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/auth.py",
+      "line": 32,
+      "name": "TokenResponse",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/auth.py",
+      "line": 39,
+      "name": "RefreshResponse",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/auth.py",
+      "line": 43,
+      "name": "MeResponse",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/common.py",
+      "line": 8,
+      "name": "MessageResponse",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/common.py",
+      "line": 12,
+      "name": "ErrorItem",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/common.py",
+      "line": 18,
+      "name": "ErrorResponse",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/common.py",
+      "line": 22,
+      "name": "PaginationResponse",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/common.py",
+      "line": 27,
+      "name": "AuditFields",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/common.py",
+      "line": 32,
+      "name": "MongoModel",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/datasets.py",
+      "line": 10,
+      "name": "ValidationIssue",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/datasets.py",
+      "line": 15,
+      "name": "DatasetUploadResponse",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/datasets.py",
+      "line": 27,
+      "name": "DatasetResponse",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/datasets.py",
+      "line": 36,
+      "name": "DatasetListResponse",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/datasets.py",
+      "line": 40,
+      "name": "DatasetDeleteResponse",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/enums.py",
+      "line": 6,
+      "name": "Role",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/enums.py",
+      "line": 12,
+      "name": "ReviewStatus",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/enums.py",
+      "line": 19,
+      "name": "RiskLevel",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/enums.py",
+      "line": 27,
+      "name": "ModelName",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/explanations.py",
+      "line": 8,
+      "name": "SignalEvidence",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/explanations.py",
+      "line": 20,
+      "name": "PaymentExplanation",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/models.py",
+      "line": 10,
+      "name": "RunRequest",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/models.py",
+      "line": 18,
+      "name": "ModelJobResponse",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/models.py",
+      "line": 31,
+      "name": "ModelRunResponse",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/models.py",
+      "line": 43,
+      "name": "ModelRunListResponse",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/profiles.py",
+      "line": 11,
+      "name": "EntitySummary",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/profiles.py",
+      "line": 20,
+      "name": "ProfileList",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/profiles.py",
+      "line": 26,
+      "name": "ProfilePayment",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/profiles.py",
+      "line": 35,
+      "name": "MonthlyPayments",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/profiles.py",
+      "line": 41,
+      "name": "EntityProfile",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/profiles.py",
+      "line": 58,
+      "name": "AssistantRequest",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/profiles.py",
+      "line": 65,
+      "name": "EvidenceFact",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/profiles.py",
+      "line": 71,
+      "name": "AssistantAnswer",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/reviews.py",
+      "line": 10,
+      "name": "ReviewBody",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/reviews.py",
+      "line": 15,
+      "name": "ReviewResponse",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/reviews.py",
+      "line": 26,
+      "name": "ReviewListResponse",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/transactions.py",
+      "line": 12,
+      "name": "CsvTransactionRow",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/transactions.py",
+      "line": 39,
+      "name": "SupervisedPrediction",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/transactions.py",
+      "line": 48,
+      "name": "TransactionResponse",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/transactions.py",
+      "line": 65,
+      "name": "TransactionListResponse",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/transactions.py",
+      "line": 71,
+      "name": "TransactionDetailResponse",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/transactions.py",
+      "line": 28,
+      "name": "strip_text",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/schemas/transactions.py",
+      "line": 33,
+      "name": "finite_money",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/schemas/users.py",
+      "line": 10,
+      "name": "UserCreate",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/users.py",
+      "line": 16,
+      "name": "UserUpdate",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/users.py",
+      "line": 21,
+      "name": "UserResponse",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/schemas/users.py",
+      "line": 29,
+      "name": "UserListResponse",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/services/analytics_service.py",
+      "line": 19,
+      "name": "_delta",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/analytics_service.py",
+      "line": 26,
+      "name": "AnalyticsService",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/services/analytics_service.py",
+      "line": 27,
+      "name": "__init__",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/analytics_service.py",
+      "line": 45,
+      "name": "summary",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/analytics_service.py",
+      "line": 78,
+      "name": "trend",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/analytics_service.py",
+      "line": 100,
+      "name": "breakdown",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/anomaly_service.py",
+      "line": 10,
+      "name": "AnomalyService",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/services/anomaly_service.py",
+      "line": 11,
+      "name": "__init__",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/anomaly_service.py",
+      "line": 15,
+      "name": "list",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/assistant_service.py",
+      "line": 22,
+      "name": "EvidenceSelection",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/services/assistant_service.py",
+      "line": 28,
+      "name": "ask_ollama",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/assistant_service.py",
+      "line": 83,
+      "name": "AssistantService",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/services/assistant_service.py",
+      "line": 84,
+      "name": "__init__",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/assistant_service.py",
+      "line": 96,
+      "name": "explain",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/audit_service.py",
+      "line": 8,
+      "name": "AuditService",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/services/audit_service.py",
+      "line": 9,
+      "name": "__init__",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/audit_service.py",
+      "line": 12,
+      "name": "list",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/audit_service.py",
+      "line": 28,
+      "name": "record",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/auth_service.py",
+      "line": 23,
+      "name": "AuthService",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/services/auth_service.py",
+      "line": 24,
+      "name": "__init__",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/auth_service.py",
+      "line": 29,
+      "name": "_login_key",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/auth_service.py",
+      "line": 32,
+      "name": "login",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/auth_service.py",
+      "line": 76,
+      "name": "refresh",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/auth_service.py",
+      "line": 132,
+      "name": "change_password",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/auth_service.py",
+      "line": 147,
+      "name": "logout",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/bundle_service.py",
+      "line": 40,
+      "name": "unpack",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/bundle_service.py",
+      "line": 90,
+      "name": "parse_files",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/bundle_service.py",
+      "line": 114,
+      "name": "index",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/bundle_service.py",
+      "line": 121,
+      "name": "validate_relationships",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/bundle_service.py",
+      "line": 159,
+      "name": "BundleService",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/services/bundle_service.py",
+      "line": 160,
+      "name": "__init__",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/bundle_service.py",
+      "line": 163,
+      "name": "ingest",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/dataset_service.py",
+      "line": 55,
+      "name": "neutralize_csv_cell",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/dataset_service.py",
+      "line": 60,
+      "name": "_to_bool",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/dataset_service.py",
+      "line": 71,
+      "name": "_parse_date",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/dataset_service.py",
+      "line": 82,
+      "name": "validate_csv_rows",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/dataset_service.py",
+      "line": 143,
+      "name": "DatasetService",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/services/dataset_service.py",
+      "line": 144,
+      "name": "__init__",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/dataset_service.py",
+      "line": 156,
+      "name": "list_datasets",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/dataset_service.py",
+      "line": 172,
+      "name": "delete_dataset",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/dataset_service.py",
+      "line": 182,
+      "name": "upload",
+      "kind": "AsyncFunctionDef"
+    },
+    {
+      "file": "backend/app/services/dataset_service.py",
+      "line": 197,
+      "name": "_ingest",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/dataset_service.py",
+      "line": 208,
+      "name": "stage",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/dependencies.py",
+      "line": 30,
+      "name": "get_insight_service",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/dependencies.py",
+      "line": 39,
+      "name": "get_cache_dependency",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/dependencies.py",
+      "line": 43,
+      "name": "get_auth_service",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/dependencies.py",
+      "line": 51,
+      "name": "get_audit_service",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/dependencies.py",
+      "line": 55,
+      "name": "get_user_service",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/dependencies.py",
+      "line": 59,
+      "name": "get_dataset_service",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/dependencies.py",
+      "line": 68,
+      "name": "get_transaction_service",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/dependencies.py",
+      "line": 75,
+      "name": "get_model_service",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/dependencies.py",
+      "line": 85,
+      "name": "get_anomaly_service",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/dependencies.py",
+      "line": 92,
+      "name": "get_review_service",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/dependencies.py",
+      "line": 100,
+      "name": "get_analytics_service",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/insight_service.py",
+      "line": 12,
+      "name": "InsightService",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/services/insight_service.py",
+      "line": 13,
+      "name": "__init__",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/insight_service.py",
+      "line": 25,
+      "name": "summary",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/model_service.py",
+      "line": 28,
+      "name": "ModelService",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/services/model_service.py",
+      "line": 29,
+      "name": "__init__",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/model_service.py",
+      "line": 43,
+      "name": "start_job",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/model_service.py",
+      "line": 63,
+      "name": "execute_job",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/model_service.py",
+      "line": 69,
+      "name": "queue_automatic",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/model_service.py",
+      "line": 86,
+      "name": "latest_automatic",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/model_service.py",
+      "line": 97,
+      "name": "execute_automatic",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/model_service.py",
+      "line": 127,
+      "name": "_execute",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/model_service.py",
+      "line": 214,
+      "name": "_store_run",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/model_service.py",
+      "line": 274,
+      "name": "get_job",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/model_service.py",
+      "line": 295,
+      "name": "_serialize_job",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/model_service.py",
+      "line": 132,
+      "name": "heartbeat",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/payment_explanation.py",
+      "line": 19,
+      "name": "number",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/payment_explanation.py",
+      "line": 25,
+      "name": "rounded",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/payment_explanation.py",
+      "line": 30,
+      "name": "ratio_text",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/payment_explanation.py",
+      "line": 34,
+      "name": "compact_amount",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/payment_explanation.py",
+      "line": 43,
+      "name": "strength",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/payment_explanation.py",
+      "line": 53,
+      "name": "comparison_help",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/payment_explanation.py",
+      "line": 69,
+      "name": "explain_payment",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/profile_service.py",
+      "line": 12,
+      "name": "ProfileService",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/services/profile_service.py",
+      "line": 13,
+      "name": "__init__",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/profile_service.py",
+      "line": 17,
+      "name": "list",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/profile_service.py",
+      "line": 28,
+      "name": "detail",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/review_service.py",
+      "line": 13,
+      "name": "ReviewService",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/services/review_service.py",
+      "line": 14,
+      "name": "__init__",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/review_service.py",
+      "line": 21,
+      "name": "create",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/review_service.py",
+      "line": 63,
+      "name": "list",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/transaction_service.py",
+      "line": 11,
+      "name": "_serialize_transaction",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/transaction_service.py",
+      "line": 15,
+      "name": "TransactionService",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/services/transaction_service.py",
+      "line": 16,
+      "name": "__init__",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/transaction_service.py",
+      "line": 20,
+      "name": "list",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/transaction_service.py",
+      "line": 31,
+      "name": "detail",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/user_service.py",
+      "line": 16,
+      "name": "_serialize_user",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/user_service.py",
+      "line": 20,
+      "name": "UserService",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/app/services/user_service.py",
+      "line": 21,
+      "name": "__init__",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/user_service.py",
+      "line": 24,
+      "name": "create",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/user_service.py",
+      "line": 31,
+      "name": "list",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/user_service.py",
+      "line": 34,
+      "name": "update",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/app/services/user_service.py",
+      "line": 63,
+      "name": "reset_password",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/scripts/bootstrap_local_mongo.py",
+      "line": 18,
+      "name": "main",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/scripts/check_indexes.py",
+      "line": 6,
+      "name": "stages",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/scripts/check_indexes.py",
+      "line": 23,
+      "name": "assert_ixscan",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/scripts/check_indexes.py",
+      "line": 30,
+      "name": "main",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/scripts/check_indexes.py",
+      "line": 9,
+      "name": "walk",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/scripts/create_local_admin.py",
+      "line": 17,
+      "name": "main",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/scripts/create_user.py",
+      "line": 17,
+      "name": "main",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/scripts/export_openapi.py",
+      "line": 10,
+      "name": "main",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/scripts/fraud_classifier.py",
+      "line": 15,
+      "name": "main",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/scripts/generate_dataset.py",
+      "line": 14,
+      "name": "main",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/scripts/generate_synthetic_pack.py",
+      "line": 46,
+      "name": "financial_year",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/scripts/generate_synthetic_pack.py",
+      "line": 51,
+      "name": "write_csv",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/scripts/generate_synthetic_pack.py",
+      "line": 60,
+      "name": "generate_pack",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/scripts/generate_synthetic_pack.py",
+      "line": 404,
+      "name": "main",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/scripts/generate_synthetic_pack.py",
+      "line": 71,
+      "name": "identifier",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/scripts/generate_synthetic_pack.py",
+      "line": 121,
+      "name": "parties",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/scripts/generate_synthetic_pack.py",
+      "line": 127,
+      "name": "payment",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/scripts/provision_mongo.py",
+      "line": 8,
+      "name": "provision_database",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/scripts/setup_admin.py",
+      "line": 10,
+      "name": "main",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/conftest.py",
+      "line": 26,
+      "name": "clean_settings_cache",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/conftest.py",
+      "line": 33,
+      "name": "db",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/conftest.py",
+      "line": 43,
+      "name": "client",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/conftest.py",
+      "line": 51,
+      "name": "create_user",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/conftest.py",
+      "line": 64,
+      "name": "login",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_audit_security.py",
+      "line": 23,
+      "name": "test_scheduling_failure_releases_model_lock",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_audit_security.py",
+      "line": 38,
+      "name": "test_refresh_consumption_is_atomic",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_audit_security.py",
+      "line": 50,
+      "name": "test_spoofed_forwarding_header_does_not_bypass_lockout",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_audit_security.py",
+      "line": 69,
+      "name": "test_per_ip_throttle_across_emails",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_audit_security.py",
+      "line": 93,
+      "name": "test_refresh_reuse_revokes_all_sessions",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_audit_security.py",
+      "line": 112,
+      "name": "test_admin_self_protection_and_password_reset",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_audit_security.py",
+      "line": 145,
+      "name": "test_role_change_revokes_tokens",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_audit_security.py",
+      "line": 154,
+      "name": "test_request_id_validation_and_log_minimization",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_audit_security.py",
+      "line": 166,
+      "name": "test_lease_expiry_and_owner_fencing",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_audit_security.py",
+      "line": 177,
+      "name": "test_stale_job_recovery",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_audit_security.py",
+      "line": 185,
+      "name": "test_model_row_guard_before_lock",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_audit_security.py",
+      "line": 198,
+      "name": "test_retention_cascades_and_preserves_active",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_audit_security.py",
+      "line": 211,
+      "name": "test_streaming_upload_rolls_back_failed_activation",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_audit_security.py",
+      "line": 235,
+      "name": "test_upload_rejects_bad_money",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_audit_security.py",
+      "line": 243,
+      "name": "test_row_guard_and_naive_datetime",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_audit_security.py",
+      "line": 254,
+      "name": "test_no_active_dataset_delete_and_invalid_text",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_audit_security.py",
+      "line": 264,
+      "name": "test_last_admin_guard",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_automatic_models.py",
+      "line": 17,
+      "name": "service",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_automatic_models.py",
+      "line": 23,
+      "name": "actor",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_automatic_models.py",
+      "line": 27,
+      "name": "test_csv_upload_automatically_runs_all_models_and_activates_if",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_automatic_models.py",
+      "line": 53,
+      "name": "test_auto_failure_rolls_back_partial_models_and_preserves_previous_pointer",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_automatic_models.py",
+      "line": 75,
+      "name": "test_auto_waits_for_lease_and_deduplicates_queued_job",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_automatic_models.py",
+      "line": 94,
+      "name": "test_new_upload_supersedes_waiting_analysis_without_scoring_wrong_data",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_automatic_models.py",
+      "line": 105,
+      "name": "test_automatic_endpoints_require_auth_and_a_dataset",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_automatic_models.py",
+      "line": 120,
+      "name": "test_stale_status_enables_retry_instead_of_polling_forever",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_automatic_models.py",
+      "line": 131,
+      "name": "test_busy_automatic_queue_has_a_bounded_wait",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_automatic_models.py",
+      "line": 59,
+      "name": "fail_second",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_automatic_models.py",
+      "line": 83,
+      "name": "delayed_lock",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_bundle.py",
+      "line": 18,
+      "name": "pack",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_bundle.py",
+      "line": 25,
+      "name": "admin",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_bundle.py",
+      "line": 31,
+      "name": "zip_files",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_bundle.py",
+      "line": 39,
+      "name": "upload",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_bundle.py",
+      "line": 47,
+      "name": "test_zip_import_trains_scores_persists_every_file_and_profiles",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_bundle.py",
+      "line": 92,
+      "name": "test_seven_csvs_and_replacement_confirmation",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_bundle.py",
+      "line": 102,
+      "name": "test_import_permissions_and_model_lock",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_bundle.py",
+      "line": 112,
+      "name": "test_broken_foreign_keys_or_labels_never_change_active_dataset",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_bundle.py",
+      "line": 130,
+      "name": "test_partial_database_write_rolls_back",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_bundle.py",
+      "line": 148,
+      "name": "test_reject_incomplete_and_unsafe_archives",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_bundle.py",
+      "line": 154,
+      "name": "test_size_limits_csv_shape_and_entity_label_reconciliation",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_bundle.py",
+      "line": 133,
+      "name": "fail",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_bundle_provisioning.py",
+      "line": 6,
+      "name": "test_bundle_grants_stay_collection_scoped_and_do_not_reset_passwords",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_cache.py",
+      "line": 8,
+      "name": "test_cache_ttl_and_invalidation",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_dataset_validation.py",
+      "line": 9,
+      "name": "csv_text",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_dataset_validation.py",
+      "line": 13,
+      "name": "test_valid_csv",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_dataset_validation.py",
+      "line": 30,
+      "name": "test_invalid_rows_reported",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_dataset_validation.py",
+      "line": 37,
+      "name": "test_duplicate_transaction_ids_reported",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_dataset_validation.py",
+      "line": 45,
+      "name": "test_missing_column_rejected",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_dataset_validation.py",
+      "line": 50,
+      "name": "test_csv_formula_neutralization",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_dataset_validation.py",
+      "line": 55,
+      "name": "test_unknown_columns_are_dropped",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_dataset_validation.py",
+      "line": 65,
+      "name": "test_upload_rejects_oversize_content_length",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_dataset_validation.py",
+      "line": 71,
+      "name": "Settings",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/tests/test_dataset_validation.py",
+      "line": 74,
+      "name": "Request",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/tests/test_dataset_validation.py",
+      "line": 77,
+      "name": "Upload",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/tests/test_dataset_validation.py",
+      "line": 80,
+      "name": "read",
+      "kind": "AsyncFunctionDef"
+    },
+    {
+      "file": "backend/tests/test_deployment_manifest.py",
+      "line": 5,
+      "name": "test_vercel_manifest_includes_pinned_runtime_dependencies",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_insights.py",
+      "line": 9,
+      "name": "seed_run",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_insights.py",
+      "line": 38,
+      "name": "test_insights_requires_authentication",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_insights.py",
+      "line": 42,
+      "name": "test_insights_distinguishes_missing_and_unanalyzed_dataset",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_insights.py",
+      "line": 55,
+      "name": "test_critical_record_can_be_investigated_and_reviewed",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_insights.py",
+      "line": 97,
+      "name": "test_summary_bounds_records_but_counts_all_critical_alerts",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_insights.py",
+      "line": 108,
+      "name": "test_previous_dataset_results_never_describe_new_upload",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_integration.py",
+      "line": 8,
+      "name": "seed_dataset",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_integration.py",
+      "line": 40,
+      "name": "test_public_health_and_protected_401",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_integration.py",
+      "line": 46,
+      "name": "test_role_enforcement_and_me",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_integration.py",
+      "line": 61,
+      "name": "test_admin_user_management",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_integration.py",
+      "line": 79,
+      "name": "test_transactions_analytics_anomalies_reviews_paths",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_integration.py",
+      "line": 99,
+      "name": "test_login_lockout",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_integration.py",
+      "line": 116,
+      "name": "test_validation_422",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_integration.py",
+      "line": 126,
+      "name": "test_all_protected_routes_reject_missing_token",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_integration.py",
+      "line": 148,
+      "name": "test_refresh_rotation_and_logout",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_integration.py",
+      "line": 164,
+      "name": "test_dataset_upload_and_inactive_delete",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_integration.py",
+      "line": 189,
+      "name": "test_model_job_anomaly_review_and_audit_success",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_integration.py",
+      "line": 217,
+      "name": "test_not_found_job",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_integration.py",
+      "line": 223,
+      "name": "test_malformed_job_id",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_ml.py",
+      "line": 13,
+      "name": "rows",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_ml.py",
+      "line": 31,
+      "name": "test_engineer_features_shape_and_vendor_window",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_ml.py",
+      "line": 38,
+      "name": "test_engineer_features_rejects_bad_date",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_ml.py",
+      "line": 45,
+      "name": "test_run_model_is_deterministic_and_top_k_metrics",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_ml.py",
+      "line": 55,
+      "name": "test_precision_recall_at_k_hand_computed",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_ml.py",
+      "line": 63,
+      "name": "test_risk_labels_percentiles",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_ml.py",
+      "line": 70,
+      "name": "test_unknown_model_raises",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_mongo_dates.py",
+      "line": 12,
+      "name": "MongoDateTests",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/tests/test_mongo_dates.py",
+      "line": 13,
+      "name": "tearDown",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_mongo_dates.py",
+      "line": 16,
+      "name": "test_stored_token_expiry_can_be_compared_with_utc_now",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_payment_explanation.py",
+      "line": 11,
+      "name": "payment",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_payment_explanation.py",
+      "line": 45,
+      "name": "test_thresholds",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_payment_explanation.py",
+      "line": 50,
+      "name": "test_rounding",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_payment_explanation.py",
+      "line": 64,
+      "name": "test_amount_units",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_payment_explanation.py",
+      "line": 68,
+      "name": "test_fixture_strongest_first_merged_and_single_payment",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_payment_explanation.py",
+      "line": 91,
+      "name": "test_365_needs_history_and_is_not_always_first",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_payment_explanation.py",
+      "line": 102,
+      "name": "test_baselines_use_real_means_and_fallback_is_marked",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_payment_explanation.py",
+      "line": 113,
+      "name": "test_null_zero_and_unrecognized_signals",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_payment_explanation.py",
+      "line": 129,
+      "name": "test_frequency_and_stable_ties",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_payment_explanation.py",
+      "line": 140,
+      "name": "test_long_names_keep_explanation_short_and_names_intact",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_profiles_assistant.py",
+      "line": 16,
+      "name": "reader",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_profiles_assistant.py",
+      "line": 24,
+      "name": "test_profiles_require_auth_and_validate_kind",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_profiles_assistant.py",
+      "line": 29,
+      "name": "test_profiles_aggregate_and_link_real_records",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_profiles_assistant.py",
+      "line": 51,
+      "name": "test_profile_pagination_and_dataset_run_isolation",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_profiles_assistant.py",
+      "line": 69,
+      "name": "test_assistant_offline_facts_and_no_mutations",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_profiles_assistant.py",
+      "line": 103,
+      "name": "test_assistant_missing_dataset_and_subject",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_profiles_assistant.py",
+      "line": 133,
+      "name": "test_ollama_transport_selects_only_verified_references",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_profiles_assistant.py",
+      "line": 183,
+      "name": "test_ollama_timeout_and_analysis_change_fallback",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_profiles_assistant.py",
+      "line": 203,
+      "name": "test_singular_payment_help_and_busy_fallback",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_profiles_assistant.py",
+      "line": 139,
+      "name": "Response",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/tests/test_profiles_assistant.py",
+      "line": 147,
+      "name": "Connection",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/tests/test_profiles_assistant.py",
+      "line": 188,
+      "name": "unavailable",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_profiles_assistant.py",
+      "line": 195,
+      "name": "changed",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_profiles_assistant.py",
+      "line": 142,
+      "name": "read",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_profiles_assistant.py",
+      "line": 148,
+      "name": "__init__",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_profiles_assistant.py",
+      "line": 151,
+      "name": "request",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_profiles_assistant.py",
+      "line": 155,
+      "name": "getresponse",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_profiles_assistant.py",
+      "line": 158,
+      "name": "close",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_review_service.py",
+      "line": 14,
+      "name": "FakeSettingsRepo",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/tests/test_review_service.py",
+      "line": 22,
+      "name": "FakeCache",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/tests/test_review_service.py",
+      "line": 27,
+      "name": "FakeReviews",
+      "kind": "ClassDef"
+    },
+    {
+      "file": "backend/tests/test_review_service.py",
+      "line": 40,
+      "name": "actor",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_review_service.py",
+      "line": 44,
+      "name": "test_reviewer_separation_of_duties_requires_second_actor",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_review_service.py",
+      "line": 15,
+      "name": "active_run_id",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_review_service.py",
+      "line": 18,
+      "name": "get",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_review_service.py",
+      "line": 23,
+      "name": "invalidate",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_review_service.py",
+      "line": 28,
+      "name": "__init__",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_review_service.py",
+      "line": 31,
+      "name": "latest",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_review_service.py",
+      "line": 34,
+      "name": "create",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_search.py",
+      "line": 8,
+      "name": "test_search_regex_input_is_escaped_and_prefix_only",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_security.py",
+      "line": 14,
+      "name": "test_password_hashing_round_trip",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_security.py",
+      "line": 21,
+      "name": "test_jwt_tamper_rejected",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_security.py",
+      "line": 29,
+      "name": "test_expired_jwt_rejected",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_supervised.py",
+      "line": 17,
+      "name": "write_csv",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_supervised.py",
+      "line": 25,
+      "name": "pack",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_supervised.py",
+      "line": 31,
+      "name": "test_roundtrip_and_sklearn_prediction_parity",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_supervised.py",
+      "line": 60,
+      "name": "test_future_and_same_day_records_cannot_change_earlier_features",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_supervised.py",
+      "line": 74,
+      "name": "test_targets_ids_and_outcome_flags_are_not_features",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_supervised.py",
+      "line": 93,
+      "name": "test_reject_bad_features_and_artifact",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_supervised.py",
+      "line": 105,
+      "name": "test_reject_missing_labels_and_overlapping_splits",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_supervised.py",
+      "line": 120,
+      "name": "test_score_with_strictly_prior_history",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_supervised.py",
+      "line": 134,
+      "name": "test_evaluation_requires_auth_and_handles_missing_or_broken_artifact",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_synthetic_pack.py",
+      "line": 14,
+      "name": "read",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_synthetic_pack.py",
+      "line": 19,
+      "name": "test_pack_counts_relationships_labels_and_import",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_synthetic_pack.py",
+      "line": 77,
+      "name": "test_seed_reproduces_data_and_existing_files_are_preserved",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_synthetic_pack.py",
+      "line": 86,
+      "name": "test_sparse_configuration_is_rejected_before_writing",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_transaction_evidence.py",
+      "line": 13,
+      "name": "test_non_alert_transaction_has_evidence_without_fabricated_score",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_transaction_evidence.py",
+      "line": 34,
+      "name": "test_evidence_available_before_training_and_unknown_record_remains_404",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "backend/tests/test_transaction_evidence.py",
+      "line": 46,
+      "name": "test_on_demand_facts_match_engineering_including_ties_and_year_boundary",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "scripts/check_licenses.py",
+      "line": 10,
+      "name": "main",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "scripts/ci_env.py",
+      "line": 10,
+      "name": "main",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "scripts/smoke.py",
+      "line": 13,
+      "name": "request",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "scripts/smoke.py",
+      "line": 32,
+      "name": "login",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "scripts/smoke.py",
+      "line": 47,
+      "name": "main",
+      "kind": "FunctionDef"
+    },
+    {
+      "file": "scripts/verify_secret_scan.py",
+      "line": 13,
+      "name": "main",
+      "kind": "FunctionDef"
+    }
+  ],
+  "declared_controls": [
+    {
+      "file": "frontend/src/components/AnalysisSummary.jsx",
+      "line": 17,
+      "type": "button"
+    },
+    {
+      "file": "frontend/src/components/AnalysisSummary.jsx",
+      "line": 39,
+      "type": "Link"
+    },
+    {
+      "file": "frontend/src/components/AnalysisSummary.jsx",
+      "line": 49,
+      "type": "Link"
+    },
+    {
+      "file": "frontend/src/components/AnalysisSummary.jsx",
+      "line": 52,
+      "type": "Link"
+    },
+    {
+      "file": "frontend/src/components/AnalysisSummary.jsx",
+      "line": 66,
+      "type": "Link"
+    },
+    {
+      "file": "frontend/src/components/AnalysisSummary.jsx",
+      "line": 103,
+      "type": "Link"
+    },
+    {
+      "file": "frontend/src/components/AnalysisSummary.jsx",
+      "line": 106,
+      "type": "Link"
+    },
+    {
+      "file": "frontend/src/components/AsyncState.jsx",
+      "line": 22,
+      "type": "button"
+    },
+    {
+      "file": "frontend/src/components/AutomaticAnalysis.jsx",
+      "line": 78,
+      "type": "Link"
+    },
+    {
+      "file": "frontend/src/components/AutomaticAnalysis.jsx",
+      "line": 83,
+      "type": "button"
+    },
+    {
+      "file": "frontend/src/components/AutomaticAnalysis.jsx",
+      "line": 94,
+      "type": "button"
+    },
+    {
+      "file": "frontend/src/components/BundleImport.jsx",
+      "line": 56,
+      "type": "form"
+    },
+    {
+      "file": "frontend/src/components/BundleImport.jsx",
+      "line": 59,
+      "type": "input"
+    },
+    {
+      "file": "frontend/src/components/BundleImport.jsx",
+      "line": 78,
+      "type": "details"
+    },
+    {
+      "file": "frontend/src/components/BundleImport.jsx",
+      "line": 79,
+      "type": "summary"
+    },
+    {
+      "file": "frontend/src/components/BundleImport.jsx",
+      "line": 93,
+      "type": "input"
+    },
+    {
+      "file": "frontend/src/components/BundleImport.jsx",
+      "line": 101,
+      "type": "button"
+    },
+    {
+      "file": "frontend/src/components/BundleImport.jsx",
+      "line": 127,
+      "type": "Link"
+    },
+    {
+      "file": "frontend/src/components/BundleImport.jsx",
+      "line": 131,
+      "type": "Link"
+    },
+    {
+      "file": "frontend/src/components/BundleImport.jsx",
+      "line": 135,
+      "type": "Link"
+    },
+    {
+      "file": "frontend/src/components/ClassifierEvaluation.jsx",
+      "line": 30,
+      "type": "button"
+    },
+    {
+      "file": "frontend/src/components/ClassifierEvaluation.jsx",
+      "line": 71,
+      "type": "details"
+    },
+    {
+      "file": "frontend/src/components/ClassifierEvaluation.jsx",
+      "line": 72,
+      "type": "summary"
+    },
+    {
+      "file": "frontend/src/components/ErrorBoundary.jsx",
+      "line": 27,
+      "type": "button"
+    },
+    {
+      "file": "frontend/src/components/InvestigationAssistant.jsx",
+      "line": 50,
+      "type": "button"
+    },
+    {
+      "file": "frontend/src/components/InvestigationAssistant.jsx",
+      "line": 76,
+      "type": "Link"
+    },
+    {
+      "file": "frontend/src/components/Layout.jsx",
+      "line": 55,
+      "type": "button"
+    },
+    {
+      "file": "frontend/src/components/Layout.jsx",
+      "line": 66,
+      "type": "button"
+    },
+    {
+      "file": "frontend/src/components/Layout.jsx",
+      "line": 75,
+      "type": "NavLink"
+    },
+    {
+      "file": "frontend/src/components/Layout.jsx",
+      "line": 93,
+      "type": "button"
+    },
+    {
+      "file": "frontend/src/components/Layout.jsx",
+      "line": 104,
+      "type": "button"
+    },
+    {
+      "file": "frontend/src/components/PaymentExplanation.jsx",
+      "line": 60,
+      "type": "details"
+    },
+    {
+      "file": "frontend/src/components/PaymentExplanation.jsx",
+      "line": 61,
+      "type": "summary"
+    },
+    {
+      "file": "frontend/src/components/ProjectContext.jsx",
+      "line": 3,
+      "type": "details"
+    },
+    {
+      "file": "frontend/src/components/ProjectContext.jsx",
+      "line": 4,
+      "type": "summary"
+    },
+    {
+      "file": "frontend/src/components/ScoredPayments.jsx",
+      "line": 28,
+      "type": "input"
+    },
+    {
+      "file": "frontend/src/components/ScoredPayments.jsx",
+      "line": 54,
+      "type": "Link"
+    },
+    {
+      "file": "frontend/src/components/ScoredPayments.jsx",
+      "line": 66,
+      "type": "Link"
+    },
+    {
+      "file": "frontend/src/components/ScoredPayments.jsx",
+      "line": 97,
+      "type": "button"
+    },
+    {
+      "file": "frontend/src/components/ScoredPayments.jsx",
+      "line": 106,
+      "type": "button"
+    },
+    {
+      "file": "frontend/src/components/Sidebar.jsx",
+      "line": 22,
+      "type": "button"
+    },
+    {
+      "file": "frontend/src/components/Sidebar.jsx",
+      "line": 35,
+      "type": "NavLink"
+    },
+    {
+      "file": "frontend/src/contexts/ToastContext.jsx",
+      "line": 25,
+      "type": "button"
+    },
+    {
+      "file": "frontend/src/pages/Admin.jsx",
+      "line": 50,
+      "type": "form"
+    },
+    {
+      "file": "frontend/src/pages/Admin.jsx",
+      "line": 53,
+      "type": "input"
+    },
+    {
+      "file": "frontend/src/pages/Admin.jsx",
+      "line": 62,
+      "type": "input"
+    },
+    {
+      "file": "frontend/src/pages/Admin.jsx",
+      "line": 72,
+      "type": "select"
+    },
+    {
+      "file": "frontend/src/pages/Admin.jsx",
+      "line": 82,
+      "type": "button"
+    },
+    {
+      "file": "frontend/src/pages/Anomalies.jsx",
+      "line": 44,
+      "type": "select"
+    },
+    {
+      "file": "frontend/src/pages/ChangePassword.jsx",
+      "line": 38,
+      "type": "form"
+    },
+    {
+      "file": "frontend/src/pages/ChangePassword.jsx",
+      "line": 41,
+      "type": "input"
+    },
+    {
+      "file": "frontend/src/pages/ChangePassword.jsx",
+      "line": 50,
+      "type": "input"
+    },
+    {
+      "file": "frontend/src/pages/ChangePassword.jsx",
+      "line": 61,
+      "type": "input"
+    },
+    {
+      "file": "frontend/src/pages/ChangePassword.jsx",
+      "line": 75,
+      "type": "button"
+    },
+    {
+      "file": "frontend/src/pages/Control.jsx",
+      "line": 76,
+      "type": "details"
+    },
+    {
+      "file": "frontend/src/pages/Control.jsx",
+      "line": 77,
+      "type": "summary"
+    },
+    {
+      "file": "frontend/src/pages/Control.jsx",
+      "line": 82,
+      "type": "form"
+    },
+    {
+      "file": "frontend/src/pages/Control.jsx",
+      "line": 85,
+      "type": "select"
+    },
+    {
+      "file": "frontend/src/pages/Control.jsx",
+      "line": 103,
+      "type": "input"
+    },
+    {
+      "file": "frontend/src/pages/Control.jsx",
+      "line": 118,
+      "type": "input"
+    },
+    {
+      "file": "frontend/src/pages/Control.jsx",
+      "line": 132,
+      "type": "input"
+    },
+    {
+      "file": "frontend/src/pages/Control.jsx",
+      "line": 139,
+      "type": "button"
+    },
+    {
+      "file": "frontend/src/pages/Datasets.jsx",
+      "line": 85,
+      "type": "form"
+    },
+    {
+      "file": "frontend/src/pages/Datasets.jsx",
+      "line": 89,
+      "type": "input"
+    },
+    {
+      "file": "frontend/src/pages/Datasets.jsx",
+      "line": 101,
+      "type": "input"
+    },
+    {
+      "file": "frontend/src/pages/Datasets.jsx",
+      "line": 113,
+      "type": "button"
+    },
+    {
+      "file": "frontend/src/pages/Investigation.jsx",
+      "line": 49,
+      "type": "Link"
+    },
+    {
+      "file": "frontend/src/pages/Investigation.jsx",
+      "line": 52,
+      "type": "Link"
+    },
+    {
+      "file": "frontend/src/pages/Investigation.jsx",
+      "line": 78,
+      "type": "details"
+    },
+    {
+      "file": "frontend/src/pages/Investigation.jsx",
+      "line": 79,
+      "type": "summary"
+    },
+    {
+      "file": "frontend/src/pages/Investigation.jsx",
+      "line": 163,
+      "type": "Link"
+    },
+    {
+      "file": "frontend/src/pages/Investigation.jsx",
+      "line": 253,
+      "type": "Link"
+    },
+    {
+      "file": "frontend/src/pages/Investigation.jsx",
+      "line": 280,
+      "type": "form"
+    },
+    {
+      "file": "frontend/src/pages/Investigation.jsx",
+      "line": 283,
+      "type": "input"
+    },
+    {
+      "file": "frontend/src/pages/Investigation.jsx",
+      "line": 291,
+      "type": "button"
+    },
+    {
+      "file": "frontend/src/pages/Investigation.jsx",
+      "line": 318,
+      "type": "form"
+    },
+    {
+      "file": "frontend/src/pages/Investigation.jsx",
+      "line": 321,
+      "type": "select"
+    },
+    {
+      "file": "frontend/src/pages/Investigation.jsx",
+      "line": 344,
+      "type": "textarea"
+    },
+    {
+      "file": "frontend/src/pages/Investigation.jsx",
+      "line": 352,
+      "type": "button"
+    },
+    {
+      "file": "frontend/src/pages/Investigation.jsx",
+      "line": 355,
+      "type": "Link"
+    },
+    {
+      "file": "frontend/src/pages/Login.jsx",
+      "line": 54,
+      "type": "form"
+    },
+    {
+      "file": "frontend/src/pages/Login.jsx",
+      "line": 59,
+      "type": "input"
+    },
+    {
+      "file": "frontend/src/pages/Login.jsx",
+      "line": 68,
+      "type": "input"
+    },
+    {
+      "file": "frontend/src/pages/Login.jsx",
+      "line": 82,
+      "type": "button"
+    },
+    {
+      "file": "frontend/src/pages/Profiles.jsx",
+      "line": 67,
+      "type": "Link"
+    },
+    {
+      "file": "frontend/src/pages/Profiles.jsx",
+      "line": 81,
+      "type": "details"
+    },
+    {
+      "file": "frontend/src/pages/Profiles.jsx",
+      "line": 82,
+      "type": "summary"
+    },
+    {
+      "file": "frontend/src/pages/Profiles.jsx",
+      "line": 90,
+      "type": "input"
+    },
+    {
+      "file": "frontend/src/pages/Profiles.jsx",
+      "line": 119,
+      "type": "button"
+    },
+    {
+      "file": "frontend/src/pages/Profiles.jsx",
+      "line": 127,
+      "type": "button"
+    },
+    {
+      "file": "frontend/src/pages/Profiles.jsx",
+      "line": 176,
+      "type": "Link"
+    },
+    {
+      "file": "frontend/src/pages/Queue.jsx",
+      "line": 15,
+      "type": "Link"
+    },
+    {
+      "file": "frontend/src/pages/Queue.jsx",
+      "line": 39,
+      "type": "button"
+    },
+    {
+      "file": "frontend/src/pages/Queue.jsx",
+      "line": 77,
+      "type": "Link"
+    },
+    {
+      "file": "frontend/src/pages/Transactions.jsx",
+      "line": 41,
+      "type": "input"
+    },
+    {
+      "file": "frontend/src/pages/Transactions.jsx",
+      "line": 73,
+      "type": "button"
+    }
+  ],
+  "credential_literal_candidates": [],
+  "head": "26b532e3d18b34ddf8236b9e22d45145cc584c3a"
+}

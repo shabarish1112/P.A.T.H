@@ -79,7 +79,7 @@ jobs:
           subprocess.run(['docker', 'compose', '-f', 'docker-compose.test.yml', 'exec', '-T', 'backend', 'python', 'scripts/create_user.py', '--email', os.environ['E2E_EMAIL'], '--role', 'admin', '--password-stdin'], input=os.environ['E2E_PASSWORD']+'\n', text=True, check=True)
       - run: python scripts/smoke.py
       - name: Verify Mongo audit permissions
-        run: docker compose -f docker-compose.test.yml exec -T mongo mongosh --quiet path < infra/verify-audit-role.js
+        run: docker compose -f docker-compose.test.yml exec -T mongo mongosh --quiet path --file /dev/stdin < infra/verify-audit-role.js
       - run: cd frontend && npm run e2e
       - if: always()
         run: docker compose -f docker-compose.test.yml down

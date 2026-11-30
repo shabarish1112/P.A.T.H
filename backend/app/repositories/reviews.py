@@ -10,6 +10,18 @@ from app.repositories.base import BaseRepository, get_database
 
 
 class ReviewRepository(BaseRepository):
+    def payment_exists(self, run_id: str, transaction_id: str) -> bool:
+        run = self.db.model_runs.find_one({'run_id': run_id}, {'dataset_id': 1})
+        return bool(
+            run
+            and self.db.transactions.find_one(
+                {'dataset_id': run['dataset_id'], 'transaction_id': transaction_id}, {'_id': 1}
+            )
+        )
+
+    def remove(self, review_id: Any) -> None:
+        self.db.reviews.delete_one({'_id': review_id})
+
     def latest(self, run_id: str, transaction_id: str) -> dict[str, Any] | None:
         return self.db.reviews.find_one(
             {'run_id': run_id, 'transaction_id': transaction_id},

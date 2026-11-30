@@ -9,11 +9,13 @@ from app.repositories.base import BaseRepository, get_database
 
 
 class AnomalyRepository(BaseRepository):
-    def list_for_run(self, run_id: str, limit: int, risk: str | None = None) -> list[dict[str, Any]]:
+    def list_for_run(
+        self, run_id: str, limit: int, risk: str | None = None, offset: int = 0
+    ) -> list[dict[str, Any]]:
         filt: dict[str, Any] = {'run_id': run_id}
         if risk:
             filt['risk'] = risk
-        return list(self.db.anomalies.find(filt).sort('rank', 1).limit(limit))
+        return list(self.db.anomalies.find(filt).sort([('rank', 1), ('_id', 1)]).skip(offset).limit(limit))
 
     def count_for_run(self, run_id: str, risk: str | None = None) -> int:
         filt = {'run_id': run_id}

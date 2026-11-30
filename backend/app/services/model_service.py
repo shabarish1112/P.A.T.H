@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import logging
 import threading
+import time
 import uuid
 from datetime import UTC, datetime
 from typing import Any
@@ -18,6 +19,7 @@ from app.repositories.models import ModelRepository
 from app.repositories.settings import SettingsRepository
 from app.repositories.transactions import TransactionRepository
 from app.schemas.auth import AuthUser
+from app.schemas.enums import ModelName
 from app.schemas.models import ModelJobResponse, RunRequest
 
 logger = logging.getLogger(__name__)
@@ -51,13 +53,81 @@ class ModelService:
             )
         try:
             doc = self.models.create_job(job_id, actor.id)
+            self.models.update_job(job_id, dataset_id=dataset_id)
+            doc['dataset_id'] = dataset_id
             return self._serialize_job(doc)
         except Exception:
             self.models.release_lock(job_id)
             raise
 
     def execute_job(self, job_id: str, body: RunRequest, actor: AuthUser) -> None:
+        doc = self.models.get_job(job_id) or {}
+        self._execute(
+            job_id, [body], actor, doc.get('dataset_id') or self.settings_repo.get('active_dataset_id')
+        )
+
+    def queue_automatic(self, dataset_id: str, actor: AuthUser) -> ModelJobResponse:
+        doc = self.models.db.jobs.find_one(
+            {'dataset_id': dataset_id, 'automatic': True, 'status': {'$in': ['queued', 'running']}}
+        )
+        if doc:
+            return self._serialize_job(doc)
+        job_id = uuid.uuid4().hex
+        self.models.create_job(job_id, actor.id)
+        self.models.update_job(
+            job_id,
+            dataset_id=dataset_id,
+            automatic=True,
+            message='Queued: IF, EIF and DIF will run automatically',
+        )
+        self.models.db.datasets.update_one({'dataset_id': dataset_id}, {'$set': {'analysis_job_id': job_id}})
+        return self.get_job(job_id)
+
+    def latest_automatic(self) -> ModelJobResponse | None:
+        dataset_id = self.settings_repo.get('active_dataset_id')
+        doc = (
+            self.models.db.jobs.find_one(
+                {'dataset_id': dataset_id, 'automatic': True}, sort=[('created_at', -1)]
+            )
+            if dataset_id
+            else None
+        )
+        return self.get_job(str(doc['job_id'])) if doc else None
+
+    def execute_automatic(self, job_id: str, actor: AuthUser) -> None:
+        doc = self.models.get_job(job_id)
+        if not doc or doc['status'] in ('completed', 'failed'):
+            return
+        dataset_id = doc['dataset_id']
+        deadline = time.monotonic() + self.settings.model_lock_seconds
+        while time.monotonic() < deadline:
+            current = self.models.get_job(job_id)
+            if not current or current['status'] in ('completed', 'failed'):
+                return
+            if self.settings_repo.get('active_dataset_id') != dataset_id:
+                self.models.update_job(
+                    job_id,
+                    status='failed',
+                    progress=100,
+                    message='A newer upload replaced this dataset; its own analysis will run.',
+                )
+                return
+            if self.models.acquire_lock(job_id, self.settings.model_lock_seconds):
+                self._execute(job_id, [RunRequest(model=model) for model in ModelName], actor, dataset_id)
+                return
+            self.models.update_job(job_id, message='Waiting for the current model run to finish')
+            time.sleep(1)
+        self.models.update_job(
+            job_id,
+            status='failed',
+            progress=100,
+            message='Analysis could not start while another model remained busy. Retry automatic analysis.',
+        )
+
+    def _execute(self, job_id: str, bodies: list[RunRequest], actor: AuthUser, dataset_id: str) -> None:
         stopped = threading.Event()
+        staged_runs: list[str] = []
+        activated = False
 
         def heartbeat() -> None:
             while not stopped.wait(self.settings.model_lock_seconds / 3):
@@ -69,9 +139,8 @@ class ModelService:
         worker.start()
         try:
             self.models.update_job(job_id, status='running', progress=5, message='Loading transactions')
-            dataset_id = self.settings_repo.get('active_dataset_id')
-            if dataset_id is None:
-                raise ValueError('No active dataset')
+            if not dataset_id or self.settings_repo.get('active_dataset_id') != dataset_id:
+                raise ValueError('The uploaded dataset is no longer active')
             rows = list(self.transactions.iter_for_dataset(dataset_id, self.settings.ml_max_rows + 1))
             if len(rows) > self.settings.ml_max_rows:
                 raise ValueError('Dataset exceeds ML_MAX_ROWS')
@@ -84,84 +153,142 @@ class ModelService:
             )
             if labels is not None and labels.sum() == 0:
                 labels = None
-            self.models.update_job(job_id, progress=40, message='Running anomaly model')
-            result = run_model(
-                matrix,
-                body.model,
-                body.top_k,
-                body.n_estimators,
-                body.random_state,
-                self.settings.ml_n_jobs,
-                labels=labels,
-                include_umap=body.include_umap,
-                umap_max_rows=self.settings.ml_umap_max_rows,
-            )
-            run_id = uuid.uuid4().hex
-            now = datetime.now(UTC)
-            top_count = min(body.top_k, len(rows))
-            anomalies: list[dict[str, Any]] = []
-            for rank_position, row_index in enumerate(result.ranking[:top_count], start=1):
-                row = rows[int(row_index)]
-                anomalies.append(
-                    {
-                        'run_id': run_id,
-                        'dataset_id': dataset_id,
-                        'transaction_id': str(row['transaction_id']),
-                        'rank': rank_position,
-                        'score': float(result.scores[row_index]),
-                        'risk': result.risks[row_index].value,
-                        'amount_paise': int(row['amount_paise']),
-                        'agency': str(row['agency']),
-                        'scheme': str(row['scheme']),
-                        'vendor': str(row['vendor']),
-                        'district': str(row['district']),
-                        'path_insight': insights[row_index],
-                        'pca': [float(value) for value in result.pca[row_index]],
-                    }
+            model_runs: dict[str, str] = {}
+            for position, body in enumerate(bodies):
+                if self.settings_repo.get('active_dataset_id') != dataset_id:
+                    raise RuntimeError('Active dataset changed during the run')
+                self.models.update_job(
+                    job_id,
+                    progress=25 + int(65 * position / len(bodies)),
+                    message=f'Running {body.model.value.upper()} ({position + 1}/{len(bodies)})',
                 )
-            run_doc = {
-                'run_id': run_id,
-                'model': body.model.value,
-                'dataset_id': dataset_id,
-                'top_k': top_count,
-                'n_estimators': body.n_estimators,
-                'random_state': body.random_state,
-                'include_umap': body.include_umap,
-                'metrics': result.metrics,
-                'umap': result.umap.tolist() if result.umap is not None else None,
-                'created_at': now,
-                'created_by': actor.id,
-            }
-            self.models.update_job(job_id, progress=80, message='Writing results atomically')
-            self.models.insert_run(run_doc)
-            self.models.insert_anomalies(anomalies)
+                run_id = uuid.uuid4().hex
+                staged_runs.append(run_id)
+                self._store_run(run_id, dataset_id, rows, matrix, insights, labels, body, actor)
+                model_runs[body.model.value] = run_id
+                self.models.update_job(job_id, model_runs=model_runs)
+            run_id = model_runs[bodies[0].model.value]
             if not self.models.heartbeat(job_id, self.settings.model_lock_seconds):
                 raise RuntimeError('Model lease expired')
             if self.settings_repo.get('active_dataset_id') != dataset_id:
                 raise RuntimeError('Active dataset changed during the run')
             self.settings_repo.set('active_run_id', run_id)
+            activated = True
             self.cache.invalidate('analytics:')
             self.cache.invalidate('anomalies:')
             self.models.update_job(
-                job_id, status='completed', progress=100, message='Completed', run_id=run_id
+                job_id,
+                status='completed',
+                progress=100,
+                message='IF, EIF and DIF completed. Dashboard uses IF.' if len(bodies) > 1 else 'Completed',
+                run_id=run_id,
             )
-        except Exception:
+        except Exception as error:
             logger.exception('model_job_failed', extra={'job_id': job_id, 'actor_id': actor.id})
+            if not activated and staged_runs:
+                self.models.db.anomalies.delete_many({'run_id': {'$in': staged_runs}})
+                self.models.db.model_runs.delete_many({'run_id': {'$in': staged_runs}})
+            message = {
+                'Dataset exceeds ML_MAX_ROWS': (
+                    'Too many payments for automatic analysis. '
+                    'Reduce the dataset to ML_MAX_ROWS or raise the configured limit.'
+                ),
+                'At least two transactions are required': (
+                    'Automatic analysis needs at least two accepted payments.'
+                ),
+            }.get(
+                str(error), 'Analysis failed. Retry automatic analysis or check server logs with the job id.'
+            )
             self.models.update_job(
                 job_id,
                 status='failed',
                 progress=100,
-                message='Model run failed. Check server logs with the job id.',
+                model_runs={},
+                message=message,
             )
         finally:
             stopped.set()
             worker.join(timeout=2)
             self.models.release_lock(job_id)
 
+    def _store_run(
+        self,
+        run_id: str,
+        dataset_id: str,
+        rows: list[dict[str, Any]],
+        matrix: NDArray,
+        insights: list[dict[str, float | int | str]],
+        labels: NDArray[np.int_] | None,
+        body: RunRequest,
+        actor: AuthUser,
+    ) -> None:
+        result = run_model(
+            matrix,
+            body.model,
+            body.top_k,
+            body.n_estimators,
+            body.random_state,
+            self.settings.ml_n_jobs,
+            labels=labels,
+            include_umap=body.include_umap,
+            umap_max_rows=self.settings.ml_umap_max_rows,
+        )
+        now = datetime.now(UTC)
+        top_count = min(body.top_k, len(rows))
+        anomalies: list[dict[str, Any]] = []
+        for rank_position, row_index in enumerate(result.ranking[:top_count], start=1):
+            row = rows[int(row_index)]
+            anomalies.append(
+                {
+                    'run_id': run_id,
+                    'dataset_id': dataset_id,
+                    'transaction_id': str(row['transaction_id']),
+                    'rank': rank_position,
+                    'score': float(result.scores[row_index]),
+                    'risk': result.risks[row_index].value,
+                    'amount_paise': int(row['amount_paise']),
+                    'agency': str(row['agency']),
+                    'scheme': str(row['scheme']),
+                    'vendor': str(row['vendor']),
+                    'district': str(row['district']),
+                    'path_insight': insights[row_index],
+                    'pca': [float(value) for value in result.pca[row_index]],
+                }
+            )
+        run_doc = {
+            'run_id': run_id,
+            'model': body.model.value,
+            'dataset_id': dataset_id,
+            'top_k': top_count,
+            'n_estimators': body.n_estimators,
+            'random_state': body.random_state,
+            'include_umap': body.include_umap,
+            'metrics': result.metrics,
+            'umap': result.umap.tolist() if result.umap is not None else None,
+            'created_at': now,
+            'created_by': actor.id,
+        }
+        self.models.insert_run(run_doc)
+        self.models.insert_anomalies(anomalies)
+
     def get_job(self, job_id: str) -> ModelJobResponse:
         doc = self.models.get_job(job_id)
         if not doc:
             raise HTTPException(status_code=404, detail='Job not found')
+        updated = doc['updated_at']
+        if updated.tzinfo is None:
+            updated = updated.replace(tzinfo=UTC)
+        if (
+            doc['status'] in ('queued', 'running')
+            and (datetime.now(UTC) - updated).total_seconds() > self.settings.model_lock_seconds
+        ):
+            self.models.update_job(
+                job_id,
+                status='failed',
+                progress=100,
+                message='The analysis worker stopped. Retry automatic analysis.',
+            )
+            doc = self.models.get_job(job_id) or doc
         return self._serialize_job(doc)
 
     @staticmethod
@@ -174,4 +301,7 @@ class ModelService:
             run_id=doc.get('run_id'),
             created_at=doc['created_at'],
             updated_at=doc['updated_at'],
+            dataset_id=doc.get('dataset_id'),
+            automatic=doc.get('automatic', False),
+            model_runs=doc.get('model_runs', {}),
         )

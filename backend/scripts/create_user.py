@@ -23,7 +23,7 @@ def main() -> int:
     )
     args = parser.parse_args()
     if args.password_stdin:
-        password = sys.stdin.readline().rstrip('\n')
+        password = sys.stdin.readline().removesuffix('\n').removesuffix('\r')
         confirm = password
     else:
         password = getpass.getpass('Password (minimum 12 chars): ')

@@ -1,0 +1,38 @@
+AUDIT captured 12 populated route/variant screens at 320
+AUDIT captured 12 populated route/variant screens at 375
+AUDIT captured 12 populated route/variant screens at 768
+AUDIT captured 12 populated route/variant screens at 1024
+AUDIT captured 12 populated route/variant screens at 1440
+AUDIT captured 12 populated route/variant screens at 1920
+{
+  "screenshots": 84,
+  "pageErrors": 0,
+  "apiFailures": [],
+  "bodyOverflows": [],
+  "axeViolations": [
+    {
+      "page": "dashboard",
+      "width": 375,
+      "id": "scrollable-region-focusable",
+      "impact": "serious"
+    },
+    {
+      "page": "analytics",
+      "width": 375,
+      "id": "scrollable-region-focusable",
+      "impact": "serious"
+    },
+    {
+      "page": "dashboard",
+      "width": 1440,
+      "id": "scrollable-region-focusable",
+      "impact": "serious"
+    },
+    {
+      "page": "analytics",
+      "width": 1440,
+      "id": "scrollable-region-focusable",
+      "impact": "serious"
+    }
+  ]
+}

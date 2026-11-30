@@ -1,0 +1,60 @@
+{
+  "format_version": 1,
+  "seed": 20261110,
+  "is_synthetic": true,
+  "currency": "INR",
+  "amount_unit": "rupees",
+  "start_date": "2024-04-01",
+  "end_date": "2026-03-31",
+  "transactions": 50000,
+  "vendors": 10000,
+  "agencies": 10000,
+  "minimum_payments_per_vendor": 2,
+  "minimum_payments_per_agency": 2,
+  "simulated_fraud_payments": 1550,
+  "scenario_counts": {
+    "amount_inflation": 500,
+    "approved_large_payment": 400,
+    "duplicate_invoice": 400,
+    "legitimate_batch": 200,
+    "legitimate_zero_reversal": 50,
+    "ordinary": 47800,
+    "paid_after_cancellation": 250,
+    "split_payments": 400
+  },
+  "split_counts": {
+    "test": 12461,
+    "train": 24951,
+    "validation": 12588
+  },
+  "files": {
+    "agencies.csv": {
+      "bytes": 1298438,
+      "sha256": "f2003d2a2fafa1bb671e9cdc599ed9b24297c139c8d084fab6c9135064b234ce"
+    },
+    "agency_labels.csv": {
+      "bytes": 850179,
+      "sha256": "b3579c85e9179a6436179544cb9f906a14c4cc1f53f2f4902880eff8558909c5"
+    },
+    "temporal_splits.csv": {
+      "bytes": 1600505,
+      "sha256": "0c9576fe05391179ae978e1f4c72e9ab59439fa6d5b378546fe7d369764f424a"
+    },
+    "transaction_labels.csv": {
+      "bytes": 5387717,
+      "sha256": "fc2b06807fa2075ebbedbd8203a6971efc2fa932484abcc7106857487844ea8e"
+    },
+    "transactions.csv": {
+      "bytes": 14692354,
+      "sha256": "2ebdfc5260c2e917c1baa46a436390b928796808c35bdd3c2c2dd3a057177d83"
+    },
+    "vendor_labels.csv": {
+      "bytes": 850186,
+      "sha256": "a2532633945e4964c70c3590e096d1cacae206e91035c6a44bbf7e343c4f2af9"
+    },
+    "vendors.csv": {
+      "bytes": 1039996,
+      "sha256": "62dbe3f0720905cbde80c7e346181521b9031f5d1eb3b03db7527acc08ed88de"
+    }
+  }
+}

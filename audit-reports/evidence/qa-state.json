@@ -1,0 +1,15 @@
+{
+  "dataset_id": "ba3f38b7b9a84be1ad4945d4ff7d1625",
+  "transaction_id": "SYN-TX-000516",
+  "vendor": "Synthetic Vendor 00042",
+  "agency": "Synthetic Health Unit 00012",
+  "rows": 1000,
+  "roles": [
+    "admin",
+    "analyst",
+    "reviewer",
+    "reset"
+  ],
+  "database": "in-memory mongomock; no real database touched",
+  "trend_rendering": "compatibility shim; production aggregation must be separately verified"
+}

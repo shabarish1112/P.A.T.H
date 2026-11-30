@@ -52,6 +52,21 @@ beforeEach(() => {
     ),
     http.get('/api/*', ({ request }) => {
       const path = new URL(request.url).pathname;
+      if (path === '/api/v1/ecosystem/selection/options')
+        return HttpResponse.json({
+          active_dataset_id: 'data1',
+          items: [{ dataset_id: 'data1', filename: 'records.csv', status: 'ready' }],
+        });
+      if (path.startsWith('/api/v1/ecosystem/'))
+        return HttpResponse.json(
+          { detail: 'Legacy dataset has no ecosystem registry' },
+          { status: 404 },
+        );
+      if (path === '/api/models/automatic') return HttpResponse.json(null);
+      if (path === '/api/models/supervised/payments')
+        return HttpResponse.json({ items: [], total: 0 });
+      if (path === '/api/models/supervised/evaluation')
+        return HttpResponse.json({ available: false });
       if (path === '/api/analytics/insights')
         return HttpResponse.json({
           status: insightStatus,
@@ -206,10 +221,10 @@ describe('real application flows with mocked HTTP boundaries', () => {
 
   it('searches transactions, paginates and opens anomaly rows', async () => {
     mount('/transactions');
-    const tx = await screen.findByText('TX-1');
+    const tx = await screen.findByRole('link', { name: 'TX-1' });
     fireEvent.change(screen.getByLabelText('Search'), { target: { value: 'TX' } });
     fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
-    fireEvent.keyDown(tx.closest('tr'), { key: 'Enter' });
+    fireEvent.click(tx);
     expect(await screen.findByText('Transaction context')).toBeInTheDocument();
     await open('Anomaly Explorer');
     await screen.findByText('TX-1');
@@ -239,7 +254,11 @@ describe('real application flows with mocked HTTP boundaries', () => {
     fireEvent.change(screen.getByLabelText('CSV file'), {
       target: { files: [new File(['x'], 'records.csv', { type: 'text/csv' })] },
     });
-    fireEvent.click(screen.getByLabelText(/Confirm replacement/));
+    fireEvent.click(
+      within(
+        screen.getByRole('button', { name: 'Upload and validate' }).closest('form'),
+      ).getByLabelText(/Confirm replacement/),
+    );
     fireEvent.submit(screen.getByRole('button', { name: 'Upload and validate' }).closest('form'));
     expect(await screen.findByText('No validation errors.')).toBeInTheDocument();
     mutationError = true;
@@ -250,6 +269,7 @@ describe('real application flows with mocked HTTP boundaries', () => {
   it('runs models and polls completion and failure', async () => {
     mount('/control');
     await screen.findByRole('heading', { name: 'ML Anomaly Control Center' });
+    fireEvent.click(screen.getByText('Advanced manual model controls'));
     fireEvent.change(screen.getByLabelText('Model'), { target: { value: 'eif' } });
     fireEvent.change(screen.getByLabelText('Alert budget (Top-K)'), { target: { value: '5' } });
     fireEvent.change(screen.getByLabelText('Trees'), { target: { value: '50' } });
@@ -361,7 +381,7 @@ describe('guided analysis and human review', () => {
   it('offers model execution for an uploaded but unprocessed dataset', async () => {
     insightStatus = 'not_analyzed';
     mount();
-    fireEvent.click(await screen.findByRole('link', { name: 'Run an analysis' }));
+    fireEvent.click(await screen.findByRole('link', { name: 'View analysis progress' }));
     expect(
       await screen.findByRole('heading', { name: 'ML Anomaly Control Center' }),
     ).toBeInTheDocument();

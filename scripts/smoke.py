@@ -19,9 +19,8 @@ def request(
     headers = {"Content-Type": content_type}
     if token:
         headers["Authorization"] = f"Bearer {token}"
-    message = urllib.request.Request(
-        "http://127.0.0.1:5173" + path, data=data, headers=headers
-    )
+    base_url = os.environ.get("PATH_SMOKE_URL", "http://127.0.0.1:5173").rstrip("/")
+    message = urllib.request.Request(base_url + path, data=data, headers=headers)
     try:
         with urllib.request.urlopen(message, timeout=10) as response:
             return response.status, json.load(response)

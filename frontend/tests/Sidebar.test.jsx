@@ -26,15 +26,12 @@ function mount(mobileOpen = false) {
 }
 
 describe('fixed navigation rail', () => {
-  it('switches the document theme and persists the preference', () => {
-    const { sidebar } = mount();
-    const toggle = screen.getByRole('switch', { name: 'Dark mode' });
-    expect(sidebar).not.toContainElement(toggle);
-    expect(toggle).toHaveAttribute('aria-checked', 'false');
-    fireEvent.click(toggle);
-    expect(document.documentElement.dataset.theme).toBe('dark');
-    expect(localStorage.getItem('path-theme')).toBe('dark');
-    expect(toggle).toHaveAttribute('aria-checked', 'true');
+  it('has no theme switch, including when an old light preference is saved', () => {
+    localStorage.setItem('path-theme', 'light');
+    mount();
+    expect(screen.queryByRole('switch')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Compliance' })).toHaveAttribute('href', '/compliance');
+    expect(screen.getByRole('link', { name: 'Documents' })).toHaveAttribute('href', '/documents');
   });
 
   it('keeps a fixed icon rail on pointer and keyboard activity', () => {

@@ -1,6 +1,7 @@
 const database = db.getSiblingDB('path');
 const collections = ['transactions', 'anomalies', 'reviews', 'refresh_tokens', 'users',
-  'datasets', 'model_runs', 'jobs', 'settings', 'login_attempts', 'locks'];
+  'datasets', 'model_runs', 'jobs', 'settings', 'login_attempts', 'locks',
+  'entity_masters', 'supervised_models', 'bundle_chunks'];
 if (!database.getCollectionNames().includes('audit_logs')) {
   database.createCollection('audit_logs', { validator: { $jsonSchema: {
     bsonType: 'object',

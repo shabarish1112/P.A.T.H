@@ -172,8 +172,11 @@ class DatasetService:
     def delete_dataset(self, dataset_id: str) -> DatasetDeleteResponse:
         if self.settings_repo.get('active_dataset_id') == dataset_id:
             raise HTTPException(status_code=409, detail='Active dataset cannot be deleted')
-        if self.repo.get(dataset_id) is None:
+        dataset = self.repo.get(dataset_id)
+        if dataset is None:
             raise HTTPException(status_code=404, detail='Dataset not found')
+        if dataset.get('source_type') == 'government_ecosystem':
+            raise HTTPException(status_code=409, detail='Government versions are preserved for rollback')
         self.repo.delete(dataset_id)
         self.cache.invalidate('analytics:')
         self.cache.invalidate('transactions:')

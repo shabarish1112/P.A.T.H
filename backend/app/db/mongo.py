@@ -188,6 +188,20 @@ def initialize_database(db: Database[Any] | None = None) -> None:
     database.model_runs.create_index([('created_at', DESCENDING)])
     database.jobs.create_index([('created_at', DESCENDING)])
     database.datasets.create_index([('created_at', DESCENDING)])
+    database.entity_masters.create_index(
+        [('dataset_id', ASCENDING), ('kind', ASCENDING), ('name', ASCENDING)], unique=True
+    )
+    database.supervised_models.create_index([('dataset_id', ASCENDING)], unique=True)
+    database.bundle_chunks.create_index(
+        [('dataset_id', ASCENDING), ('filename', ASCENDING), ('offset', ASCENDING)], unique=True
+    )
+    database.transactions.create_index(
+        [
+            ('dataset_id', ASCENDING),
+            ('supervised_prediction.score', DESCENDING),
+            ('transaction_id', ASCENDING),
+        ]
+    )
     from app.repositories.models import ModelRepository
 
     ModelRepository(database).recover_stale_jobs(get_settings().model_lock_seconds)
@@ -201,7 +215,12 @@ def apply_retention(db: Database[Any] | None = None, retention_days: int = 365) 
     old_ids = [
         doc['dataset_id']
         for doc in database.datasets.find(
-            {'created_at': {'$lt': cutoff}, 'dataset_id': {'$ne': active_id}}, {'dataset_id': 1}
+            {
+                'created_at': {'$lt': cutoff},
+                'dataset_id': {'$ne': active_id},
+                'source_type': {'$ne': 'government_ecosystem'},
+            },
+            {'dataset_id': 1},
         )
     ]
     from app.repositories.leases import LeaseRepository
@@ -221,7 +240,15 @@ def apply_retention(db: Database[Any] | None = None, retention_days: int = 365) 
                 )
             ]
             counts['reviews'] = database.reviews.delete_many({'run_id': {'$in': runs}}).deleted_count
-            for name in ('transactions', 'anomalies', 'model_runs', 'datasets'):
+            for name in (
+                'transactions',
+                'anomalies',
+                'model_runs',
+                'datasets',
+                'entity_masters',
+                'supervised_models',
+                'bundle_chunks',
+            ):
                 counts[name] = database[name].delete_many({'dataset_id': {'$in': old_ids}}).deleted_count
             database.settings.delete_one({'_id': 'active_run_id', 'value': {'$in': runs}})
         logging.getLogger(__name__).info('retention_complete', extra={'deleted_counts': counts})

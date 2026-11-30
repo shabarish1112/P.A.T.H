@@ -1,0 +1,48 @@
+[
+  {
+    "id": "ghost-review",
+    "http_status": 200,
+    "review_persisted": 1,
+    "matching_transactions": 0
+  },
+  {
+    "id": "audit-after-mutation",
+    "http_status": 500,
+    "review_writes_despite_error": 1,
+    "matching_audit_events": 0
+  },
+  {
+    "id": "history-after-rerun",
+    "rerun_status": 202,
+    "retained_old_reviews": 2,
+    "visible_current_reviews": 0
+  },
+  {
+    "id": "temporary-password-not-forced",
+    "create_status": 201,
+    "login_status": 200,
+    "must_change_password": false
+  },
+  {
+    "id": "inactive-delete-orphans",
+    "delete_status": 200,
+    "transactions_remaining": 0,
+    "runs_remaining": 6,
+    "alerts_remaining": 24,
+    "reviews_remaining": 2
+  },
+  {
+    "id": "logout-access-window",
+    "logout_status": 200,
+    "old_access_token_status": 200
+  },
+  {
+    "id": "money-overflow",
+    "validation_result": "OverflowError"
+  },
+  {
+    "id": "risk-ties",
+    "identical_scores": 100,
+    "critical_labels": 100
+  }
+]

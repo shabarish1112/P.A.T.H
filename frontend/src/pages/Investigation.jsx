@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 
+import { InvestigationAssistant } from '../components/InvestigationAssistant';
 import { AsyncState } from '../components/AsyncState';
 import { RiskBadge } from '../components/RiskBadge';
 import { PageHeader } from '../components/PageHeader';
@@ -15,6 +16,7 @@ import { api } from '../services/api';
 
 export default function Investigation() {
   const params = useParams();
+  const { state: navigation } = useLocation();
   const transactionId = params.transactionId || '';
   const { user } = useAuth();
   const fetcher = useCallback(
@@ -65,6 +67,30 @@ export default function Investigation() {
     >
       {state.data ? (
         <>
+          {typeof navigation?.fromQueue === 'string' && (
+            <Link
+              className="record-link"
+              to={{ pathname: '/anomalies', search: navigation.fromQueue }}
+            >
+              Back to review queue
+            </Link>
+          )}
+          {state.data.project_id && (
+            <nav aria-label="Source procurement records">
+              <Link
+                className="button"
+                to={`/government/transactions/${encodeURIComponent(state.data.transaction_id)}`}
+              >
+                Payment and procurement records
+              </Link>
+              <Link
+                className="button"
+                to={`/contractors/${encodeURIComponent(state.data.contractor_id)}`}
+              >
+                Contractor intelligence
+              </Link>
+            </nav>
+          )}
           <PageHeader
             title={state.data.transaction_id}
             identifier
@@ -92,6 +118,13 @@ export default function Investigation() {
                   </span>
                 )}
                 <ReviewBadge status={state.data.review_status} />
+                <strong className="numeric-cell">{formatMoney(state.data.amount_paise)}</strong>
+                {['reviewer', 'admin'].includes(user?.role) &&
+                  state.data.analysis_status !== 'not_analyzed' && (
+                    <a className="button primary" href="#record-review">
+                      Record review
+                    </a>
+                  )}
               </>
             }
           />
@@ -117,6 +150,39 @@ export default function Investigation() {
               <p className="muted">{state.data.explanation.tags.join(' · ')}</p>
             ) : null}
           </section>
+          {state.data.supervised_prediction && (
+            <section className="panel">
+              <details>
+                <summary>Supervised payment signal</summary>
+                <p>
+                  <strong>{(state.data.supervised_prediction.score * 100).toFixed(1)} / 100</strong>{' '}
+                  synthetic pattern score ·{' '}
+                  {state.data.supervised_prediction.review_recommended
+                    ? 'Review recommended'
+                    : 'Below the review threshold'}
+                </p>
+                <p>
+                  Evaluation group: {state.data.supervised_prediction.split}. Train and validation
+                  payments were used in development.
+                </p>
+                <p>{state.data.supervised_prediction.notice}</p>
+                {state.data.supervised_prediction.signals?.length > 0 && (
+                  <>
+                    <h3>Supplied payment context</h3>
+                    <ul>
+                      {state.data.supervised_prediction.signals.map((signal) => (
+                        <li key={signal}>{signal}</li>
+                      ))}
+                    </ul>
+                    <p>
+                      These are input comparisons, not proof or a complete explanation of the
+                      classifier’s decision.
+                    </p>
+                  </>
+                )}
+              </details>
+            </section>
+          )}
           <div className="investigation-grid">
             <section className="panel">
               <h2>Transaction context</h2>
@@ -127,7 +193,14 @@ export default function Investigation() {
                 </div>
                 <div>
                   <dt>Vendor</dt>
-                  <dd>{state.data.vendor}</dd>
+                  <dd>
+                    <Link
+                      className="record-link"
+                      to={`/profiles/vendors?${new URLSearchParams({ name: state.data.vendor })}`}
+                    >
+                      {state.data.vendor}
+                    </Link>
+                  </dd>
                 </div>
                 <div>
                   <dt>District</dt>
@@ -195,7 +268,7 @@ export default function Investigation() {
             </section>
             {['reviewer', 'admin'].includes(user?.role) &&
             state.data.analysis_status !== 'not_analyzed' ? (
-              <section className="panel span-2 review-panel">
+              <section id="record-review" className="panel span-2 review-panel" tabIndex={-1}>
                 <h2>Record your review</h2>
                 <p className="review-disclaimer">
                   Model output prioritizes investigation and does not determine wrongdoing.
@@ -210,6 +283,20 @@ export default function Investigation() {
               </section>
             ) : null}
           </div>
+          <div className="summary-actions profile-tabs">
+            <Link
+              className="button subtle"
+              to={`/profiles/agencies?${new URLSearchParams({ name: state.data.agency })}`}
+            >
+              Open agency profile
+            </Link>
+          </div>
+          <InvestigationAssistant
+            key={`${transactionId}-${state.data.dataset_id}`}
+            scope="transaction"
+            name={transactionId}
+            datasetId={state.data.dataset_id}
+          />
         </>
       ) : null}
     </AsyncState>

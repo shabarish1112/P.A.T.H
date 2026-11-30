@@ -23,6 +23,9 @@ class ModelJobResponse(BaseModel):
     run_id: str | None = None
     created_at: datetime
     updated_at: datetime
+    dataset_id: str | None = None
+    automatic: bool = False
+    model_runs: dict[str, str] = Field(default_factory=dict)
 
 
 class ModelRunResponse(BaseModel):

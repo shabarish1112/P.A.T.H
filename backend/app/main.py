@@ -16,7 +16,25 @@ from app.core.errors import http_exception_handler, unhandled_exception_handler,
 from app.core.logging import configure_logging
 from app.core.middleware import RequestContextMiddleware, SecurityHeadersMiddleware
 from app.db.mongo import apply_retention, initialize_database, ping_database
-from app.routes import analytics, anomalies, audit, auth, datasets, models, reviews, transactions, users
+from app.routes import (
+    analytics,
+    anomalies,
+    audit,
+    auth,
+    datasets,
+    ecosystem,
+    forensics,
+    governance,
+    intelligence,
+    investigations,
+    models,
+    profiles,
+    research,
+    reviews,
+    supervised,
+    transactions,
+    users,
+)
 from app.schemas.common import MessageResponse
 
 
@@ -117,6 +135,13 @@ def health_ready() -> MessageResponse:
 
 
 for router in (
+    ecosystem.router,
+    governance.router,
+    intelligence.router,
+    forensics.router,
+    research.router,
+    investigations.router,
+    supervised.router,
     auth.router,
     users.router,
     datasets.router,
@@ -126,5 +151,6 @@ for router in (
     analytics.router,
     reviews.router,
     audit.router,
+    profiles.router,
 ):
     app.include_router(router, prefix=settings.api_prefix)

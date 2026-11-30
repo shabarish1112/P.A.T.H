@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import logging
+from collections.abc import Callable
+
 from fastapi import HTTPException, status
 
 from app.core.cache import CacheBackend
@@ -18,10 +21,18 @@ class ReviewService:
         self.settings_repo = settings_repo
         self.cache = cache
 
-    def create(self, transaction_id: str, body: ReviewBody, actor: AuthUser) -> ReviewResponse:
+    def create(
+        self,
+        transaction_id: str,
+        body: ReviewBody,
+        actor: AuthUser,
+        record_audit: Callable[[], None] | None = None,
+    ) -> ReviewResponse:
         run_id = self.settings_repo.active_run_id()
         if not run_id:
             raise HTTPException(status_code=409, detail='No active model run')
+        if not self.repo.payment_exists(run_id, transaction_id):
+            raise HTTPException(status_code=404, detail='Payment not found in the active dataset')
         latest = self.repo.latest(run_id, transaction_id)
         protected = {ReviewStatus.confirmed_finding.value, ReviewStatus.escalated.value}
         if (
@@ -48,7 +59,18 @@ class ReviewService:
                 'actor_email': actor.email,
             }
         )
-        self.cache.invalidate('analytics:')
+        if record_audit:
+            try:
+                record_audit()
+            except Exception:
+                self.repo.remove(doc['_id'])
+                raise
+        try:
+            self.cache.invalidate('analytics:')
+        except Exception:
+            logging.getLogger(__name__).warning(
+                'Review saved but analytics cache invalidation failed', exc_info=True
+            )
         return ReviewResponse(
             id=str(doc['_id']),
             transaction_id=transaction_id,

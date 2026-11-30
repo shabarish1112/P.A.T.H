@@ -81,9 +81,7 @@
         "help_text": "Up to and including this payment, the recorded scheme payments add up to 6.3% of the highest approved amount listed for this scheme and financial year. This uses only the amounts in your file."
       }
     ],
-    "tags": [
-      "Unusually large payment"
-    ],
+    "tags": ["Unusually large payment"],
     "amount_display": "₹83.4 lakh"
   }
 }

@@ -1,0 +1,9 @@
+# Investigation architecture
+
+The new `/api/v1/investigations` API and `/investigations` frontend provide registry/detail workflows over the existing authentication, MongoDB, typed sources and financial/graph services. `schemas/investigations.py` validates commands; `government/investigations.py` owns authorization, lifecycle and money; routes provide pagination, reports and bounded queries. Profile integrations link contractors, agencies, departments and projects to cases.
+
+Each command appends one complete aggregate revision with optimistic expected-revision checks, unique dataset/case/revision index, previous checksum and actor/time/reason. A dataset-scoped financial lease serializes overlapping money commands; lease renewal fences expired owners before commit. A unique initial-correlation key prevents simultaneous duplicate source referrals. Related cases require explicit override and documented correlation reason. Typed financial keys prevent cross-case sum inflation.
+
+Case detail has 16 lazy sections: overview, entities, evidence, graph, transactions, documents/custody, financial analysis, chronology, tasks, notes, responses, findings, recovery, historical timeline, related cases and reports. Queries honor dataset, department and historical scopes. Registry supports text/status/category/priority/assignee/department/state/district/contractor/agency/project/review/year/exposure/recovery filters.
+
+Limits: each embedded child kind is capped at 200 entries to bound aggregate growth; migrate high-volume children to independent append-only collections before enterprise scale. National jobs run in-process with local disk, not a durable distributed worker. The bounded relationship explorer displays stored factual links; it is not a validated graph-fraud classifier. Reports and custody are synthetic demonstration records, not legally certified evidence services.

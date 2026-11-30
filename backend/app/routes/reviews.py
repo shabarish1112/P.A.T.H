@@ -33,13 +33,14 @@ def update_review(
     service: Annotated[ReviewService, Depends(get_review_service)],
     audit: Annotated[AuditService, Depends(get_audit_service)],
 ) -> ReviewResponse:
-    result = service.create(transaction_id, body, actor)
-    audit.record(
-        actor,
-        'review.update',
-        'transaction',
-        transaction_id,
-        {'status': body.status.value},
-        request.state.request_id,
-    )
-    return result
+    def record_audit() -> None:
+        audit.record(
+            actor,
+            'review.update',
+            'transaction',
+            transaction_id,
+            {'status': body.status.value},
+            request.state.request_id,
+        )
+
+    return service.create(transaction_id, body, actor, record_audit)

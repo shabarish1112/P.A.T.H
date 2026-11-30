@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 
 import { NAV_ITEMS } from '../constants';
 import { useAuth } from '../contexts/AuthContext';
+import { useInsights } from '../hooks/data';
 import { Icon } from './Icon';
 import { Sidebar } from './Sidebar';
 import { ProjectContext } from './ProjectContext';
@@ -10,6 +11,14 @@ import { ProjectContext } from './ProjectContext';
 export function Layout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const { data } = useInsights();
+  const destination = NAV_ITEMS.find(
+    ({ to }) => to === pathname || (to !== '/' && pathname.startsWith(to + '/')),
+  );
+  const pageName = pathname.startsWith('/profiles/')
+    ? 'Profiles'
+    : destination?.label || 'Workspace';
   const [mobileOpen, setMobileOpen] = useState(false);
   const menuButton = useRef(null);
 
@@ -70,18 +79,13 @@ export function Layout() {
               <small>Public Anomaly Tracking Hub</small>
             </span>
           </button>
-          <nav className="page-navigation top-card" aria-label="Page navigation">
-            {NAV_ITEMS.filter((item) => !item.admin || user?.role === 'admin').map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === '/'}
-                className={({ isActive }) => `page-link ${isActive ? 'active' : ''}`}
-              >
-                {item.label}
-              </NavLink>
-            ))}
-          </nav>
+          <div className="workspace-context">
+            <strong>{pageName}</strong>
+            <span>
+              {data?.dataset_name || 'Public fund screening'}
+              {data?.status === 'ready' ? ' · Screening complete' : ''}
+            </span>
+          </div>
           <div className="user-menu top-card profile-card">
             <span className="profile-icon">
               <Icon name="user" size={15} />
