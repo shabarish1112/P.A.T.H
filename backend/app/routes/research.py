@@ -1,6 +1,7 @@
 """Administrator-only research diagnostics; no public label or holdout endpoint."""
 
 import json
+import os
 from pathlib import Path
 from typing import Any
 
@@ -58,6 +59,10 @@ def diagnose_original(actor: Admin, db: DB) -> dict[str, Any]:
 
 @router.post('/experiments', status_code=202)
 def start(body: ExperimentRequest, tasks: BackgroundTasks, actor: Admin, db: DB) -> dict[str, Any]:
+    if os.environ.get('VERCEL') == '1':
+        raise HTTPException(
+            409, 'Locked research experiments require a persistent worker; run them outside Vercel'
+        )
     row = service.start(db, dataset(db), body, actor)
     tasks.add_task(service.execute, db, row['id'], actor)
     return row

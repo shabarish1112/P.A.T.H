@@ -80,7 +80,8 @@ jobs:
       - run: python scripts/smoke.py
       - name: Verify Mongo audit permissions
         run: docker compose -f docker-compose.test.yml exec -T mongo mongosh --quiet path --file /dev/stdin < infra/verify-audit-role.js
-      - run: cd frontend && npm run e2e
+      # National/research suites require separately provisioned protected fixtures.
+      - run: cd frontend && npx playwright test e2e/path.spec.js e2e/deployment.spec.js --workers=1
       - if: always()
         run: docker compose -f docker-compose.test.yml down
   docker-build:

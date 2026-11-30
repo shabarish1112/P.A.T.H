@@ -109,3 +109,14 @@ Swagger and OpenAPI routes are disabled automatically when `ENVIRONMENT=producti
 - Import the seven-file synthetic bundle, wait for automatic analysis, and open a scored transaction. Confirm the classifier evaluation reports v2 and that a saved review appears in Review History.
 - Restore an encrypted staging backup into an isolated MongoDB instance. Compare dataset and review counts with the backup source, then verify that the restored application opens an investigation and its review history. Record the restore time and retain the previous release image for rollback.
 - Approve real-payment use separately after evaluating on independently verified outcomes. Review split-payment recall explicitly before promoting v2 for that use.
+
+
+## Public release verification — 2026-11-30
+
+The Level 4.2/5 code was published to GitHub and the existing public Vercel project. Production readiness, login/deep links, the local Inter asset, responsive login and unauthenticated investigation protection passed HTTP and actual Edge checks. Public data/accounts remain in the configured cloud database; local national datasets and model artifacts were not uploaded.
+
+GitHub audit identified transitive dnspython 2.9.0 and opentelemetry-api 1.45.1 advisories. Both runtime/dev locks now pin the patched 2.9.2 and 1.45.2 releases with official PyPI SHA-256 hashes; patch metadata has unchanged runtime dependencies. The full pinned runtime audit then reported no known vulnerabilities. See [dnspython advisory](https://github.com/advisories/GHSA-vvf4-9x63-8xvv) and [OpenTelemetry advisory](https://github.com/advisories/GHSA-mf5v-w3w3-f6cg). This does not certify container images or undisclosed vulnerabilities.
+
+Secret scanning retains every enabled detector. Individually reviewed exceptions cover only 259 artifact/commit SHA identifiers; explicit placeholder and randomly generated test-password lines are marked narrowly. No real credential was baselined. Portable Docker CI runs upload/review and public deployment smoke tests; national/research suites require their separately provisioned protected fixtures and remain local evidence, not implied CI coverage.
+
+Vercel has request/time and ephemeral filesystem limits. Research training, locked experiments and full national processing now reject submissions there before writing queued jobs, explaining the persistent-worker requirement. Use a separate authorized persistent worker and shared artifact storage for those jobs. Existing inspection/case workflows and lightweight upload screening remain available. Hosted authenticated investigation flows still require verification with a cloud application account; local multi-role verification does not establish the same cloud data or grants.

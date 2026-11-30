@@ -4,6 +4,7 @@ import csv
 import html
 import io
 import json
+import os
 from datetime import date
 from typing import Annotated, Any, Literal
 
@@ -134,6 +135,10 @@ def national_start(
 ) -> dict[str, Any]:
     if actor.role.value != 'admin':
         raise HTTPException(403, 'National processing requires an administrator')
+    if os.environ.get('VERCEL') == '1':
+        raise HTTPException(
+            409, 'National processing requires a persistent worker and disk; run it outside Vercel'
+        )
     row = national_detection.start(db, dataset(db), cutoff)
     audit(db, actor, 'investigation.national_detection_requested', row['id'])
     tasks.add_task(national_detection.execute, db, row['id'])

@@ -112,7 +112,7 @@ test('national profiles, history, financial traceability and rollback', async ({
   ).toBe(404);
   await page.screenshot({ path: 'test-results/level2-national-dashboard.png', fullPage: true });
   const analystEmail = `level2-analyst-${Date.now()}@example.com`;
-  const analystPassword = `Level2-${randomUUID()}`;
+  const analystPassword = `Level2-${randomUUID()}`; // pragma: allowlist secret - generated per test
   const created = await page.request.post('http://127.0.0.1:18000/api/users', {
     headers,
     data: { email: analystEmail, password: analystPassword, role: 'analyst' },

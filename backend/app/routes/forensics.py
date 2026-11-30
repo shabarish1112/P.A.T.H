@@ -1,5 +1,6 @@
 """Integrated synthetic forensic research; protected evaluation is admin-only."""
 
+import os
 from datetime import date
 from typing import Annotated, Any
 
@@ -51,6 +52,10 @@ def schemas(actor: Reader, db: DB) -> dict[str, Any]:
 
 @router.post('/jobs', status_code=202)
 def start(body: ResearchRun, tasks: BackgroundTasks, actor: Admin, db: DB) -> dict[str, Any]:
+    if os.environ.get('VERCEL') == '1':
+        raise HTTPException(
+            409, 'Research training requires a persistent worker and artifact storage; run it outside Vercel'
+        )
     row = service.create_job(db, dataset(db), body, actor)
     tasks.add_task(service.execute, db, row['id'], actor)
     return row
