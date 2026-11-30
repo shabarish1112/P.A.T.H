@@ -36,3 +36,10 @@ Implemented separate versioned national observations, bounded full-population IF
 Final backend: **219 passed**, 87.83% coverage, 119.86 seconds. Ruff passed across app/scripts/tests; mypy passed 114 source files. Frontend: **94 passed**, 87.20% line coverage (86.02% statements); production build passed. Real Edge A–J workflow and the corrected custody/mobile check passed separately with zero retries. Actual MongoDB permission/data/checksum verification passed. Updated OpenAPI includes investigation routes. No new dependency was introduced for this phase.
 
 This is a functional synthetic investigation demonstration, not full enterprise closure. Aggregate child caps, local disk/in-process jobs, missing accounting-policy inputs, no independent national outcome accuracy, no legal custody certification and incomplete cloud backup/load tests remain. The public cloud database is distinct from the local million-record simulation; code publication does not transfer local data, users, model artifacts or private credentials.
+
+
+### Published release and follow-up security verification — 2026-11-30
+
+The existing public website `https://path-lilac.vercel.app` was updated from GitHub main. Commit `6982549` passed all five GitHub Actions jobs: backend, frontend, secret-scan, Docker build and Docker end-to-end. The public Edge smoke test passed on that production alias. It verifies login/deep-link rendering, Inter loading, responsive overflow, readiness and unauthenticated investigation denial; it does not authenticate as a production user.
+
+After the final development-tool patch, the local full backend suite passes 222 tests with 87.86% coverage. Both pinned Python lock audits report no known vulnerabilities, and dependency compatibility passes. Research/full-national job submissions reject on Vercel before creating incomplete work; persistent-worker deployment remains separate. Local data, users, protected labels and model artifacts have not been migrated to the cloud database.
