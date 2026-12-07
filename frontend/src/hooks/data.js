@@ -31,17 +31,14 @@ export function useTransactions({ query = '', cursor = '', limit = 50 } = {}) {
   return useApi(fetcher, [query, cursor, limit]);
 }
 
-export function useAnomalies({ risk = '', limit = 200, offset = 0 } = {}) {
-  const fetcher = useCallback(
-    (signal) => {
-      const params = new URLSearchParams({ limit: String(limit) });
-      if (risk) params.set('risk', risk);
-      if (offset) params.set('offset', String(offset));
-      return api.get(`/api/anomalies?${params.toString()}`, { signal });
-    },
-    [risk, limit, offset],
-  );
-  return useApi(fetcher, [risk, limit, offset]);
+export function useAnomalies(filters = {}) {
+  const params = new URLSearchParams();
+  Object.entries({ limit: 200, ...filters }).forEach(([key, value]) => {
+    if (value !== '' && value !== null && value !== undefined) params.set(key, String(value));
+  });
+  const query = params.toString();
+  const fetcher = useCallback((signal) => api.get(`/api/anomalies?${query}`, { signal }), [query]);
+  return useApi(fetcher, [query]);
 }
 
 export function useReviews(limit = 200) {

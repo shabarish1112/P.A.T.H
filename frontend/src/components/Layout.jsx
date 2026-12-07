@@ -20,6 +20,20 @@ export function Layout() {
     ? 'Profiles'
     : destination?.label || 'Workspace';
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
+  const [logoutError, setLogoutError] = useState('');
+  async function signOut() {
+    if (signingOut) return;
+    setSigningOut(true);
+    setLogoutError('');
+    try {
+      await logout();
+    } catch {
+      setLogoutError('Sign-out could not be confirmed. Check your connection and retry.');
+    } finally {
+      setSigningOut(false);
+    }
+  }
   const menuButton = useRef(null);
 
   useEffect(() => {
@@ -94,12 +108,17 @@ export function Layout() {
               <strong>{user?.email}</strong>
               <span>{user?.role}</span>
             </div>
-            <button type="button" className="button ghost" onClick={logout}>
-              Logout
+            <button type="button" className="button ghost" onClick={signOut} disabled={signingOut}>
+              {signingOut ? 'Signing out…' : 'Logout'}
             </button>
           </div>
         </header>
         <main className="page">
+          {logoutError && (
+            <p role="alert" className="inline-error">
+              {logoutError}
+            </p>
+          )}
           <ProjectContext />
           <Outlet />
         </main>

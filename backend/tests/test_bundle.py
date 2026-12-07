@@ -163,3 +163,11 @@ def test_size_limits_csv_shape_and_entity_label_reconciliation(pack):
         validate_relationships(data)
     with pytest.raises(ValueError, match='unsupported ZIP'):
         unpack([UploadFile(io.BytesIO(b'bad'), filename='pack.zip')], 1000)
+
+
+def test_hosted_pack_training_is_rejected_before_any_dataset_write(client, db, admin, pack, monkeypatch):
+    monkeypatch.setenv('VERCEL', '1')
+    response = upload(client, admin, pack)
+    assert response.status_code == 409
+    assert db.datasets.count_documents({}) == 0
+    assert db.jobs.count_documents({}) == 0

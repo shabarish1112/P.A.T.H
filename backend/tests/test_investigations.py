@@ -616,3 +616,73 @@ def test_cross_department_evidence_and_superseded_findings_are_not_silently_expo
         for value in (1000, 500)
     ]
     assert svc.financials([row])['estimated_exposure_paise'] == 500
+
+
+def test_case_sections_exceed_200_without_growing_revision_document(db, investigation):
+    actors, row, _ = investigation
+    previous_checksum = row['record_checksum']
+    row = copy.deepcopy(row)
+    row['revision'] += 1
+    row.pop('initial_correlation', None)
+    row['previous_checksum'] = previous_checksum
+    row['notes'] = [
+        {'id': f'N{i}', 'classification': 'internal', 'reason': f'Observation {i}'} for i in range(200)
+    ]
+    svc.insert(db, 'investigation_versions', row, actors['director'], 'investigation.test_seed')
+    row = apply(db, actors['director'], row, 'note')
+    stored = svc.current(db, 'one', row['id'], load_parts=False)
+    assert stored['notes'] == [] and len(stored['_parts']['notes']) == 9
+    assert len(svc.current(db, 'one', row['id'])['notes']) == 201
+    assert db.investigation_versions.count_documents({'id': row['id']}) == 3
+    page = svc.part_page(db, stored, 'notes', {'roles': ['director']}, 195, 5)
+    assert [item['id'] for item in page['items']] == [f'N{i}' for i in range(195, 200)]
+    assert page['next_offset'] == 200
+    last = svc.part_page(db, stored, 'notes', {'roles': ['director']}, 200, 5)
+    assert len(last['items']) == 1 and last['next_offset'] is None
+    assert stored['previous_checksum'] != previous_checksum
+
+
+def test_paginated_sections_filter_confidential_items_and_detect_tampering(db, investigation):
+    actors, row, _ = investigation
+    row = copy.deepcopy(row)
+    row['revision'] += 1
+    row.pop('initial_correlation', None)
+    row['notes'] = [
+        {'id': str(i), 'classification': 'restricted' if i % 2 else 'internal'} for i in range(60)
+    ]
+    svc.insert(db, 'investigation_versions', row, actors['director'], 'investigation.test_seed')
+    stored = svc.current(db, 'one', row['id'], load_parts=False)
+    page = svc.part_page(db, stored, 'notes', {'roles': ['read_only']}, 20, 5)
+    assert [item['id'] for item in page['items']] == ['40', '42', '44', '46', '48']
+    assert page['next_offset'] == 25
+    digest = stored['_parts']['notes'][0]
+    db.investigation_parts.update_one({'digest': digest}, {'$set': {'items': []}})
+    with pytest.raises(HTTPException, match='integrity'):
+        svc.part_page(db, stored, 'notes', {'roles': ['director']}, 0, 5)
+
+
+def test_legacy_inline_case_revision_remains_readable(db, investigation):
+    actors, row, _ = investigation
+    legacy = copy.deepcopy(row)
+    legacy.pop('_parts', None)
+    legacy.pop('initial_correlation', None)
+    legacy['id'] = 'LEGACY-CASE'
+    legacy['record_checksum'] = svc.checksum({k: v for k, v in legacy.items() if k != 'record_checksum'})
+    db.investigation_versions.insert_one(legacy)
+    retrieved = svc.current(db, 'one', 'LEGACY-CASE')
+    assert retrieved['evidence'] == row['evidence']
+    assert (
+        svc.part_page(db, retrieved, 'evidence', {'roles': ['director']}, 0, 25)['items'] == row['evidence']
+    )
+
+
+def test_inline_compatibility_mode_preserves_existing_case_and_byte_limits(db, investigation, monkeypatch):
+    from app.core.config import get_settings
+
+    actors, row, _ = investigation
+    monkeypatch.setenv('INVESTIGATION_STORAGE_MODE', 'inline')
+    get_settings.cache_clear()
+    row = apply(db, actors['director'], row, 'note')
+    saved = db.investigation_versions.find_one({'id': row['id'], 'revision': row['revision']})
+    assert '_parts' not in saved and len(saved['notes']) == 1
+    assert len(svc.current(db, 'one', row['id'])['evidence']) == 1

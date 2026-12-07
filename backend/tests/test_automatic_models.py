@@ -122,7 +122,8 @@ def test_stale_status_enables_retry_instead_of_polling_forever(db):
     svc = service(db)
     job = svc.queue_automatic('dataset-test', actor())
     db.jobs.update_one(
-        {'job_id': job.job_id}, {'$set': {'updated_at': datetime.now(UTC) - timedelta(hours=1)}}
+        {'job_id': job.job_id},
+        {'$set': {'status': 'running', 'updated_at': datetime.now(UTC) - timedelta(hours=1)}},
     )
     assert svc.latest_automatic().status == 'failed'
     assert 'worker stopped' in svc.get_job(job.job_id).message

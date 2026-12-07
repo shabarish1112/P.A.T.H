@@ -8,11 +8,12 @@ from collections import Counter
 from datetime import UTC, date, datetime
 from typing import Any
 
-from bson import ObjectId
+from bson import BSON, ObjectId
 from fastapi import HTTPException
 from pymongo.database import Database
 from pymongo.errors import DuplicateKeyError
 
+from app.core.config import get_settings
 from app.government.workflows import ENTITY_COLLECTIONS, audit, business_today, source_entity, visible_scope
 from app.repositories.leases import LeaseRepository
 from app.schemas.auth import AuthUser
@@ -109,6 +110,10 @@ def initialize(db: Database[Any]) -> None:
     db.investigation_custody.create_index(
         [('dataset_id', 1), ('case_id', 1), ('evidence_id', 1), ('sequence', 1)], unique=True
     )
+    if get_settings().investigation_storage_mode == 'blocks':
+        db.investigation_parts.create_index(
+            [('dataset_id', 1), ('case_id', 1), ('part', 1), ('digest', 1)], unique=True
+        )
 
 
 def record_custody(db: Database[Any], row: dict[str, Any], actor: AuthUser, action: str) -> None:
@@ -246,9 +251,40 @@ def insert(
     db: Database[Any], collection: str, row: dict[str, Any], actor: AuthUser, action: str
 ) -> dict[str, Any]:
     audit(db, actor, action + '.requested', row['id'])
-    row['record_checksum'] = checksum({k: v for k, v in row.items() if k != 'record_checksum'})
+    stored = copy.deepcopy(row)
+    stored.pop('_parts', None)
+    if collection == 'investigation_versions' and get_settings().investigation_storage_mode == 'blocks':
+        stored['_parts'] = {}
+        for part in PARTS:
+            blocks = []
+            for offset in range(0, len(row[part]), 25):
+                items = row[part][offset : offset + 25]
+                if len(BSON.encode({'items': items})) > 8 * 1024 * 1024:
+                    raise HTTPException(413, 'Evidence section is too large; attach smaller source records')
+                digest = checksum(items)
+                block = {
+                    'dataset_id': row['dataset_id'],
+                    'case_id': row['id'],
+                    'part': part,
+                    'digest': digest,
+                }
+                try:
+                    db.investigation_parts.insert_one(block | {'items': items})
+                except DuplicateKeyError:
+                    saved = db.investigation_parts.find_one(block)
+                    if not saved or checksum(saved['items']) != digest:
+                        raise HTTPException(
+                            409, 'Investigation section integrity verification failed'
+                        ) from None
+                blocks.append(digest)
+            stored['_parts'][part] = blocks
+            stored[part] = []
+    stored['record_checksum'] = checksum({k: v for k, v in stored.items() if k != 'record_checksum'})
+    if len(BSON.encode(stored)) > 8 * 1024 * 1024:
+        raise HTTPException(413, 'Case manifest exceeds the safe storage limit')
+    row['record_checksum'] = stored['record_checksum']
     try:
-        db[collection].insert_one(dict(row))
+        db[collection].insert_one(stored)
     except DuplicateKeyError as error:
         raise HTTPException(
             409, 'Concurrent revision or duplicate source referral; refresh and inspect related cases'
@@ -256,7 +292,74 @@ def insert(
     return row
 
 
-def current(db: Database[Any], dataset: str, identity: str, as_of: str = '') -> dict[str, Any]:
+def hydrate(db: Database[Any], row: dict[str, Any]) -> dict[str, Any]:
+    for part in row.get('_parts', {}):
+        row[part] = read_part(db, row, part)
+    return row
+
+
+def part_page(
+    db: Database[Any], row: dict[str, Any], part: str, access: dict[str, Any], offset: int, limit: int
+) -> dict[str, Any]:
+    privileged = bool(set(access['roles']) & {'director', 'senior_investigator', 'evidence_officer'})
+    selected = []
+    skipped = 0
+    blocks = row.get('_parts', {}).get(part)
+    for digest in blocks if blocks is not None else [None]:
+        if digest is None:
+            items = row[part]
+        else:
+            block = db.investigation_parts.find_one(
+                {
+                    'dataset_id': row['dataset_id'],
+                    'case_id': row['id'],
+                    'part': part,
+                    'digest': digest,
+                },
+                {'_id': 0, 'items': 1},
+            )
+            if not block or checksum(block['items']) != digest:
+                raise HTTPException(409, 'Investigation section integrity verification failed')
+            items = block['items']
+        for item in items:
+            if (
+                part in {'notes', 'evidence'}
+                and not privileged
+                and item.get('classification') == 'restricted'
+            ):
+                continue
+            if skipped < offset:
+                skipped += 1
+                continue
+            selected.append(item)
+            if len(selected) > limit:
+                return {'items': selected[:limit], 'next_offset': offset + limit}
+    return {'items': selected, 'next_offset': None}
+
+
+def read_part(db: Database[Any], row: dict[str, Any], part: str) -> list[dict[str, Any]]:
+    if '_parts' not in row:
+        return row[part]
+    items = []
+    for digest in row['_parts'][part]:
+        block = db.investigation_parts.find_one(
+            {
+                'dataset_id': row['dataset_id'],
+                'case_id': row['id'],
+                'part': part,
+                'digest': digest,
+            },
+            {'_id': 0, 'items': 1},
+        )
+        if not block or checksum(block['items']) != digest:
+            raise HTTPException(409, 'Investigation section integrity verification failed')
+        items.extend(block['items'])
+    return items
+
+
+def current(
+    db: Database[Any], dataset: str, identity: str, as_of: str = '', *, load_parts: bool = True
+) -> dict[str, Any]:
     query: dict[str, Any] = {'dataset_id': dataset, 'id': identity}
     if as_of:
         query['recorded_at'] = {'$lte': as_of + 'T23:59:59.999999+00:00'}
@@ -265,7 +368,7 @@ def current(db: Database[Any], dataset: str, identity: str, as_of: str = '') -> 
         raise HTTPException(404, 'Investigation unavailable in the selected dataset/date')
     if checksum({k: v for k, v in row.items() if k != 'record_checksum'}) != row['record_checksum']:
         raise HTTPException(409, 'Case integrity verification failed')
-    return row
+    return hydrate(db, row) if load_parts else row
 
 
 def source(db: Database[Any], dataset: str, ref: Source) -> dict[str, Any]:
@@ -293,8 +396,9 @@ def source(db: Database[Any], dataset: str, ref: Source) -> dict[str, Any]:
 
 
 def latest(db: Database[Any], dataset: str) -> list[dict[str, Any]]:
-    return list(
-        db.investigation_versions.aggregate(
+    return [
+        hydrate(db, row)
+        for row in db.investigation_versions.aggregate(
             [
                 {'$match': {'dataset_id': dataset}},
                 {'$sort': {'id': 1, 'revision': -1}},
@@ -303,7 +407,7 @@ def latest(db: Database[Any], dataset: str) -> list[dict[str, Any]]:
                 {'$project': {'_id': 0}},
             ]
         )
-    )
+    ]
 
 
 def visible(db: Database[Any], dataset: str, actor: AuthUser) -> list[dict[str, Any]]:
@@ -867,8 +971,6 @@ def apply_command(
                 'hidden_nodes': body.hidden_nodes,
             }
         )
-    if any(len(row[key]) > 200 for key in PARTS):
-        raise HTTPException(409, 'Demo aggregate limit reached; archive/review before adding records')
     row.update(
         revision=previous['revision'] + 1, recorded_at=now(), previous_checksum=previous['record_checksum']
     )
@@ -956,6 +1058,7 @@ def include_source_scope(
 
 def serialize(row: dict[str, Any], access: dict[str, Any]) -> dict[str, Any]:
     result = copy.deepcopy(row)
+    result.pop('_parts', None)
     privileged = bool(set(access['roles']) & {'director', 'senior_investigator', 'evidence_officer'})
     if not privileged:
         result['notes'] = [n for n in result['notes'] if n['classification'] != 'restricted']

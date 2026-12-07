@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from fastapi import HTTPException
 
+from app.repositories.models import ModelRepository
 from app.repositories.settings import SettingsRepository
 from app.repositories.transactions import TransactionRepository
 from app.schemas.transactions import TransactionDetailResponse, TransactionListResponse, TransactionResponse
@@ -28,11 +29,15 @@ class TransactionService:
             estimated_total=self.repo.estimated_count(dataset_id),
         )
 
-    def detail(self, transaction_id: str) -> TransactionDetailResponse:
+    def detail(self, transaction_id: str, selected_run_id: str | None = None) -> TransactionDetailResponse:
         dataset_id = self.settings_repo.get('active_dataset_id')
         if not dataset_id:
             raise HTTPException(status_code=404, detail='No active dataset')
         run_id = self.settings_repo.active_run_id()
+        if selected_run_id:
+            if not ModelRepository(self.repo.db).published_run(dataset_id, selected_run_id):
+                raise HTTPException(404, 'Published model version unavailable in the active dataset')
+            run_id = selected_run_id
         doc = self.repo.detail_with_context(dataset_id, run_id, transaction_id)
         if not doc:
             raise HTTPException(status_code=404, detail='Transaction not found')
@@ -43,6 +48,7 @@ class TransactionService:
         signals = anomaly.get('path_insight') or self.repo.contextual_signals(dataset_id, doc, context)
         return TransactionDetailResponse(
             **base,
+            run_id=run_id,
             explanation=explain_payment(
                 {**base, 'path_insight': signals},
                 context,

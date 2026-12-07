@@ -187,6 +187,7 @@ def initialize_database(db: Database[Any] | None = None) -> None:
     )
     database.model_runs.create_index([('created_at', DESCENDING)])
     database.jobs.create_index([('created_at', DESCENDING)])
+    database.jobs.create_index([('status', ASCENDING), ('created_at', ASCENDING)])
     database.datasets.create_index([('created_at', DESCENDING)])
     database.entity_masters.create_index(
         [('dataset_id', ASCENDING), ('kind', ASCENDING), ('name', ASCENDING)], unique=True

@@ -44,6 +44,15 @@ export default function Dashboard() {
           </Link>
         }
       />
+      {summary.data?.dataset_id && (
+        <p className="field-help anomaly-provenance">
+          Dataset: {summary.data.dataset_id} · Model: {summary.data.model_label || 'Not analyzed'} ·
+          Version: {summary.data.active_run_id || 'Unavailable'} · Refreshed:{' '}
+          {summary.data.refreshed_at
+            ? new Date(summary.data.refreshed_at).toLocaleString()
+            : 'Unavailable'}
+        </p>
+      )}
       <AsyncState
         loading={summary.loading}
         error={summary.error}

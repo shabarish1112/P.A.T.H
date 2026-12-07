@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from datetime import UTC, datetime
+
 from app.core.cache import CacheBackend, cache_miss
 from app.core.config import Settings
 from app.repositories.anomalies import AnomalyRepository
@@ -66,20 +68,29 @@ class AnalyticsService:
         previous_total = (
             self.transactions.estimated_count(previous_dataset_id) if previous_dataset_id else None
         )
-        total_disbursed = self.transactions.sum_amount_paise(dataset_id) if dataset_id else 0
-        previous_disbursed = (
-            self.transactions.sum_amount_paise(previous_dataset_id) if previous_dataset_id else None
-        )
         if dataset_id and self.transactions.db.ecosystem_datasets.find_one(
             {'id': dataset_id, 'status': 'ready'}
         ):
             from app.government.finance import FinancialIntelligence
+            from app.government.workflows import business_today
             from app.schemas.intelligence import FinancialFilters
 
-            total_disbursed = FinancialIntelligence(self.transactions.db, FinancialFilters()).expenditure()[
-                'net_disbursements_paise'
-            ]
+            # A published cash generation is immutable; do not rescan it on every KPI refresh.
+            net_key = f'finance:net:{dataset_id}:{read_model.get("build_id")}:{business_today()}'
+            net = self.cache.get(net_key) if read_model.get('build_id') else cache_miss()
+            if not isinstance(net, int):
+                net = FinancialIntelligence(self.transactions.db, FinancialFilters()).expenditure()[
+                    'net_disbursements_paise'
+                ]
+                if read_model.get('build_id'):
+                    self.cache.set(net_key, net, 86400)
+            total_disbursed = int(net)
             previous_disbursed = total_disbursed if previous_dataset_id == dataset_id else None
+        else:
+            total_disbursed = self.transactions.sum_amount_paise(dataset_id) if dataset_id else 0
+            previous_disbursed = (
+                self.transactions.sum_amount_paise(previous_dataset_id) if previous_dataset_id else None
+            )
         response = SummaryResponse(
             total_disbursed_paise=_delta(total_disbursed, previous_disbursed),
             total_transactions=_delta(total_transactions, previous_total),
@@ -87,6 +98,12 @@ class AnalyticsService:
             flagged_volume_paise=_delta(current_flagged, previous_flagged),
             review_capacity=int(current_run.get('top_k', 0)) if current_run else 0,
             active_run_id=run_id,
+            dataset_id=dataset_id,
+            model_label={'if': 'IF', 'eif': 'EIF-lite', 'dif': 'DIF-lite'}.get(str(current_run.get('model')))
+            if current_run
+            else None,
+            scored_at=current_run.get('created_at') if current_run else None,
+            refreshed_at=datetime.now(UTC),
         )
         self.cache.set(cache_key, response.model_dump(mode='json'), self.settings.cache_ttl_seconds)
         return response

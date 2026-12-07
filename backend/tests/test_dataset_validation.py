@@ -62,6 +62,50 @@ def test_unknown_columns_are_dropped() -> None:
     assert 'secret_extra' not in accepted[0]
 
 
+@pytest.mark.parametrize(
+    'money,paise',
+    [('0.29', 29), ('12345678901234.57', 1234567890123457), ('89999999999999.99', 8999999999999999)],
+)
+def test_money_uses_exact_decimal_paise(money, paise):
+    rows, _, issues = validate_csv_rows(csv_text(f'TX-1,2026-01-01,A,S,V,D,{money},1000\n'))
+    assert not issues
+    assert rows[0]['amount_paise'] == paise
+
+
+@pytest.mark.parametrize('money', ['1.005', '90000000000000.01', '1e9999', 'NaN', '-0.01'])
+def test_sub_paise_nonfinite_and_unsafe_amounts_are_rejected(money):
+    rows, _, issues = validate_csv_rows(csv_text(f'TX-1,2026-01-01,A,S,V,D,{money},1000\n'))
+    assert not rows and issues
+
+
+@pytest.mark.parametrize('suffix', [',amount', ', amount ', ','])
+def test_duplicate_and_blank_headers_are_rejected(suffix):
+    with pytest.raises(HTTPException) as failure:
+        validate_csv_rows(csv_text('').strip() + suffix + '\n')
+    assert failure.value.status_code == 422
+
+
+@pytest.mark.parametrize(
+    'row',
+    ['TX-1,2026-01-01,A,S,V,D,1,2,extra\n', 'TX-1,2026-01-01,A,S,V,D,1\n', 'TX-1,2026-01-01, ,S,V,D,1,2\n'],
+)
+def test_row_width_and_whitespace_only_names_are_invalid(row):
+    rows, _, issues = validate_csv_rows(csv_text(row))
+    assert not rows and issues
+
+
+def test_bom_and_header_whitespace_normalize_without_changing_values():
+    rows, _, issues = validate_csv_rows(
+        '\ufeff' + csv_text('TX-1,2026-01-01,A,S,V,D,0.01,1000\n').replace('amount,', ' amount ,')
+    )
+    assert not issues and rows[0]['amount_paise'] == 1
+
+
+@pytest.mark.parametrize('value', [' =SUM(A1:A2)', '\t=1+1', '\r@IMPORT', '\n+1'])
+def test_whitespace_cannot_bypass_csv_formula_neutralization(value):
+    assert neutralize_csv_cell(value).startswith("'")
+
+
 def test_upload_rejects_oversize_content_length(monkeypatch) -> None:
     import asyncio
     from types import SimpleNamespace
@@ -90,3 +134,17 @@ def test_upload_rejects_oversize_content_length(monkeypatch) -> None:
     with pytest.raises(HTTPException) as exc:
         asyncio.run(service.upload(Upload(), Request(), actor, False))
     assert exc.value.status_code == 413
+
+
+@pytest.mark.parametrize(
+    'money,paise', [('1,234.56', 123456), ('12,34,567.89', 123456789), ('1,234,567.89', 123456789)]
+)
+def test_valid_money_grouping(money, paise):
+    rows, _, issues = validate_csv_rows(csv_text(f'TX-1,2026-01-01,A,S,V,D,"{money}",1000\n'))
+    assert not issues and rows[0]['amount_paise'] == paise
+
+
+@pytest.mark.parametrize('money', ['1,2,3', '1,,000', '1234,567', ',100', '10,00'])
+def test_invalid_money_grouping_never_silently_changes_amount(money):
+    rows, _, issues = validate_csv_rows(csv_text(f'TX-1,2026-01-01,A,S,V,D,"{money}",1000\n'))
+    assert not rows and issues

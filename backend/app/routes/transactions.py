@@ -38,5 +38,6 @@ def transaction_detail(
     transaction_id: Annotated[str, Path(min_length=1, max_length=64, pattern=r'^[A-Za-z0-9._:-]+$')],
     _: Annotated[AuthUser, Depends(require_role(Role.analyst, Role.reviewer, Role.admin))],
     service: Annotated[TransactionService, Depends(get_transaction_service)],
+    run_id: Annotated[str | None, Query(pattern=r'^[A-Za-z0-9._:-]{1,100}$')] = None,
 ) -> TransactionDetailResponse:
-    return service.detail(transaction_id)
+    return service.detail(transaction_id, run_id)

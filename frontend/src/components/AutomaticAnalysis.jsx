@@ -56,8 +56,9 @@ export default function AutomaticAnalysis({ onComplete }) {
     <section className="panel" aria-labelledby="automatic-analysis-title">
       <h2 id="automatic-analysis-title">Automatic ML analysis</h2>
       <p>
-        Every successful upload starts IF, EIF and DIF together. P.A.T.H. uses IF as the default
-        dashboard result and keeps all three analyses separately.
+        Uploads queue IF, EIF-lite and DIF-lite for the persistent local worker. P.A.T.H. uses IF as
+        the default dashboard result and keeps all three analyses separately. Training is
+        unavailable on the hosted website until separate worker infrastructure is configured.
       </p>
       {loading ? (
         <p role="status">Checking analysis status…</p>

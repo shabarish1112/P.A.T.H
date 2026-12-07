@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+import os
 import threading
 import time
 import uuid
@@ -41,19 +42,27 @@ class ModelService:
         self.settings = settings
 
     def start_job(self, body: RunRequest, actor: AuthUser) -> ModelJobResponse:
+        if os.environ.get('VERCEL') == '1':
+            raise HTTPException(
+                409, 'Analysis requires the persistent local model worker; hosted training is unavailable'
+            )
         dataset_id = self.settings_repo.get('active_dataset_id')
         if not dataset_id:
             raise HTTPException(status_code=409, detail='No active dataset')
         if self.transactions.exceeds_row_limit(dataset_id, self.settings.ml_max_rows):
             raise HTTPException(status_code=413, detail='Dataset exceeds ML_MAX_ROWS')
         job_id = uuid.uuid4().hex
-        if not self.models.acquire_lock(job_id, self.settings.model_lock_seconds):
+        if self.settings.model_execution_mode == 'inline' and not self.models.acquire_lock(
+            job_id, self.settings.model_lock_seconds
+        ):
             raise HTTPException(
                 status_code=status.HTTP_409_CONFLICT, detail='A model run is already in progress'
             )
         try:
             doc = self.models.create_job(job_id, actor.id)
-            self.models.update_job(job_id, dataset_id=dataset_id)
+            self.models.update_job(
+                job_id, dataset_id=dataset_id, dispatch={'request': body.model_dump(mode='json')}
+            )
             doc['dataset_id'] = dataset_id
             return self._serialize_job(doc)
         except Exception:
@@ -78,9 +87,20 @@ class ModelService:
             job_id,
             dataset_id=dataset_id,
             automatic=True,
-            message='Queued: IF, EIF and DIF will run automatically',
+            dispatch={'automatic': True},
+            message='Queued: awaiting the persistent model worker (IF, EIF-lite and DIF-lite)',
         )
         self.models.db.datasets.update_one({'dataset_id': dataset_id}, {'$set': {'analysis_job_id': job_id}})
+        if os.environ.get('VERCEL') == '1':
+            self.models.update_job(
+                job_id,
+                status='failed',
+                progress=100,
+                message=(
+                    'Dataset saved. Analysis requires a persistent local worker; '
+                    'hosted training is unavailable.'
+                ),
+            )
         return self.get_job(job_id)
 
     def latest_automatic(self) -> ModelJobResponse | None:
@@ -155,6 +175,8 @@ class ModelService:
                 labels = None
             model_runs: dict[str, str] = {}
             for position, body in enumerate(bodies):
+                if (self.models.get_job(job_id) or {}).get('cancel_requested'):
+                    raise RuntimeError('Analysis cancelled at a safe checkpoint')
                 if self.settings_repo.get('active_dataset_id') != dataset_id:
                     raise RuntimeError('Active dataset changed during the run')
                 self.models.update_job(
@@ -164,10 +186,14 @@ class ModelService:
                 )
                 run_id = uuid.uuid4().hex
                 staged_runs.append(run_id)
+                self.models.update_job(job_id, staged_run_ids=staged_runs)
                 self._store_run(run_id, dataset_id, rows, matrix, insights, labels, body, actor)
                 model_runs[body.model.value] = run_id
                 self.models.update_job(job_id, model_runs=model_runs)
             run_id = model_runs[bodies[0].model.value]
+            if (self.models.get_job(job_id) or {}).get('cancel_requested'):
+                raise RuntimeError('Analysis cancelled at a safe checkpoint')
+            self.models.update_job(job_id, message='Publishing completed analysis')
             if not self.models.heartbeat(job_id, self.settings.model_lock_seconds):
                 raise RuntimeError('Model lease expired')
             if self.settings_repo.get('active_dataset_id') != dataset_id:
@@ -185,7 +211,7 @@ class ModelService:
             )
         except Exception as error:
             logger.exception('model_job_failed', extra={'job_id': job_id, 'actor_id': actor.id})
-            if not activated and staged_runs:
+            if not activated and staged_runs and self.settings_repo.get('active_run_id') not in staged_runs:
                 self.models.db.anomalies.delete_many({'run_id': {'$in': staged_runs}})
                 self.models.db.model_runs.delete_many({'run_id': {'$in': staged_runs}})
             message = {
@@ -199,6 +225,8 @@ class ModelService:
             }.get(
                 str(error), 'Analysis failed. Retry automatic analysis or check server logs with the job id.'
             )
+            if str(error) == 'Analysis cancelled at a safe checkpoint':
+                message = str(error)
             self.models.update_job(
                 job_id,
                 status='failed',
@@ -278,10 +306,9 @@ class ModelService:
         updated = doc['updated_at']
         if updated.tzinfo is None:
             updated = updated.replace(tzinfo=UTC)
-        if (
-            doc['status'] in ('queued', 'running')
-            and (datetime.now(UTC) - updated).total_seconds() > self.settings.model_lock_seconds
-        ):
+        if (doc['status'] == 'running' or (doc['status'] == 'queued' and not doc.get('dispatch'))) and (
+            datetime.now(UTC) - updated
+        ).total_seconds() > self.settings.model_lock_seconds:
             self.models.update_job(
                 job_id,
                 status='failed',

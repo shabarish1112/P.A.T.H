@@ -6,6 +6,7 @@ from collections.abc import Callable
 from fastapi import HTTPException, status
 
 from app.core.cache import CacheBackend
+from app.repositories.models import ModelRepository
 from app.repositories.reviews import ReviewRepository
 from app.repositories.settings import SettingsRepository
 from app.schemas.auth import AuthUser
@@ -27,8 +28,14 @@ class ReviewService:
         body: ReviewBody,
         actor: AuthUser,
         record_audit: Callable[[], None] | None = None,
+        selected_run_id: str | None = None,
     ) -> ReviewResponse:
         run_id = self.settings_repo.active_run_id()
+        if selected_run_id:
+            dataset_id = self.settings_repo.get('active_dataset_id')
+            if not dataset_id or not ModelRepository(self.repo.db).published_run(dataset_id, selected_run_id):
+                raise HTTPException(404, 'Published model version unavailable in the active dataset')
+            run_id = selected_run_id
         if not run_id:
             raise HTTPException(status_code=409, detail='No active model run')
         if not self.repo.payment_exists(run_id, transaction_id):

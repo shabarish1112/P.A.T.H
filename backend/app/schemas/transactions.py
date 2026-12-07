@@ -1,7 +1,8 @@
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Literal
+from decimal import Decimal
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -16,22 +17,22 @@ class CsvTransactionRow(BaseModel):
     scheme: str = Field(min_length=1, max_length=160)
     vendor: str = Field(min_length=1, max_length=160)
     district: str = Field(min_length=1, max_length=120)
-    amount: float = Field(ge=0)
-    sanctioned_amount: float = Field(ge=0)
+    amount: Decimal = Field(ge=0, le=Decimal('90000000000000'), decimal_places=2)
+    sanctioned_amount: Decimal = Field(ge=0, le=Decimal('90000000000000'), decimal_places=2)
     payment_type: str = Field(default='Electronic', min_length=1, max_length=80)
     reversal_flag: bool = False
     cancelled_flag: bool = False
     injected_anomaly: bool | None = None
 
-    @field_validator('agency', 'scheme', 'vendor', 'district', 'payment_type')
+    @field_validator('agency', 'scheme', 'vendor', 'district', 'payment_type', mode='before')
     @classmethod
-    def strip_text(cls, value: str) -> str:
-        return value.strip()
+    def strip_text(cls, value: Any) -> Any:
+        return value.strip() if isinstance(value, str) else value
 
     @field_validator('amount', 'sanctioned_amount')
     @classmethod
-    def finite_money(cls, value: float) -> float:
-        if value != value or value in (float('inf'), float('-inf')):
+    def finite_money(cls, value: Decimal) -> Decimal:
+        if not value.is_finite():
             raise ValueError('must be finite')
         return value
 
@@ -74,6 +75,7 @@ class TransactionListResponse(BaseModel):
 
 
 class TransactionDetailResponse(TransactionResponse):
+    run_id: str | None = None
     analysis_status: Literal['selected', 'not_selected', 'not_analyzed'] = 'not_analyzed'
     explanation: PaymentExplanation | None = None
     total_transactions: int | None = None

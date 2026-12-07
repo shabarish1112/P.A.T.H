@@ -279,14 +279,34 @@ def part(
     limit: int = Query(25, ge=1, le=100),
     as_of: date | None = None,
 ) -> dict[str, Any]:
-    row = service.current(db, dataset(db), identity, as_of.isoformat() if as_of else '')
+    row = service.current(db, dataset(db), identity, as_of.isoformat() if as_of else '', load_parts=False)
     granted = service.permit(db, dataset(db), actor, row)
+    if part in service.PARTS:
+        result = service.part_page(db, row, part, granted, offset, limit)
+        if part == 'evidence':
+            service.record_custody(db, row | {'evidence': result['items']}, actor, 'accessed')
+        elif part == 'recoveries':
+            result['items'] = [
+                item
+                | {
+                    'recovered_paise': sum(entry['amount_paise'] for entry in item['settlements']),
+                    'outstanding_paise': item['approved_paise']
+                    - sum(entry['amount_paise'] for entry in item['settlements']),
+                }
+                for item in result['items']
+            ]
+        return result
+    if part == 'custody':
+        row['evidence'] = service.read_part(db, row, 'evidence')
     row = service.serialize(row, granted)
     if part == 'timeline':
         rows = list(
             db.investigation_versions.find(
                 {'dataset_id': dataset(db), 'id': identity, 'revision': {'$lte': row['revision']}}, {'_id': 0}
-            ).sort('revision', 1)
+            )
+            .sort('revision', 1)
+            .skip(offset)
+            .limit(limit + 1)
         )
         items = [
             {
@@ -307,20 +327,6 @@ def part(
             }
             for item in rows
         ]
-    elif part in service.PARTS:
-        items = row[part]
-        if part == 'evidence':
-            service.record_custody(db, row, actor, 'accessed')
-        elif part == 'recoveries':
-            items = [
-                item
-                | {
-                    'recovered_paise': sum(entry['amount_paise'] for entry in item['settlements']),
-                    'outstanding_paise': item['approved_paise']
-                    - sum(entry['amount_paise'] for entry in item['settlements']),
-                }
-                for item in items
-            ]
     elif part == 'custody':
         items = list(
             db.investigation_custody.find(
@@ -339,8 +345,8 @@ def part(
     else:
         raise HTTPException(422, 'Unsupported workspace section')
     return {
-        'items': items[offset : offset + limit],
-        'next_offset': offset + limit if len(items) > offset + limit else None,
+        'items': items[:limit],
+        'next_offset': offset + limit if len(items) > limit else None,
     }
 
 

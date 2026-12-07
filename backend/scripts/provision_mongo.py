@@ -123,6 +123,7 @@ def provision_database(database: Database, username: str, password: str) -> None
         'investigation_grants',
         'investigation_policies',
         'investigation_custody',
+        'investigation_parts',
     ):
         privileges.append(
             {

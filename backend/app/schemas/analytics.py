@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Literal
 
 from pydantic import BaseModel, Field
@@ -20,6 +21,10 @@ class SummaryResponse(BaseModel):
     flagged_volume_paise: DeltaMetric
     review_capacity: int
     active_run_id: str | None
+    dataset_id: str | None = None
+    model_label: str | None = None
+    scored_at: datetime | None = None
+    refreshed_at: datetime | None = None
 
 
 class TrendPoint(BaseModel):

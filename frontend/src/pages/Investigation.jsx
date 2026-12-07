@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 
 import { InvestigationAssistant } from '../components/InvestigationAssistant';
 import { AsyncState } from '../components/AsyncState';
@@ -18,15 +18,20 @@ export default function Investigation() {
   const params = useParams();
   const { state: navigation } = useLocation();
   const transactionId = params.transactionId || '';
+  const [query] = useSearchParams();
+  const selectedRun = query.get('run_id') || '';
   const { user } = useAuth();
   const fetcher = useCallback(
     (signal) =>
       transactionId
-        ? api.get(`/api/transactions/${encodeURIComponent(transactionId)}`, { signal })
+        ? api.get(
+            `/api/transactions/${encodeURIComponent(transactionId)}${selectedRun ? '?' + new URLSearchParams({ run_id: selectedRun }) : ''}`,
+            { signal },
+          )
         : Promise.resolve(null),
-    [transactionId],
+    [transactionId, selectedRun],
   );
-  const state = useApi(fetcher, [transactionId]);
+  const state = useApi(fetcher, [transactionId, selectedRun]);
 
   if (!transactionId)
     return (
@@ -274,9 +279,10 @@ export default function Investigation() {
                   Model output prioritizes investigation and does not determine wrongdoing.
                 </p>
                 <ReviewDecisionForm
-                  key={`${transactionId}-${state.data.review_changed_at || 'new'}`}
+                  key={`${transactionId}-${selectedRun}-${state.data.review_changed_at || 'new'}`}
                   initialNote={state.data.review_note}
                   transactionId={transactionId}
+                  runId={selectedRun || undefined}
                   initialStatus={state.data.review_status}
                   onSaved={state.retry}
                 />
@@ -329,7 +335,7 @@ function TransactionLookup() {
   );
 }
 
-function ReviewDecisionForm({ transactionId, initialStatus, initialNote, onSaved }) {
+function ReviewDecisionForm({ transactionId, runId, initialStatus, initialNote, onSaved }) {
   const { push } = useToast();
   const [status, setStatus] = useState(initialStatus || 'Pending Review');
   const [note, setNote] = useState(initialNote || '');
@@ -339,7 +345,10 @@ function ReviewDecisionForm({ transactionId, initialStatus, initialNote, onSaved
     if (saving) return;
     setSaving(true);
     try {
-      await api.put(`/api/reviews/${encodeURIComponent(transactionId)}`, { status, note });
+      await api.put(
+        `/api/reviews/${encodeURIComponent(transactionId)}${runId ? '?' + new URLSearchParams({ run_id: runId }) : ''}`,
+        { status, note },
+      );
       push('Review action recorded in the audit trail.', 'success');
       onSaved();
     } catch (error) {

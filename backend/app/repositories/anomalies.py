@@ -21,14 +21,15 @@ class AnomalyRepository(BaseRepository):
         filt = {'run_id': run_id}
         if risk:
             filt['risk'] = risk
-        return self.db.anomalies.count_documents(filt)
+        return len(self.db.anomalies.distinct('transaction_id', filt))
 
     def sum_flagged_volume(self, run_id: str) -> int:
         result = list(
             self.db.anomalies.aggregate(
                 [
                     {'$match': {'run_id': run_id}},
-                    {'$group': {'_id': None, 'total': {'$sum': '$amount_paise'}}},
+                    {'$group': {'_id': '$transaction_id', 'amount': {'$first': '$amount_paise'}}},
+                    {'$group': {'_id': None, 'total': {'$sum': '$amount'}}},
                 ]
             )
         )
@@ -37,6 +38,9 @@ class AnomalyRepository(BaseRepository):
     def trend_by_month(self, run_id: str, dataset_id: str) -> dict[str, int]:
         pipeline: list[dict[str, object]] = [
             {'$match': {'run_id': run_id}},
+            {'$sort': {'rank': 1, '_id': 1}},
+            {'$group': {'_id': '$transaction_id', 'record': {'$first': '$$ROOT'}}},
+            {'$replaceRoot': {'newRoot': '$record'}},
             {
                 '$lookup': {
                     'from': 'transactions',
@@ -74,6 +78,8 @@ class AnomalyRepository(BaseRepository):
             raise ValueError('Unsupported breakdown field')
         pipeline: list[dict[str, object]] = [
             {'$match': {'run_id': run_id}},
+            {'$sort': {'rank': 1, '_id': 1}},
+            {'$group': {'_id': '$transaction_id', field: {'$first': f'${field}'}}},
             {'$group': {'_id': f'${field}', 'count': {'$sum': 1}}},
             {'$sort': {'count': -1, '_id': 1}},
             {'$limit': limit},

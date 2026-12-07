@@ -257,3 +257,21 @@ Successful uploads now automatically run IF, EIF and DIF. See
 See [training, evaluation and CSV scoring](docs/SUPERVISED_CLASSIFIER.md) for the
 separate supervised baseline. Its synthetic scores are independent of anomaly
 rankings and do not establish real-world fraud.
+
+## Persistent screening worker
+
+CSV uploads save a model request in MongoDB. Start the API and the model worker with the same authenticated `MONGO_URI`, `MONGO_DB` and `MODEL_EXECUTION_MODE=worker`. From the `backend` directory, run this in a separate terminal:
+
+```powershell
+.\.venv\Scripts\python.exe -m app.model_worker
+```
+
+Development, test and production Compose files include a `model-worker` service. It has no HTTP listener: Mongo job timestamps/leases record active work, and Docker supervises the process. The API image's HTTP healthcheck is intentionally not applied to this worker. A queued job survives restarts; abandoned running jobs fail safely and require an explicit retry. Cancellation stops at the next model checkpoint. ML Control links retain the job ID so progress can be reopened after refreshing.
+
+This worker covers IF, EIF-lite and DIF-lite screening only. Forensic/research/national processing still needs durable dispatch integration. Seven-file synthetic classifier import currently trains synchronously on a persistent local backend. Expensive training actions are disabled on Vercel while remote worker infrastructure is unavailable; no hosted model availability is implied.
+
+### Existing investigation deployments
+
+Existing case revisions remain readable. New installations can use `INVESTIGATION_STORAGE_MODE=blocks` after privileged provisioning adds **find/insert/createIndex/listIndexes only** for `investigation_parts` through `backend/scripts/provision_mongo.py`. Never grant update/remove on case history or evidence blocks. Existing deployments default to compatible inline revisions until this additive migration is applied. The arbitrary 200-child cap is removed; both modes enforce an 8 MB revision/block safety guard. Section responses are paginated, while some internal case commands and financial aggregation still load full case sections.
+
+Current rectification evidence, actual test results, release state and unfinished work: [`docs/FINAL_COMPLETION/FINAL_COMPLETION_REPORT.md`](docs/FINAL_COMPLETION/FINAL_COMPLETION_REPORT.md). These reports distinguish local validation from authenticated hosted validation and preserve failed research outcomes.

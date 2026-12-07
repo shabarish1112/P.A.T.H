@@ -31,6 +31,8 @@ class Settings(BaseSettings):
     max_rows: int = Field(default=100000, ge=1, le=1000000)
     ml_max_rows: int = Field(default=50000, ge=2, le=1000000)
     model_lock_seconds: int = Field(default=300, ge=30, le=3600)
+    model_execution_mode: Literal['worker', 'inline'] = 'worker'
+    investigation_storage_mode: Literal['inline', 'blocks'] = 'inline'
     host: str = '127.0.0.1'
     workers: int = Field(default=1, ge=1, le=16)
     forwarded_allow_ips: str = '127.0.0.1'

@@ -1,8 +1,9 @@
 from __future__ import annotations
 
+import os
 from typing import Annotated, Any
 
-from fastapi import APIRouter, BackgroundTasks, Depends, File, Query, Request, UploadFile
+from fastapi import APIRouter, BackgroundTasks, Depends, File, HTTPException, Query, Request, UploadFile
 from fastapi import Path as ApiPath
 from pymongo.database import Database
 from starlette.concurrency import run_in_threadpool
@@ -43,6 +44,14 @@ async def upload_bundle(
     models: Annotated[ModelService, Depends(get_model_service)],
     confirm_replace: bool = False,
 ) -> dict[str, Any]:
+    if os.environ.get('VERCEL') == '1':
+        raise HTTPException(
+            409,
+            (
+                'Seven-file classifier training requires a persistent local backend; '
+                'hosted training is unavailable'
+            ),
+        )
     result = await run_in_threadpool(BundleService(db, settings, cache).ingest, files, actor, confirm_replace)
     audit.record(
         actor,
@@ -53,7 +62,8 @@ async def upload_bundle(
         request.state.request_id,
     )
     job = models.queue_automatic(result['dataset_id'], actor)
-    background_tasks.add_task(models.execute_automatic, job.job_id, actor)
+    if models.settings.model_execution_mode == 'inline':
+        background_tasks.add_task(models.execute_automatic, job.job_id, actor)
     result['analysis_job'] = job.model_dump(mode='json')
     return result
 
@@ -84,7 +94,8 @@ async def upload_dataset(
         request.state.request_id,
     )
     job = models.queue_automatic(result.dataset_id, actor)
-    background_tasks.add_task(models.execute_automatic, job.job_id, actor)
+    if models.settings.model_execution_mode == 'inline':
+        background_tasks.add_task(models.execute_automatic, job.job_id, actor)
     result.analysis_job = job
     return result
 

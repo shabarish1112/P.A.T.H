@@ -1,21 +1,61 @@
 import { PageHeader } from '../components/PageHeader';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import ClassifierEvaluation from '../components/ClassifierEvaluation';
 import AutomaticAnalysis from '../components/AutomaticAnalysis';
 import { useEffect, useState } from 'react';
 
 import { MODEL_OPTIONS } from '../constants';
 import { useToast } from '../contexts/ToastContext';
+import { useAuth } from '../contexts/AuthContext';
 import { api } from '../services/api';
 
 export default function Control() {
   const { push } = useToast();
+  const { user } = useAuth();
+  const [params, setParams] = useSearchParams();
+  const jobId = params.get('job');
   const [model, setModel] = useState('if');
   const [topK, setTopK] = useState(50);
   const [trees, setTrees] = useState(200);
   const [includeUmap, setIncludeUmap] = useState(false);
   const [job, setJob] = useState(null);
   const [running, setRunning] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
+
+  useEffect(() => {
+    if (!jobId || job?.job_id === jobId) return undefined;
+    const controller = new AbortController();
+    api
+      .get(`/api/models/jobs/${encodeURIComponent(jobId)}`, { signal: controller.signal })
+      .then((next) => {
+        if (controller.signal.aborted) return;
+        setJob(next);
+        setRunning(!['completed', 'failed'].includes(next.status));
+      })
+      .catch((error) => {
+        if (!controller.signal.aborted) push(error.message, 'error');
+      });
+    return () => controller.abort();
+  }, [jobId, job?.job_id, push]);
+
+  async function cancel() {
+    setCancelling(true);
+    try {
+      const next = await api.post(`/api/models/jobs/${encodeURIComponent(job.job_id)}/cancel`, {});
+      setJob(next);
+      setRunning(!['completed', 'failed'].includes(next.status));
+      push(
+        next.status === 'failed'
+          ? next.message
+          : 'Cancellation requested; waiting for a safe checkpoint.',
+        'success',
+      );
+    } catch (error) {
+      push(error.message, 'error');
+    } finally {
+      setCancelling(false);
+    }
+  }
 
   useEffect(() => {
     if (!job?.job_id || ['completed', 'failed'].includes(job.status)) return undefined;
@@ -64,6 +104,7 @@ export default function Control() {
         { timeoutMs: 120000 },
       );
       setJob(next);
+      setParams({ job: next.job_id });
     } catch (error) {
       setRunning(false);
       push(error.message, 'error');
@@ -74,7 +115,7 @@ export default function Control() {
     <>
       <PageHeader
         title="ML Anomaly Control Center"
-        description="Uploads automatically run IF, EIF and DIF. Track progress here; manual settings are optional."
+        description="Uploads queue IF, EIF-lite and DIF-lite for the persistent local worker. Hosted training requires separate worker infrastructure."
         eyebrow="Model orchestration"
       />
       <AutomaticAnalysis />
@@ -169,6 +210,19 @@ export default function Control() {
                   {job.progress}%
                 </progress>
                 <span>{job.progress}%</span>
+                <span className="field-help">
+                  Job: {job.job_id}. This link restores progress after refreshing.
+                </span>
+                {user?.role === 'admin' && ['queued', 'running'].includes(job.status) && (
+                  <button
+                    type="button"
+                    className="button subtle"
+                    disabled={cancelling}
+                    onClick={cancel}
+                  >
+                    {cancelling ? 'Requesting cancellation…' : 'Cancel analysis'}
+                  </button>
+                )}
               </div>
             ) : (
               <div className="async-state">No run has been started in this session.</div>

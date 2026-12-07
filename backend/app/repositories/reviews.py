@@ -25,7 +25,7 @@ class ReviewRepository(BaseRepository):
     def latest(self, run_id: str, transaction_id: str) -> dict[str, Any] | None:
         return self.db.reviews.find_one(
             {'run_id': run_id, 'transaction_id': transaction_id},
-            sort=[('created_at', -1)],
+            sort=[('created_at', -1), ('_id', -1)],
         )
 
     def create(self, doc: dict[str, Any]) -> dict[str, Any]:
@@ -38,11 +38,27 @@ class ReviewRepository(BaseRepository):
         return list(self.db.reviews.find({'run_id': run_id}).sort('created_at', -1).limit(limit))
 
     def investigation_yield(self, run_id: str) -> float | None:
-        total = self.db.reviews.count_documents({'run_id': run_id})
-        if total == 0:
+        result = list(
+            self.db.reviews.aggregate(
+                [
+                    {'$match': {'run_id': run_id}},
+                    {'$sort': {'created_at': -1, '_id': -1}},
+                    {'$group': {'_id': '$transaction_id', 'status': {'$first': '$status'}}},
+                    {
+                        '$group': {
+                            '_id': None,
+                            'total': {'$sum': 1},
+                            'findings': {
+                                '$sum': {'$cond': [{'$eq': ['$status', 'Confirmed Finding']}, 1, 0]}
+                            },
+                        }
+                    },
+                ]
+            )
+        )
+        if not result or not result[0]['total']:
             return None
-        findings = self.db.reviews.count_documents({'run_id': run_id, 'status': 'Confirmed Finding'})
-        return findings / total
+        return float(result[0]['findings'] / result[0]['total'])
 
 
 def get_review_repository(db: Annotated[Database[Any], Depends(get_database)]) -> ReviewRepository:

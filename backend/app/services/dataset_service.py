@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import csv
 import io
-import math
+import re
 import uuid
 from collections.abc import Callable, Iterable
 from datetime import UTC, datetime
@@ -54,7 +54,8 @@ _REQUIRED_COLUMNS = {
 
 def neutralize_csv_cell(value: object) -> str:
     text = '' if value is None else str(value)
-    return f"'{text}" if text.startswith(('=', '+', '-', '@')) else text
+    dangerous = text.lstrip(' \t\r\n').startswith(('=', '+', '-', '@')) or text.startswith(('\t', '\r', '\n'))
+    return f"'{text}" if dangerous else text
 
 
 def _to_bool(value: object) -> bool:
@@ -79,13 +80,26 @@ def _parse_date(value: str) -> datetime:
     return parsed.astimezone(UTC)
 
 
+def _money_text(value: object) -> str:
+    text = str(value).strip()
+    if ',' in text and not re.fullmatch(
+        r'(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]{1,2}(?:,[0-9]{2})*,[0-9]{3})(?:\.[0-9]{1,2})?', text
+    ):
+        raise ValueError('amount has invalid digit grouping')
+    return text.replace(',', '')
+
+
 def validate_csv_rows(
     content: str | Iterable[str],
     max_rows: int = 100000,
     on_row: Callable[[dict[str, object]], None] | None = None,
 ) -> tuple[list[dict[str, object]], int, list[ValidationIssue]]:
-    reader = csv.DictReader(io.StringIO(content) if isinstance(content, str) else content)
-    fieldnames = set(reader.fieldnames or [])
+    reader = csv.DictReader(io.StringIO(content) if isinstance(content, str) else content, strict=True)
+    headers = [name.strip().lstrip('\ufeff') for name in reader.fieldnames or []]
+    if any(not name for name in headers) or len(headers) != len(set(headers)):
+        raise HTTPException(status_code=422, detail='CSV headers must be nonblank and unique')
+    reader.fieldnames = headers
+    fieldnames = set(headers)
     missing = sorted(_REQUIRED_COLUMNS - fieldnames)
     if missing:
         raise HTTPException(status_code=422, detail=f'Missing required columns: {", ".join(missing)}')
@@ -99,11 +113,13 @@ def validate_csv_rows(
             raise HTTPException(status_code=413, detail='CSV exceeds MAX_ROWS')
         filtered = {key: value for key, value in raw.items() if key in _ALLOWED_COLUMNS}
         try:
+            if None in raw or any(value is None for value in raw.values()):
+                raise ValueError('row has a different number of fields than the header')
             normalized = {
                 **filtered,
                 'date': _parse_date(str(filtered.get('date', ''))),
-                'amount': float(str(filtered.get('amount', '')).replace(',', '')),
-                'sanctioned_amount': float(str(filtered.get('sanctioned_amount', '')).replace(',', '')),
+                'amount': _money_text(filtered.get('amount', '')),
+                'sanctioned_amount': _money_text(filtered.get('sanctioned_amount', '')),
                 'reversal_flag': _to_bool(filtered.get('reversal_flag', False)),
                 'cancelled_flag': _to_bool(filtered.get('cancelled_flag', False)),
                 'injected_anomaly': _to_bool(filtered.get('injected_anomaly', False))
@@ -111,8 +127,6 @@ def validate_csv_rows(
                 else None,
             }
             item = CsvTransactionRow.model_validate(normalized)
-            if not math.isfinite(item.amount) or not math.isfinite(item.sanctioned_amount):
-                raise ValueError('money values must be finite')
             if item.transaction_id in seen:
                 raise ValueError('duplicate transaction_id in upload')
             seen.add(item.transaction_id)
@@ -125,8 +139,8 @@ def validate_csv_rows(
                     'scheme': item.scheme,
                     'vendor': item.vendor,
                     'district': item.district,
-                    'amount_paise': int(round(item.amount * 100)),
-                    'sanctioned_amount_paise': int(round(item.sanctioned_amount * 100)),
+                    'amount_paise': int(item.amount * 100),
+                    'sanctioned_amount_paise': int(item.sanctioned_amount * 100),
                     'payment_type': item.payment_type,
                     'reversal_flag': item.reversal_flag,
                     'cancelled_flag': item.cancelled_flag,
@@ -134,7 +148,7 @@ def validate_csv_rows(
                     'search_key': item.transaction_id.lower(),
                 }
             )
-        except (ValidationError, ValueError) as exc:
+        except (ValidationError, ValueError, OverflowError) as exc:
             if len(issues) < 50:
                 issues.append(ValidationIssue(row=row_number, reason=str(exc)))
     return accepted, total, issues
@@ -247,6 +261,8 @@ class DatasetService:
             )
         except UnicodeDecodeError as exc:
             raise HTTPException(status_code=422, detail='CSV must be UTF-8 encoded') from exc
+        except csv.Error as exc:
+            raise HTTPException(status_code=422, detail='CSV quoting or field structure is invalid') from exc
         finally:
             wrapper.detach()
             if created:

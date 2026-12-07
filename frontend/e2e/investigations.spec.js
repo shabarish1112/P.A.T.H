@@ -435,6 +435,7 @@ test('custody access and compact mobile investigation view', async ({ page }) =>
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
     ).toBeTruthy();
+    await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({ path: '../.local/level5-case-mobile.png', fullPage: true });
   } finally {
     await page.request.post(`${base}/ecosystem/selection/${original}`, { headers, data: {} });

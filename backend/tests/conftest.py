@@ -3,13 +3,17 @@ from __future__ import annotations
 import os
 from datetime import UTC, datetime
 
-os.environ.setdefault('ENVIRONMENT', 'test')
-os.environ.setdefault('MONGO_URI', 'mongodb://user:pass@localhost:27017/path_test?authSource=admin')
-os.environ.setdefault('MONGO_DB', 'path_test')
-os.environ.setdefault('JWT_SECRET', 'test-secret-that-is-long-enough-0123456789abcdef')
-os.environ.setdefault('CORS_ORIGINS', 'http://localhost:5173')
-os.environ.setdefault('DOCS_ENABLED', 'true')
+# Unit/API tests must never inherit a live runtime or protected-evaluator connection.
+os.environ['ENVIRONMENT'] = 'test'
+os.environ['MONGO_URI'] = 'mongodb://user:pass@localhost:27017/path_test?authSource=admin'
+os.environ['MONGO_DB'] = 'path_test'
+os.environ['JWT_SECRET'] = 'test-secret-that-is-long-enough-0123456789abcdef'  # pragma: allowlist secret
+os.environ['CORS_ORIGINS'] = 'http://localhost:5173'
+os.environ['DOCS_ENABLED'] = 'true'
+os.environ.pop('FORENSIC_EVALUATION_MONGO_URI', None)
 os.environ['OLLAMA_ENABLED'] = 'false'
+os.environ['MODEL_EXECUTION_MODE'] = 'inline'
+os.environ['INVESTIGATION_STORAGE_MODE'] = 'blocks'
 
 import mongomock
 import pytest

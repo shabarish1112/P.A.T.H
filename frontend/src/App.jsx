@@ -29,7 +29,13 @@ function ProtectedRoute() {
   const location = useLocation();
   if (auth.loading) return <AsyncState loading />;
   if (!auth.authenticated)
-    return <Navigate to="/login" replace state={{ from: location.pathname }} />;
+    return (
+      <Navigate
+        to="/login"
+        replace
+        state={{ from: location.pathname + location.search + location.hash }}
+      />
+    );
   if (auth.user?.must_change_password && location.pathname !== '/change-password') {
     return <Navigate to="/change-password" replace />;
   }

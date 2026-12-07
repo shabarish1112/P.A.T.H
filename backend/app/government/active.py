@@ -23,8 +23,18 @@ def activate(db: Database[Any], dataset_id: str) -> dict[str, Any]:
     if legacy.get('source_type') == 'government_ecosystem' and not ecosystem:
         raise HTTPException(409, 'Ecosystem validation is not complete')
     previous = selected_dataset(db)
+    from app.repositories.models import ModelRepository
+
+    models = ModelRepository(db)
+    current = db.settings.find_one({'_id': 'active_run_id'})
+    run_id = current.get('value') if current else None
+    if not run_id or not models.published_run(dataset_id, run_id):
+        runs = models.published_runs(dataset_id)
+        chosen = next((run for run in runs if run.get('model') == 'if'), runs[0] if runs else None)
+        run_id = chosen['run_id'] if chosen else None
     db.settings.update_one({'_id': 'active_dataset_id'}, {'$set': {'value': dataset_id}}, upsert=True)
-    return {'dataset_id': dataset_id, 'previous_dataset_id': previous}
+    db.settings.update_one({'_id': 'active_run_id'}, {'$set': {'value': run_id}}, upsert=True)
+    return {'dataset_id': dataset_id, 'previous_dataset_id': previous, 'active_run_id': run_id}
 
 
 def project_transactions(db: Database[Any], dataset_id: str) -> int:

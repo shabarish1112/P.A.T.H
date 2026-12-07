@@ -58,14 +58,12 @@ export function AuthProvider({ children }) {
 
   const logout = useCallback(async () => {
     try {
-      const refreshed = await api.post('/api/auth/refresh', null);
-      setAccessToken(refreshed.access_token);
       await api.post('/api/auth/logout', null);
     } catch (error) {
-      if (error?.status && error.status !== 401) throw error;
-    } finally {
-      clearSession();
+      if (error?.code === 'SESSION_REFRESHED') await api.post('/api/auth/logout', null);
+      else if (error?.status !== 401) throw error;
     }
+    clearSession();
   }, [clearSession]);
 
   const value = useMemo(

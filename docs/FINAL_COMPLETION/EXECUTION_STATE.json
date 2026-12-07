@@ -1,0 +1,60 @@
+{
+  "started_at": "2026-12-07",
+  "deadline": "2026-12-08",
+  "status": "in_progress",
+  "phase": "git_review_and_CI",
+  "source_baseline_commit": "1d9ea5c",
+  "preservation": {
+    "canonical_datasets": "No mutation authorized by audit",
+    "protected_benchmarks": "Consumed; never regenerate or retune",
+    "private_accounts": "Never publish or migrate",
+    "theme": "Preserve accepted dark-only design"
+  },
+  "baseline_checks": {
+    "first_backend_suite": "passed; historical test set, early edits overlapped coverage collection, final coverage rerun required",
+    "first_frontend_suite": "94 passed, 87.13% lines, early authentication edits included",
+    "db_snapshot": {
+      "transactions_original": 200000,
+      "transactions_baseline": 200000,
+      "canonical_net_paise": 75605873439,
+      "source_collections": 31
+    },
+    "local_services": "started; readiness being checked"
+  },
+  "completed_batches": [],
+  "next_actions": [
+    "Explicit staging/secret scan/diff review",
+    "Commit and push verified batch; inspect actualCI",
+    "Deploy verifiedcommit to existingVercel project",
+    "Publicbrowser/HTTPreadback; recordremaininglimits"
+  ],
+  "in_progress_changes": [
+    "Exact decimal-to-paise CSV validation and duplicate/blank header/row-shape rejection",
+    "Complete safe login redirect and password visibility/recovery guidance",
+    "Confirmed server logout before clearing browser session",
+    "Scoped published model versions and combined anomaly filters/sort/export",
+    "Version-specific transaction details and payment reviews",
+    "Duplicate alert count/volume suppression",
+    "Persistent Mongo-backed model worker, exclusive claims, saved parameters, safe manual retry/cancellation and Vercel training disabled",
+    "Immutable case-section blocks of25 with checksum verification and bounded read pagination; no200-record aggregate cap",
+    "Investigation yield uses latest payment decision, not every review event"
+  ],
+  "checks": {
+    "targeted_import_and_API": "46 passed then 52 passed",
+    "new_explorer_backend": "20 passed before severity-order regression addition",
+    "typing": "115 source files passed with backend project config before case storage edits",
+    "lint": "passed after formatting",
+    "frontend_regressions": "19 passed (Rectification and AppFlows)",
+    "browser_read_only": "51 actual routes +28 responsive route checks across7 widths; no JS crashes, no data alerts, no document overflow; initial refresh401 expected",
+    "frontend_lint_build": "passed; main195.95KB, CSS34.08KB, router40.61KB, React218.75KB beforegzip",
+    "backend_last_completed": "285passed88.01%; finalcache/reselection targetedtests pass; exactreleaseCI pending",
+    "frontend_final": "100passed,24files,87.93%lines; final lint/format/build passed",
+    "dependency_audit": "Python0 known; npm0 known after compatible patches and removal of obsolete license utility",
+    "browser_case_workflow": "2 actual multi-role cases passed44.5s; national selection restored",
+    "worker_real_mongo": "isolated separate-process crash/explicit retry/duplicate delivery smoke passed",
+    "backup_restore": "isolated7collection encrypted roundtrip restored4synthetictransactions and41200paise; not national backup",
+    "cold_request": "analytics summary timed30.7s under concurrent full suites; repeat idle measurement required",
+    "populated_browser": "passed12.0s;8syntheticpayments,3worker models,filters/export/eif-specific review/back; originalmetadata restoredexactly",
+    "preservation": "all31sourcecounts,both200k,canonical75605873439paise unchanged;13permissiondenials andartifacthash checks pass"
+  }
+}

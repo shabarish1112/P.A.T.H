@@ -32,6 +32,7 @@ def update_review(
     actor: Annotated[AuthUser, Depends(require_role(Role.reviewer, Role.admin))],
     service: Annotated[ReviewService, Depends(get_review_service)],
     audit: Annotated[AuditService, Depends(get_audit_service)],
+    run_id: Annotated[str | None, Query(pattern=r'^[A-Za-z0-9._:-]{1,100}$')] = None,
 ) -> ReviewResponse:
     def record_audit() -> None:
         audit.record(
@@ -39,8 +40,8 @@ def update_review(
             'review.update',
             'transaction',
             transaction_id,
-            {'status': body.status.value},
+            {'status': body.status.value, 'run_id': run_id or service.settings_repo.active_run_id()},
             request.state.request_id,
         )
 
-    return service.create(transaction_id, body, actor, record_audit)
+    return service.create(transaction_id, body, actor, record_audit, selected_run_id=run_id)

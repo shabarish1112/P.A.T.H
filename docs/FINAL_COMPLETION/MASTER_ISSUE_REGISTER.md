@@ -1,0 +1,26 @@
+# Rectification issue register
+
+7 December 2026. Local fixes are distinguished from hosted verification and unfinished scope. Nothing here certifies all seventeen master phases complete.
+
+| ID | Priority | State | Finding and evidence |
+|---|---|---|---|
+| AUTH-001 | P2 | Fixed locally | Preserve validated original path/query/hash at sign-in; external/backslash/login-loop destinations rejected. Component regressions pass. |
+| AUTH-002 | P2 | Fixed locally | Accessible password visibility, duplicate-submit/loading handling and truthful administrator reset guidance; no fake recovery mail. |
+| AUTH-003 | P1 | Fixed locally | Failed server logout no longer clears only browser state and implies success. Refresh-aware logout retries the idempotent operation and preserves actionable errors. |
+| DATA-001 | P1 | Fixed locally | Reject duplicate/blank/BOM-aliased headers, malformed CSV shapes, whitespace-only required values and unsafe digit grouping. |
+| DATA-002 | P1 | Fixed locally | Exact bounded Decimal-to-paise conversion; reject nonfinite, sub-paise, negative and unsafe values; no float rounding. |
+| ANOM-001 | P1 | Fixed locally | Combined literal search, agency/vendor/scheme/district/date/amount/model/version/review filters, numeric/severity sort, counts, URL/page state and full-matching formula-safe CSV export. |
+| ANOM-002 | P1 | Fixed locally | Dataset-scoped completed versions only; selected version follows transaction detail and review submission. Unpublished/foreign runs rejected. |
+| NAV-001 | P1 | Fixed locally; browser recheck | Re-selecting an analyzed dataset now restores its published model (IF preferred) instead of retaining a foreign global pointer; staged/foreign versions excluded and valid current choices retained. |
+| KPI-001 | P1 | Fixed locally | Unique-payment anomaly totals, volume and chart breakdown/trend; previous comparison uses same dataset/model and a published version. |
+| KPI-002 | P2 | Fixed locally | Investigation yield uses each payment's latest review; same-time reviews resolve by newest event ID. Payment reviews remain distinct from approved case findings. |
+| JOB-001 | P1 | Partial | Persistent Mongo screening worker implemented: saved requests, exclusive claim/token, heartbeat/stale failure, explicit retry, checkpoint cancellation, hosted guards, API/worker Compose services. Real isolated process crash/retry test passes. Forensic/research/national dispatch and local seven-file training still need durable integration. |
+| CASE-001 | P2 | Partial | New checksum-verified immutable blocks and bounded section pagination remove the 200-item cap. Legacy inline history works; safe inline default supports existing cloud roles until additive block permission migration. Internal whole-case financial/command/list hydration remains a scaling limit. |
+| SEC-001 | P1 | Fixed locally | Current npm/Python audits report zero known vulnerabilities. Compatible router/cross-spawn/ws patches; obsolete vulnerable license utility removed without replacement dependency. |
+| QA-001 | P1 | Fixed locally | Tests previously inherited a local protected evaluator setting. Conftest now forces test-only Mongo settings and removes evaluator access. Isolated reproducer passes; consumed research was not rerun. |
+| PERF-001 | P2 | Mitigated, final measurement pending | Cold analytics scan observed9.27s and30.7s during contention. Avoid redundant legacy sums and cache immutable cash-generation totals by dataset/build/day. Regression verifies reuse and new-build invalidation; initial cold scan remains. |
+| CLOUD-001 | P1 | External limit | No verified hosted application account/privileged cloud database credential or persistent remote worker. Public checks do not establish authenticated hosted workflows. No national/private data migration performed. |
+| ML-001 | P2 | Preserved limitation | Confirmation failed promotion gates; national accuracy unknown. Protected consumed benchmarks,25 historical experiments and artifact hashes preserved. No promotion or favorable rerun. |
+| THEME-001 | P3 | Intentional | Preserve the user's accepted dark-only interface. No light switch reintroduced. Genuine multi-viewport evidence retained privately. |
+
+See TEST_RESULTS.md, REMAINING_LIMITATIONS.md and EXECUTION_STATE.json. Current release is a verified rectification batch; unresolved master-program work is explicitly tracked.

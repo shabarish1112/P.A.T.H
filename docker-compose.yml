@@ -44,11 +44,29 @@ services:
       required: false
     environment:
       ENVIRONMENT: development
+      MODEL_EXECUTION_MODE: worker
     depends_on:
       mongo:
         condition: service_healthy
     ports:
     - 127.0.0.1:8000:8000
+  model-worker:
+    build: ./backend
+    restart: unless-stopped
+    command: [python, -m, app.model_worker]
+    # This worker has no HTTP listener; job heartbeats are persisted in MongoDB.
+    healthcheck:
+      disable: true
+    env_file:
+    - path: ${BACKEND_ENV_FILE:-backend/.env}
+      required: false
+    environment:
+      MODEL_EXECUTION_MODE: worker
+    depends_on:
+      mongo:
+        condition: service_healthy
+    mem_limit: 2g
+    cpus: 1
   frontend:
     build: ./frontend
     restart: unless-stopped

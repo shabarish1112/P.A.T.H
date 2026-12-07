@@ -36,7 +36,7 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: cd frontend && npm ci && npm run lint && npm run format:check && npm test && npm run build && npm audit --audit-level=high
-      - run: cd frontend && npx license-checker --json > ../docs/licenses/npm.json
+      - run: cd frontend && npm run licenses
       - run: python scripts/check_licenses.py
   secret-scan:
     runs-on: ubuntu-latest
