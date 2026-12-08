@@ -2,7 +2,7 @@
   "started_at": "2026-12-07",
   "deadline": "2026-12-08",
   "status": "in_progress",
-  "phase": "heavy_read_followup_CI_and_deployment",
+  "phase": "verified_release_checkpoint_remaining_master_work",
   "source_baseline_commit": "1d9ea5c",
   "preservation": {
     "canonical_datasets": "No mutation authorized by audit",
@@ -61,14 +61,16 @@
     "queue_admission": "15worker/automatic tests passed;dataset enqueue lease and manual backlog bound; mypy115passed",
     "financial_source_ci": "all5jobs passed8f935a7/run47982951059"
   },
-  "release_candidate": "b2000c2",
-  "deployed_commit": "99a7b45",
-  "deployment_id": "dpl_3dL9LcsU49uxEiqCwYuGkuJS4tjV",
+  "release_candidate": "75058de",
+  "deployed_commit": "75058de",
+  "deployment_id": "dpl_9fnd1ifYVD7qWEVQ4sJb6VpyPAtg",
   "public_url": "https://path-lilac.vercel.app",
   "verification_latest": {
-    "ci": "47984707412 all5jobs passed;289backend88.21%;107frontend87.97%;3browser",
-    "public": "browserpassed7.9s; readiness/font/login200 protected APIs401",
-    "strict_local_routes": "51routes28viewports passed2.8minutes;0dataalerts,0JSerrors,0overflow",
-    "followup": "10 API client tests,lint,format,productionbuild passed; strict real51route28viewport audit passed; awaiting exactcommitCI/deploy"
+    "ci": "47987844971 all5jobs passed;289backend88.21%;111frontend87.98%;3browserchecks",
+    "local": "lint,format,build,10APIclienttests passed;strict51routes28viewports zeroalerts/errors/overflow",
+    "public": "READY;browserpassed8.7s; readiness/font/login200 protected APIs401;nosniff",
+    "preservation": "all31sourcecounts,both200k,75605873439paise match;originalsettings exact;13denials/artifacthashes passed",
+    "observability": "noerror/fatalgroups returned fornewdeployment shortwindow;nodrains",
+    "followup": "deployed and verified; remaining master-program work in RESUME and REMAINING_LIMITATIONS"
   }
 }

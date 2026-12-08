@@ -1,3 +1,13 @@
+## Verified release — 8 December 2026
+
+Production https://path-lilac.vercel.app is READY on75058de, deployment dpl_9fnd1ifYVD7qWEVQ4sJb6VpyPAtg (https://pat-asa8bbjjc-red-7f6a.vercel.app). All five CI jobs passed in run47987844971:289 backend tests/88.21% coverage,111 frontend tests/87.98% lines, secret scan, Docker builds and3CI browser checks. Local lint/format/build and10API-client tests passed. Strict real-browser51-route/28-viewport audit passed with zero data alerts, JavaScript errors or document overflow. Public browser smoke passed8.7s; actual login/deep links/readiness/font200 and protected APIs401, with nosniff headers.
+
+The premature8s aggregation timeout is corrected with a bounded60s financial/profile read budget; cancellation and ordinary8s request budgets remain. Cold aggregation latency still needs optimization. Earlier audit passes did not assert absence of data alerts; the strengthened gate does. The first follow-up CI flagged a public commit SHA; switching the status JSON to a short public ID resolved it without scanner exclusions or rule changes.
+
+Preservation rechecked:31 canonical source counts, both200000-transaction datasets and75605873439paise match the original snapshot; original selection/model pointers unchanged;13 permission-denial probes and historical artifact hashes passed. Consumed ML benchmarks were not reevaluated or promoted.
+
+Post-deploy error/fatal log query returned no groups during the short15-minute query window; this is not long-term monitoring. No external log drains configured. Authenticated hosted workflows, production-scale load, full accessibility and container image CVE scans remain unverified. Remote workers and remaining durable forensic/research/national dispatch are unfinished. This is a verified deployed rectification batch, not full completion of the seventeen-phase programme.
+
 # Rectification resume checkpoint
 
 Read EXECUTION_STATE.json and MASTER_ISSUE_REGISTER.md before resuming. Do not restart earlier consumed ML experiments or erase failed outcomes. Preserve existing untracked planning/audit helpers and generated documentation.
@@ -19,3 +29,5 @@ Production99a7b45 is READY at https://path-lilac.vercel.app; CI47984707412 passe
 A subsequent local audit exposed six premature8s client timeouts, despite the old test passing crashes/overflow. Scoped60s heavy-read budget preserves cancellation/default8s elsewhere. The stricter real browser rerun passed2.8minutes:51routes+28viewport checks, zero data alerts, JavaScript errors or document overflow. Cold aggregation speed is still a limitation; increased timeout alone is not a performance improvement. This follow-up is not yet deployed.
 
 Follow-up local lint, formatting,10 API-client tests and production build passed. Browser51routes28viewports passed with strict zero-alert checks; original settings verified exactly. Commit/push and inspect exact CI, then deploy and recheck public site.
+
+Next work: persistent dispatch for forensic/research/national jobs and synchronous seven-file training; whole-case internal hydration; measured cold-query optimization. Hosted authenticated verification and remote worker provisioning require unavailable access/infrastructure. Do not rerun consumed benchmarks, reset data, restore old design or redeploy an older source. Production75058de is verified; subsequent report-only commits do not alter its runtime.
