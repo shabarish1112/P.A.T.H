@@ -80,7 +80,7 @@ test('read-only route and viewport audit against the preserved local database', 
     await page.setViewportSize({ width, height: 900 });
     await page.goto(route);
     await expect(page.locator('main').first()).toBeVisible();
-    await expect(page.locator('.async-state[aria-busy="true"]')).toHaveCount(0, { timeout: 45000 });
+    await expect(page.locator('.async-state[aria-busy="true"]')).toHaveCount(0, { timeout: 75000 });
     const state = await page.evaluate(() => ({
       title: document.querySelector('main h1,main h2')?.textContent,
       overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
@@ -105,6 +105,8 @@ test('read-only route and viewport audit against the preserved local database', 
   }
   await writeFile(`${folder}/read-only-audit.json`, JSON.stringify(report, null, 2));
   expect(report.pageErrors).toEqual([]);
+  expect(report.routes.filter((row) => row.error.length)).toEqual([]);
+  expect(report.viewports.filter((row) => row.error.length)).toEqual([]);
   expect(report.routes.filter((row) => row.overflow)).toEqual([]);
   expect(report.viewports.filter((row) => row.overflow)).toEqual([]);
 });

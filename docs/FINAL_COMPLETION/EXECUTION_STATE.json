@@ -2,7 +2,7 @@
   "started_at": "2026-12-07",
   "deadline": "2026-12-08",
   "status": "in_progress",
-  "phase": "final_queue_and_harness_CI",
+  "phase": "heavy_read_followup_CI_and_deployment",
   "source_baseline_commit": "1d9ea5c",
   "preservation": {
     "canonical_datasets": "No mutation authorized by audit",
@@ -61,5 +61,14 @@
     "queue_admission": "15worker/automatic tests passed;dataset enqueue lease and manual backlog bound; mypy115passed",
     "financial_source_ci": "all5jobs passed8f935a7/run47982951059"
   },
-  "release_candidate": "b2000c2"
+  "release_candidate": "b2000c2",
+  "deployed_commit": "99a7b454ebd58c34dd0e3bca54badd403354e9b6",
+  "deployment_id": "dpl_3dL9LcsU49uxEiqCwYuGkuJS4tjV",
+  "public_url": "https://path-lilac.vercel.app",
+  "verification_latest": {
+    "ci": "47984707412 all5jobs passed;289backend88.21%;107frontend87.97%;3browser",
+    "public": "browserpassed7.9s; readiness/font/login200 protected APIs401",
+    "strict_local_routes": "51routes28viewports passed2.8minutes;0dataalerts,0JSerrors,0overflow",
+    "followup": "10 API client tests,lint,format,productionbuild passed; strict real51route28viewport audit passed; awaiting exactcommitCI/deploy"
+  }
 }

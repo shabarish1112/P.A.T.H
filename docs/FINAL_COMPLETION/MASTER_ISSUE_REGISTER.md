@@ -26,3 +26,9 @@
 | THEME-001 | P3 | Intentional | Preserve the user's accepted dark-only interface. No light switch reintroduced. Genuine multi-viewport evidence retained privately. |
 
 See TEST_RESULTS.md, REMAINING_LIMITATIONS.md and EXECUTION_STATE.json. Current release is a verified rectification batch; unresolved master-program work is explicitly tracked.
+
+## Latest verification — 8 December 2026
+
+Production99a7b45 is READY at https://path-lilac.vercel.app; CI47984707412 passed all5jobs (289backend88.21%,107frontend87.97%,3standardbrowser checks). Public deployment smoke passed7.9s; readiness/font/login200 and protected APIs401. No private data/accounts migrated.
+
+A subsequent local audit exposed six premature8s client timeouts, despite the old test passing crashes/overflow. Scoped60s heavy-read budget preserves cancellation/default8s elsewhere. The stricter real browser rerun passed2.8minutes:51routes+28viewport checks, zero data alerts, JavaScript errors or document overflow. Cold aggregation speed is still a limitation; increased timeout alone is not a performance improvement. This follow-up is not yet deployed.

@@ -96,7 +96,11 @@ export async function refreshAccessToken() {
 export async function apiRequest(path, options = {}) {
   const method = (options.method || 'GET').toUpperCase();
   const isGet = method === 'GET';
-  const timeoutMs = options.timeoutMs ?? (isGet ? DEFAULT_GET_TIMEOUT : DEFAULT_MUTATION_TIMEOUT);
+  // Cold national-data aggregations can take longer than the normal interactive request budget.
+  const aggregationRead = isGet && /^\/api\/(?:v1\/intelligence|profiles)\//.test(path);
+  const timeoutMs =
+    options.timeoutMs ??
+    (aggregationRead ? 60000 : isGet ? DEFAULT_GET_TIMEOUT : DEFAULT_MUTATION_TIMEOUT);
   const retryCount = isGet ? 1 : 0;
   let attempt = 0;
   let hasRefreshed = false;

@@ -26,7 +26,7 @@ Real DB validation:13 permission denials passed, including update/delete denial 
 
 Encrypted isolated backup roundtrip passed:7 synthetic collections,4 transactions,41200paise restored into a separate namespace. This does not establish a full national recovery objective.
 
-Observed local API samples (10 each, sequential, not load testing):summary cold9266.22ms/warm p50 92.12ms before caching refinement; other endpoint p50 22.29–94.69ms. Small-sample p95/p99 are the observed maximum, not production capacity claims. Initial cold ledger scanning remains a limit. Private logs/evidence stay under.local.
+Observed local API samples (10 each, sequential, not load testing):summary cold9266.22ms/warm p50 92.12ms before caching refinement; other endpoint p50 22.29â€“94.69ms. Small-sample p95/p99 are the observed maximum, not production capacity claims. Initial cold ledger scanning remains a limit. Private logs/evidence stay under.local.
 
 Populated real browser workflow passed in12.0s on its persisted synthetic fixture: eight accepted payments, automatic IF/EIF-lite/DIF-lite completion, model+agency+amount filters, one-record matching CSV, selected EIF-lite investigation/review and back navigation. Original selection/model pointers restored exactly. It reproduced and fixed dataset re-selection hiding previously published results. First cold-worker attempt timed out; a subsequent test-selector mismatch was corrected to use accessible combobox names; neither is reported as a passed attempt.
 
@@ -36,8 +36,14 @@ Commit b2000c2 passed all five GitHub CI jobs (backend, frontend, secret-scan, D
 
 Final visual review identified hidden fractional rupees. Shared currency formatting was corrected to preserve integer paise, including large safe-integer amounts; seven specific monetary regressions and the existing Rectification/AppFlows tests passed (27 total). Lint/build passed after this follow-up. The empty summary now distinguishes batch screening from separate financial/forensic channels, and singular result counts are corrected. These follow-up changes require a new exact-commit CI run before deployment.
 
-Warm local observations after the cash-generation cache refinement (10sequential samples per endpoint, not a cold-start or load guarantee):summary p50 41.09ms / observed maximum56.54ms. Other endpoint p50 28.34–41.78ms. Initial cold ledger scan cost remains disclosed.
+Warm local observations after the cash-generation cache refinement (10sequential samples per endpoint, not a cold-start or load guarantee):summary p50 41.09ms / observed maximum56.54ms. Other endpoint p50 28.34â€“41.78ms. Initial cold ledger scan cost remains disclosed.
 
 Final local audit harness now waits for API/database readiness and clears the password field before recording login failure context. A disposable local fixture credential captured by an earlier private failure snapshot was rotated, and saved diagnostic text was redacted; production credentials were not involved. The readiness-aware rerun passed both the full51-route/28-viewport audit and populated financial workflow (4.2minutes), restoring original dataset/model settings exactly.
 
 Queue admission follow-up:manual durable requests preserve the prior single-run resource bound, and simultaneous automatic enqueues use a dataset-scoped lease. Fifteen worker/automatic regressions passed, including a four-thread duplicate-enqueue test; mypy115 passed. Exact final-commit CI remains the release gate.
+
+## Latest verification â€” 8 December 2026
+
+Production99a7b45 is READY at https://path-lilac.vercel.app; CI47984707412 passed all5jobs (289backend88.21%,107frontend87.97%,3standardbrowser checks). Public deployment smoke passed7.9s; readiness/font/login200 and protected APIs401. No private data/accounts migrated.
+
+A subsequent local audit exposed six premature8s client timeouts, despite the old test passing crashes/overflow. Scoped60s heavy-read budget preserves cancellation/default8s elsewhere. The stricter real browser rerun passed2.8minutes:51routes+28viewport checks, zero data alerts, JavaScript errors or document overflow. Cold aggregation speed is still a limitation; increased timeout alone is not a performance improvement. This follow-up is not yet deployed.

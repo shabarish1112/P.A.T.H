@@ -9,6 +9,27 @@ beforeEach(() => {
 });
 
 describe('API client', () => {
+  it.each([
+    ['/api/v1/intelligence/risk?year=2025', {}, 60000],
+    ['/api/profiles/vendors?limit=50', {}, 60000],
+    ['/api/example', {}, 8000],
+    ['/api/v1/intelligence/risk', { timeoutMs: 1234 }, 1234],
+  ])('uses the bounded request budget for %s', async (path, options, budget) => {
+    const timer = vi.spyOn(globalThis, 'setTimeout');
+    const fetch = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response(JSON.stringify({ ok: true }), {
+        headers: { 'content-type': 'application/json' },
+      }),
+    );
+    try {
+      await expect(api.get(path, options)).resolves.toEqual({ ok: true });
+      expect(timer).toHaveBeenCalledWith(expect.any(Function), budget);
+    } finally {
+      fetch.mockRestore();
+      timer.mockRestore();
+    }
+  });
+
   it('retries a failed GET once', async () => {
     let calls = 0;
     server.use(

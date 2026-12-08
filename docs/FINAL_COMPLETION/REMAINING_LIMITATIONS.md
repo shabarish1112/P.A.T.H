@@ -11,3 +11,9 @@ Status: rectification in progress, 7 December 2026. This is not a production-rea
 - Automated route checks and screenshots are not a complete WCAG audit or verification of every possible control/state. Dark-only appearance is preserved by prior user instruction.
 - The latest full suites passed285 backend/100 frontend tests, with88.01%/87.93% line coverage. Subsequent cache changes have targeted regression coverage; CI must verify the exact release commit. Coverage remains below the aspirational90% target. Initial cold national aggregation is still slow; no production-scale load guarantee is made.
 - No organisational MFA provider, antivirus service, legally certified custody system or outbound notification/email provider has been fabricated.
+
+## Latest verification — 8 December 2026
+
+Production99a7b45 is READY at https://path-lilac.vercel.app; CI47984707412 passed all5jobs (289backend88.21%,107frontend87.97%,3standardbrowser checks). Public deployment smoke passed7.9s; readiness/font/login200 and protected APIs401. No private data/accounts migrated.
+
+A subsequent local audit exposed six premature8s client timeouts, despite the old test passing crashes/overflow. Scoped60s heavy-read budget preserves cancellation/default8s elsewhere. The stricter real browser rerun passed2.8minutes:51routes+28viewport checks, zero data alerts, JavaScript errors or document overflow. Cold aggregation speed is still a limitation; increased timeout alone is not a performance improvement. This follow-up is not yet deployed.
