@@ -16,6 +16,7 @@ from app.core.cache import CacheBackend
 from app.core.config import Settings
 from app.ml.engine import run_model
 from app.ml.features import engineer_features
+from app.repositories.leases import LeaseRepository
 from app.repositories.models import ModelRepository
 from app.repositories.settings import SettingsRepository
 from app.repositories.transactions import TransactionRepository
@@ -52,18 +53,22 @@ class ModelService:
         if self.transactions.exceeds_row_limit(dataset_id, self.settings.ml_max_rows):
             raise HTTPException(status_code=413, detail='Dataset exceeds ML_MAX_ROWS')
         job_id = uuid.uuid4().hex
-        if self.settings.model_execution_mode == 'inline' and not self.models.acquire_lock(
-            job_id, self.settings.model_lock_seconds
-        ):
+        if not self.models.acquire_lock(job_id, self.settings.model_lock_seconds):
             raise HTTPException(
                 status_code=status.HTTP_409_CONFLICT, detail='A model run is already in progress'
             )
         try:
+            if self.settings.model_execution_mode == 'worker' and self.models.db.jobs.find_one(
+                {'status': {'$in': ['queued', 'running']}}, {'_id': 1}
+            ):
+                raise HTTPException(409, 'A model request is already queued or running')
             doc = self.models.create_job(job_id, actor.id)
             self.models.update_job(
                 job_id, dataset_id=dataset_id, dispatch={'request': body.model_dump(mode='json')}
             )
             doc['dataset_id'] = dataset_id
+            if self.settings.model_execution_mode == 'worker':
+                self.models.release_lock(job_id)
             return self._serialize_job(doc)
         except Exception:
             self.models.release_lock(job_id)
@@ -76,32 +81,43 @@ class ModelService:
         )
 
     def queue_automatic(self, dataset_id: str, actor: AuthUser) -> ModelJobResponse:
-        doc = self.models.db.jobs.find_one(
-            {'dataset_id': dataset_id, 'automatic': True, 'status': {'$in': ['queued', 'running']}}
-        )
-        if doc:
-            return self._serialize_job(doc)
         job_id = uuid.uuid4().hex
-        self.models.create_job(job_id, actor.id)
-        self.models.update_job(
-            job_id,
-            dataset_id=dataset_id,
-            automatic=True,
-            dispatch={'automatic': True},
-            message='Queued: awaiting the persistent model worker (IF, EIF-lite and DIF-lite)',
-        )
-        self.models.db.datasets.update_one({'dataset_id': dataset_id}, {'$set': {'analysis_job_id': job_id}})
-        if os.environ.get('VERCEL') == '1':
+        lease = LeaseRepository(self.models.db)
+        name = 'automatic-queue:' + dataset_id
+        scope = {'dataset_id': dataset_id, 'automatic': True, 'status': {'$in': ['queued', 'running']}}
+        if not lease.acquire(name, job_id, 30):
+            existing = self.models.db.jobs.find_one(scope)
+            if existing:
+                return self._serialize_job(existing)
+            raise HTTPException(409, 'Automatic analysis is being queued; refresh its progress')
+        try:
+            doc = self.models.db.jobs.find_one(scope)
+            if doc:
+                return self._serialize_job(doc)
+            self.models.create_job(job_id, actor.id)
             self.models.update_job(
                 job_id,
-                status='failed',
-                progress=100,
-                message=(
-                    'Dataset saved. Analysis requires a persistent local worker; '
-                    'hosted training is unavailable.'
-                ),
+                dataset_id=dataset_id,
+                automatic=True,
+                dispatch={'automatic': True},
+                message='Queued: awaiting the persistent model worker (IF, EIF-lite and DIF-lite)',
             )
-        return self.get_job(job_id)
+            self.models.db.datasets.update_one(
+                {'dataset_id': dataset_id}, {'$set': {'analysis_job_id': job_id}}
+            )
+            if os.environ.get('VERCEL') == '1':
+                self.models.update_job(
+                    job_id,
+                    status='failed',
+                    progress=100,
+                    message=(
+                        'Dataset saved. Analysis requires a persistent local worker; '
+                        'hosted training is unavailable.'
+                    ),
+                )
+            return self.get_job(job_id)
+        finally:
+            lease.release(name, job_id)
 
     def latest_automatic(self) -> ModelJobResponse | None:
         dataset_id = self.settings_repo.get('active_dataset_id')

@@ -1,28 +1,8 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
+import { signInLocal as login } from './local-auth.js';
 
 const base = 'http://127.0.0.1:18000/api/v1';
-async function login(page, email, password) {
-  await expect
-    .poll(async () => (await page.request.get('http://127.0.0.1:18000/health')).status())
-    .toBe(200);
-  await page.goto('/login');
-  await page.getByLabel('Email').fill(email);
-  await page.getByLabel('Password').fill(password);
-  const pending = page.waitForResponse(
-    (r) => r.url().endsWith('/api/auth/login') && r.request().method() === 'POST',
-    { timeout: 30000 },
-  );
-  await page.getByRole('button', { name: 'Sign in', exact: true }).click();
-  const response = await pending;
-  expect(response.ok()).toBeTruthy();
-  const token = (await response.json()).access_token;
-  await expect(page.getByRole('heading', { name: 'Executive Dashboard' })).toBeVisible({
-    timeout: 30000,
-  });
-  return { Authorization: `Bearer ${token}` };
-}
-
 async function action(page, tab, command, fields = {}) {
   await page.getByRole('button', { name: tab, exact: true }).click();
   await page.getByRole('combobox', { name: /^Action/ }).selectOption(command);

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { signInLocal } from './local-auth.js';
 import { mkdir, writeFile } from 'node:fs/promises';
 
 const government = [
@@ -74,13 +75,7 @@ test('read-only route and viewport audit against the preserved local database', 
     if (response.url().includes('/api/') && response.status() >= 400)
       report.httpErrors.push({ path: new URL(response.url()).pathname, status: response.status() });
   });
-  await page.goto('/login');
-  await page.getByLabel('Email').fill(process.env.E2E_EMAIL);
-  await page.getByLabel('Password', { exact: true }).fill(process.env.E2E_PASSWORD);
-  await page.getByRole('button', { name: 'Sign in', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Executive Dashboard' })).toBeVisible({
-    timeout: 30000,
-  });
+  await signInLocal(page, process.env.E2E_EMAIL, process.env.E2E_PASSWORD);
   async function inspect(route, width, screenshot) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(route);

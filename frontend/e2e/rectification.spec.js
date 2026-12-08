@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { signInLocal } from './local-auth.js';
 import { readFile, writeFile } from 'node:fs/promises';
 
 test('synthetic upload runs the persistent worker and supports scoped review/export', async ({
@@ -14,15 +15,7 @@ test('synthetic upload runs the persistent worker and supports scoped review/exp
   const original = JSON.parse(
     await readFile('../.local/final-completion/original-browser-settings.json', 'utf8'),
   ).active_dataset_id.value;
-  await page.goto('/login');
-  await page.getByLabel('Email').fill(process.env.E2E_EMAIL);
-  await page.getByLabel('Password', { exact: true }).fill(process.env.E2E_PASSWORD);
-  const pending = page.waitForResponse(
-    (r) => r.url().endsWith('/api/auth/login') && r.request().method() === 'POST',
-  );
-  await page.getByRole('button', { name: 'Sign in', exact: true }).click();
-  const headers = { Authorization: `Bearer ${(await (await pending).json()).access_token}` };
-  await expect(page.getByRole('heading', { name: 'Executive Dashboard' })).toBeVisible();
+  const headers = await signInLocal(page, process.env.E2E_EMAIL, process.env.E2E_PASSWORD);
   let report = {};
   try {
     try {
