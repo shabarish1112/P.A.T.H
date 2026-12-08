@@ -43,8 +43,9 @@ class InsightService:
                 dataset_name=name,
                 transaction_count=count,
                 narrative=f'{name} contains {count:,} public fund disbursal records. '
-                'This upload has not been screened by a completed model run yet. '
-                'Open ML Control and run a model to identify transactions for review.',
+                'No completed IF/EIF-lite/DIF-lite batch screening is selected. '
+                'Financial and forensic research results, when available, appear separately. '
+                'Open ML Control for supported local screening.',
             )
         flagged = self.anomalies.count_for_run(run_id)
         critical = self.anomalies.count_for_run(run_id, 'Critical')

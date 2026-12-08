@@ -2,7 +2,7 @@
   "started_at": "2026-12-07",
   "deadline": "2026-12-08",
   "status": "in_progress",
-  "phase": "git_review_and_CI",
+  "phase": "currency_precision_followup_CI",
   "source_baseline_commit": "1d9ea5c",
   "preservation": {
     "canonical_datasets": "No mutation authorized by audit",
@@ -23,10 +23,10 @@
   },
   "completed_batches": [],
   "next_actions": [
-    "Explicit staging/secret scan/diff review",
-    "Commit and push verified batch; inspect actualCI",
-    "Deploy verifiedcommit to existingVercel project",
-    "Publicbrowser/HTTPreadback; recordremaininglimits"
+    "Commit/push final financial display followup",
+    "Require all5CI gates on latest source",
+    "Deploy latest verifiedcommit to existingVercel project",
+    "Publicbrowser/HTTPreadback and final reports"
   ],
   "in_progress_changes": [
     "Exact decimal-to-paise CSV validation and duplicate/blank header/row-shape rejection",
@@ -53,8 +53,11 @@
     "browser_case_workflow": "2 actual multi-role cases passed44.5s; national selection restored",
     "worker_real_mongo": "isolated separate-process crash/explicit retry/duplicate delivery smoke passed",
     "backup_restore": "isolated7collection encrypted roundtrip restored4synthetictransactions and41200paise; not national backup",
-    "cold_request": "analytics summary timed30.7s under concurrent full suites; repeat idle measurement required",
+    "cold_request": "warm summaryp5041.09ms/max56.54ms aftergenerationcache; initialcoldscanremains",
     "populated_browser": "passed12.0s;8syntheticpayments,3worker models,filters/export/eif-specific review/back; originalmetadata restoredexactly",
-    "preservation": "all31sourcecounts,both200k,canonical75605873439paise unchanged;13permissiondenials andartifacthash checks pass"
-  }
+    "preservation": "all31sourcecounts,both200k,canonical75605873439paise unchanged;13permissiondenials andartifacthash checks pass",
+    "github_ci": "all5jobs passed run47887777711;287backend88.20%;currency followup pending newCI",
+    "currency_precision": "7specific exactpaise tests plus existingflows:27passed;lint/build passed"
+  },
+  "release_candidate": "b2000c2"
 }

@@ -7,6 +7,7 @@
 | AUTH-001 | P2 | Fixed locally | Preserve validated original path/query/hash at sign-in; external/backslash/login-loop destinations rejected. Component regressions pass. |
 | AUTH-002 | P2 | Fixed locally | Accessible password visibility, duplicate-submit/loading handling and truthful administrator reset guidance; no fake recovery mail. |
 | AUTH-003 | P1 | Fixed locally | Failed server logout no longer clears only browser state and implies success. Refresh-aware logout retries the idempotent operation and preserves actionable errors. |
+| MONEY-001 | P1 | Fixed; CI recheck pending | Currency display previously rounded away paise. Shared formatting now retains exact integer cents, including near the safe-number limit, while whole-rupee values stay compact. Seven regressions pass. |
 | DATA-001 | P1 | Fixed locally | Reject duplicate/blank/BOM-aliased headers, malformed CSV shapes, whitespace-only required values and unsafe digit grouping. |
 | DATA-002 | P1 | Fixed locally | Exact bounded Decimal-to-paise conversion; reject nonfinite, sub-paise, negative and unsafe values; no float rounding. |
 | ANOM-001 | P1 | Fixed locally | Combined literal search, agency/vendor/scheme/district/date/amount/model/version/review filters, numeric/severity sort, counts, URL/page state and full-matching formula-safe CSV export. |

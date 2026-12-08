@@ -29,3 +29,11 @@ Encrypted isolated backup roundtrip passed:7 synthetic collections,4 transaction
 Observed local API samples (10 each, sequential, not load testing):summary cold9266.22ms/warm p50 92.12ms before caching refinement; other endpoint p50 22.29–94.69ms. Small-sample p95/p99 are the observed maximum, not production capacity claims. Initial cold ledger scanning remains a limit. Private logs/evidence stay under.local.
 
 Populated real browser workflow passed in12.0s on its persisted synthetic fixture: eight accepted payments, automatic IF/EIF-lite/DIF-lite completion, model+agency+amount filters, one-record matching CSV, selected EIF-lite investigation/review and back navigation. Original selection/model pointers restored exactly. It reproduced and fixed dataset re-selection hiding previously published results. First cold-worker attempt timed out; a subsequent test-selector mismatch was corrected to use accessible combobox names; neither is reported as a passed attempt.
+
+## Release follow-up, 8 December 2026
+
+Commit b2000c2 passed all five GitHub CI jobs (backend, frontend, secret-scan, Docker build and E2E), run47887777711. CI backend:287 passed,88.20% coverage. The committed-source local browser rerun passed all three cases in2.4minutes (51routes/28viewport checks plus multi-role case/custody/recovery checks), with original settings restored exactly.
+
+Final visual review identified hidden fractional rupees. Shared currency formatting was corrected to preserve integer paise, including large safe-integer amounts; seven specific monetary regressions and the existing Rectification/AppFlows tests passed (27 total). Lint/build passed after this follow-up. The empty summary now distinguishes batch screening from separate financial/forensic channels, and singular result counts are corrected. These follow-up changes require a new exact-commit CI run before deployment.
+
+Warm local observations after the cash-generation cache refinement (10sequential samples per endpoint, not a cold-start or load guarantee):summary p50 41.09ms / observed maximum56.54ms. Other endpoint p50 28.34–41.78ms. Initial cold ledger scan cost remains disclosed.

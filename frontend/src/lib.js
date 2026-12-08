@@ -1,9 +1,17 @@
 export function formatMoney(paise) {
-  return new Intl.NumberFormat('en-IN', {
+  const value = paise || 0;
+  const formatter = new Intl.NumberFormat('en-IN', {
     style: 'currency',
     currency: 'INR',
-    maximumFractionDigits: 0,
-  }).format((paise || 0) / 100);
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  });
+  if (!Number.isSafeInteger(value)) return formatter.format(value / 100);
+  // Divide integer paise exactly: floating division loses cents near the safe-integer limit.
+  const amount = BigInt(value);
+  const absolute = amount < 0n ? -amount : amount;
+  const cents = absolute % 100n;
+  return `${amount < 0n ? '-' : ''}${formatter.format(absolute / 100n)}${cents ? '.' + String(cents).padStart(2, '0') : ''}`;
 }
 
 export function formatNumber(value) {

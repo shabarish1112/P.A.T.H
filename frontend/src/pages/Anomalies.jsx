@@ -292,7 +292,7 @@ export default function Anomalies() {
         {!state.loading && !state.error && state.data && (
           <div className="source-provenance">
             <p className="muted" aria-live="polite">
-              {total.toLocaleString()} payments match ·{' '}
+              {total.toLocaleString()} {total === 1 ? 'payment matches' : 'payments match'} ·{' '}
               {state.data.selected_model_label || 'No completed model'} · configured review capacity{' '}
               {state.data.review_capacity ?? 'unavailable'}.
             </p>
