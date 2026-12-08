@@ -62,7 +62,7 @@
     "financial_source_ci": "all5jobs passed8f935a7/run47982951059"
   },
   "release_candidate": "b2000c2",
-  "deployed_commit": "99a7b454ebd58c34dd0e3bca54badd403354e9b6",
+  "deployed_commit": "99a7b45",
   "deployment_id": "dpl_3dL9LcsU49uxEiqCwYuGkuJS4tjV",
   "public_url": "https://path-lilac.vercel.app",
   "verification_latest": {
